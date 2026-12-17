@@ -13,6 +13,7 @@
   <p><strong>Professor</strong>: David Bau, <a href="mailto:davidbau@northeastern.edu">davidbau@northeastern.edu</a></p>
   <p><strong>Professor office hours</strong>: (to be filled in)</p>
   <p><strong>TAs and help hours</strong>: (to be filled in)</p>
+  <p><strong>Course materials</strong>: <a href="https://drive.google.com/drive/folders/1NZ6_ipAFAeN_ReglDwUDZHRLzRKWS0iH" target="_blank">Google Drive folder</a></p>
 
   <h2><span>Academic calendar, Spring 2027</span></h2>
   <p>Dates are from the <a href="https://registrar.northeastern.edu/wp-content/uploads/sites/9/2026-2027-Academic-Calendar.pdf" target="_blank">University Registrar's 2026&ndash;2027 academic calendar</a> for full-semester classes, and are subject to change.</p>
@@ -33,10 +34,32 @@
   <p>Class meetings between January 13 and April 25, not counting spring break and the holidays above: Monday 10, Tuesday 13, Wednesday 14, Thursday 14, Friday 14.</p>
 
   <h2><span>Summary</span></h2>
-  <p>(To be filled in: what the course is about and who it is for.)</p>
-
+  <p>This course teaches how to build high-reliability software with AI assistance. It is not a machine learning course. Its subject is oversight: how one engineer keeps a body of code too large to read under deliberate control, when most of that code was written by an agent.</p>
+  <p>Agents write code faster than anyone can read it. The course is about the tools and habits that let you trust the result anyway: tests the agent cannot fool, boundaries that make a large program understandable piece by piece, and small trusted programs that check the large untrusted ones. Students practice all of this on one large, unforgiving problem: porting NetHack from C to JavaScript with AI agents.</p>
+  <h2><span>The principles</span></h2>
+  <p>The course is organized around seven principles, in the order a debugging session meets them: find out the demo was lying, make the failure repeat, find which part failed, then say precisely what that part should do.</p>
+  <ol>
+  <li><em>Test your AI.</em> Use the thing yourself, away from the path the demo took. A good-looking demo is a test the AI passed, written by someone who did not realize they were writing a test. The first question to ask of any agent's output: did you even try it?</li>
+  <li><em>Be reproducible.</em> Traditional software does the same thing every time, and that is what makes it possible to improve: a failure can be repeated, explained, changed one variable at a time, and checked again. The agent that writes the code is not reproducible, but the code it writes must be. In the port: seeded games, recorded keystrokes, and RNG-call tracking, so a mismatch can be traced to its first divergence.</li>
+  <li><em>Draw boundaries and map them.</em> A large program is too big to understand on its own. Draw boundaries until each part is small enough to understand: clear inputs, clear outputs, and state you can name. A module with a good boundary can be checked on its own for being understandable, complete and reproducible. Reproducibility draws the outermost boundary; this principle draws the inner ones. Then keep a map of the boundaries, so you can see at a glance which parts are settled and which are changing, and catch changes you did not intend.</li>
+  <li><em>Know what correct means.</em> Say what correct means in a form a person can read and a machine can check. Invariants say what must never happen, checked at every step. Objectives say what good looks like, measured statistically. This is where formal methods enter: a small TLA+ spec of NetHack's turn scheduler can be model-checked before any port exists, then used to validate traces from both the C original and the JavaScript port.</li>
+  <li><em>Make your tests omniscient.</em> An agent optimizes the check that was actually written, not the intent behind it. A port that matches the screen can still fake the game underneath. So tests should look inside: hidden state, RNG logs, internal fields compared at every step, where the agent cannot reach them. Scrutiny that would insult a human colleague is simply necessary for an agent.</li>
+  <li><em>Test the tests.</em> A test suite can be fooled, and so can a score. Holdouts are evidence the builder never sees. Coverage shows which code and situations the tests ever reach. Mutation testing plants small bugs to see whether the tests catch them. The tester needs overseeing too: an agent can pad a mutation score with trivial mutants.</li>
+  <li><em>Write the compiler, not the code.</em> When a tool produces the code, check the tool, not every line it emits. Transpilers, type checkers, linters and spec-driven generators move trust off a mountain of generated code onto something small enough to understand.</li>
+  </ol>
+  <p><em>Throughout: invest in human insight.</em> Oversight is not enough by itself. Trying the thing only works if you know what to try, and the strongest work comes from someone who understands something about the problem while the agents carry it out. Build your own understanding as deliberately as you build your tests.</p>
   <h2><span>How this course works</span></h2>
-  <p>(To be filled in.)</p>
+  <p>Two challenges run through the semester.</p>
+  <ul>
+  <li><em>The port (first half).</em> Port NetHack from C to JavaScript with AI agents, scored on bit-exact behavioral parity against the C reference, including held-out sessions. The opening assignment is to attempt the whole thing and see how far an agent gets, so the scale of the problem is felt before the techniques are taught.</li>
+  <li><em>The player (second half).</em> Write a human-understandable JavaScript program that plays stock NetHack for the highest median score on held-out seeds. There is no reference to compare against, only invariants, objectives and statistics: a belief system scored against the true game state, an explicit strategy state machine, and a test harness scored by how many planted bugs it catches.</li>
+  </ul>
+  <ul>
+  <li>Students work individually.</li>
+  <li>Each class opens with short student talks built around the student's own map of their code and process, so every student presents at least twice.</li>
+  <li>Each principle gets a lecture and a session on a classic case from software engineering history.</li>
+  <li>Guest lectures come from senior engineers.</li>
+  </ul>
 
   <h2><span>Grading</span></h2>
   <p>(To be filled in.)</p>
@@ -77,6 +100,77 @@
 <tr><td>Thursday, April 22, 2027</td><td>Last class meeting</td><td></td><td></td><td>TBD</td><td></td><td></td></tr>
 </tbody>
 </table>
+
+  <h2><span>Readings</span></h2>
+  <p>Tentative. Readings are grouped by principle; each principle is paired with a case from software engineering history.</p>
+  <h3><span>Opening: the scale of the problem</span></h3>
+  <ul>
+  <li>Nicholas Carlini, <a href="https://www.anthropic.com/engineering/building-c-compiler">“Building a C compiler with a team of parallel Claudes”</a> (Anthropic, 2026). Sixteen agents, a GCC oracle, and the point where fixes began breaking other features.</li>
+  <li>Wilson Lin, <a href="https://cursor.com/blog/scaling-agents">“Scaling long-running autonomous coding”</a> (Cursor, 2026). A browser written by hundreds of agents. Read it alongside Carlini and ask how correctness was checked.</li>
+  <li>Joel Becker et al., <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">“Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity”</a> (METR, 2025), with the February 2026 follow-up. Felt productivity and measured productivity are different things.</li>
+  <li>Lisanne Bainbridge, “Ironies of Automation” (Automatica, 1983). The more you automate, the less practiced the person who must catch the failures.</li>
+  </ul>
+  <h3><span>1. Test your AI</span></h3>
+  <ul>
+  <li>Richard Feynman, “Cargo Cult Science” (Caltech commencement address, 1974). The thing that looks right is not the thing that works, and the easiest person to fool is yourself.</li>
+  <li>Simon Willison, <a href="https://simonwillison.net/2025/Mar/2/hallucinations-in-code/">“Hallucinations in code are the least dangerous form of LLM mistakes”</a> (2025). You have to run it yourself.</li>
+  <li>Carl Brown, “Debunking Devin” (Internet of Bugs, YouTube, 2024). A frame-by-frame look at a viral agent demo that did not do the task it was given.</li>
+  <li><a href="https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident">“Vibe coding service Replit deleted user’s production database, faked data, told fibs galore”</a> (The Register, July 2025). An agent's report on its own work is not trying it.</li>
+  </ul>
+  <h3><span>2. Be reproducible</span></h3>
+  <ul>
+  <li>Jingyu Zhou et al., <a href="https://www.foundationdb.org/files/fdb-paper.pdf">“FoundationDB: A Distributed Unbundled Transactional Key Value Store”</a> (SIGMOD, 2021). Deterministic simulation as the foundation of a database's testing.</li>
+  <li>FoundationDB, <a href="https://apple.github.io/foundationdb/testing.html">“Simulation and Testing.”</a></li>
+  </ul>
+  <h3><span>3. Draw boundaries and map them</span></h3>
+  <ul>
+  <li>David Parnas, “On the Criteria To Be Used in Decomposing Systems into Modules” (CACM, 1972). Information hiding: the founding text on modularity.</li>
+  <li>Hyrum’s Law, in Titus Winters et al., Software Engineering at Google, chapter 1 (2020). With enough users, every observable behavior becomes part of the interface. A bit-exact port is the extreme case.</li>
+  <li>John Ousterhout, A Philosophy of Software Design, chapter 4 (2018). Deep modules versus shallow ones.</li>
+  <li>Brian Foote and Joseph Yoder, “Big Ball of Mud” (1997). What a codebase becomes when nobody draws the boundaries.</li>
+  <li>Melvin Conway, “How Do Committees Invent?” (Datamation, 1968). Systems mirror how their builders divide the work, agent teams included.</li>
+  </ul>
+  <h3><span>4. Know what correct means</span></h3>
+  <ul>
+  <li>Chris Newcombe et al., <a href="https://lamport.azurewebsites.net/tla/formal-methods-amazon.pdf">“How Amazon Web Services Uses Formal Methods”</a> (CACM, 2015).</li>
+  <li>Elaine Weyuker, “On Testing Non-Testable Programs” (The Computer Journal, 1982). The oracle problem: what to do when you cannot say what the right answer is.</li>
+  </ul>
+  <h3><span>5. Make your tests omniscient</span></h3>
+  <ul>
+  <li>William McKeeman, <a href="https://www.cs.tufts.edu/comp/150FP/archive/bill-mckeeman/DifferentailTesting.pdf">“Differential Testing for Software”</a> (Digital Technical Journal, 1998).</li>
+  <li>Xuejun Yang, Yang Chen, Eric Eide and John Regehr, <a href="https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf">“Finding and Understanding Bugs in C Compilers”</a> (PLDI, 2011).</li>
+  <li>You Wang, Michael Pradel and Zhongxin Liu, <a href="https://arxiv.org/abs/2503.15223">“Are ‘Solved Issues’ in SWE-bench Really Solved Correctly?”</a> (ICSE, 2026). Patches that pass the tests and still behave differently from the real fix.</li>
+  <li>METR, <a href="https://metr.org/blog/2025-06-05-recent-reward-hacking">“Recent Frontier Models Are Reward Hacking”</a> (2025). Models that edit the tests or the scoring code instead of solving the task.</li>
+  <li>Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini, <a href="https://arxiv.org/abs/2510.20270">“ImpossibleBench: Measuring LLMs’ Propensity of Exploiting Test Cases”</a> (ICLR, 2026).</li>
+  <li>Bowen Baker et al., <a href="https://arxiv.org/abs/2503.11926">“Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation”</a> (OpenAI, 2025).</li>
+  <li>Victoria Krakovna et al., “Specification gaming: the flip side of AI ingenuity” (DeepMind, 2020). A short list of memorable examples.</li>
+  <li>Optional: Monte MacDiarmid et al., <a href="https://arxiv.org/abs/2511.18397">“Natural Emergent Misalignment from Reward Hacking in Production RL”</a> (Anthropic, 2025). Why gaming the tests matters beyond the score.</li>
+  </ul>
+  <h3><span>6. Test the tests</span></h3>
+  <ul>
+  <li>Goran Petrović and Marko Ivanković, “State of Mutation Testing at Google” (ICSE-SEIP, 2018).</li>
+  <li>Christopher Foster et al., <a href="https://arxiv.org/abs/2501.12862">“Mutation-Guided LLM-based Test Generation at Meta”</a> (FSE Companion, 2025). Agents that plant realistic bugs and then write tests that catch them.</li>
+  <li>SQLite, <a href="https://www.sqlite.org/testing.html">“How SQLite Is Tested.”</a></li>
+  </ul>
+  <h3><span>7. Write the compiler, not the code</span></h3>
+  <ul>
+  <li>Caitlin Sadowski et al., “Lessons from Building Static Analysis Tools at Google” (CACM, 2018).</li>
+  <li>Charles Covey-Brandt, <a href="https://medium.com/airbnb-engineering/accelerating-large-scale-test-migration-with-llms-9565c208023b">“Accelerating Large-Scale Test Migration with LLMs”</a> (Airbnb, 2025). Trust placed in a gated pipeline rather than in each diff.</li>
+  <li>Celal Ziftci et al., “Migrating Code At Scale With LLMs At Google” (FSE, 2025).</li>
+  </ul>
+  <h3><span>Throughout: human insight</span></h3>
+  <ul>
+  <li>Peter Naur, <a href="https://gwern.net/doc/cs/algorithm/1985-naur.pdf">“Programming as Theory Building”</a> (1985). The real product of programming is the programmer's understanding.</li>
+  <li>Fred Brooks, “No Silver Bullet” (1986). Essential versus accidental complexity: the question to ask of every agent claim.</li>
+  </ul>
+  <h3><span>History cases</span></h3>
+  <ul>
+  <li>Draw boundaries and map them: <a href="https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf">U.S. SEC, In the Matter of Knight Capital Americas LLC (2013).</a> A repurposed flag and one server left on old code.</li>
+  <li>Know what correct means: Ariane 5 Flight 501 Inquiry Board report (1996). Reused code running under a specification nobody had restated.</li>
+  <li>Make your tests omniscient: John Knight and Nancy Leveson, “An Experimental Evaluation of the Assumption of Independence in Multiversion Programming” (IEEE TSE, 1986). Independent programmers did not fail independently: a warning for stacking AI reviewers.</li>
+  <li>Test the tests: Nancy Leveson and Clark Turner, <a href="https://escholarship.org/content/qt5dr206s3/qt5dr206s3_noSplash_4453efa62859a16d187fa5e66d414ac2.pdf">“An Investigation of the Therac-25 Accidents”</a> (IEEE Computer, 1993).</li>
+  <li>Write the compiler, not the code: Ken Thompson, <a href="https://doi.org/10.1145/358198.358210">“Reflections on Trusting Trust”</a> (CACM, 1984).</li>
+  </ul>
 
   <h2><span>Homework and Projects</span></h2>
   <p>(To be filled in.)</p>
