@@ -1,0 +1,237 @@
+/* CS 7150 Fall 2026 syllabus.
+   The page body is a Canvas export, so this styles the exported markup rather than
+   asking it to change: four tables carry a class, and schedule rows are tagged
+   .milestone (a quiz or the midterm), .panel (a student-led discussion) and .off. */
+
+:root {
+  --ink:        #1a1d21;
+  --ink-soft:   #4a5158;
+  --ink-faint:  #7b838b;
+  --bg:         #fbfaf8;
+  --panel:      #ffffff;
+  --rule:       #dcd8d2;
+  --rule-soft:  #ebe8e3;
+  --accent:     #8a2b2b;
+  --accent-bg:  #fdf3f0;
+  --stripe:     #f6f4f1;
+  --measure:    66rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink:       #e8e6e3;
+    --ink-soft:  #b3b0ab;
+    --ink-faint: #8b8781;
+    --bg:        #16181b;
+    --panel:     #1d2024;
+    --rule:      #363a3f;
+    --rule-soft: #2a2e33;
+    --accent:    #e58b7b;
+    --accent-bg: #2a2020;
+    --stripe:    #1a1d20;
+  }
+}
+
+/* ---------- page ---------- */
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+        "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+.user_content {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 3rem 1.5rem 6rem;
+}
+
+/* ---------- headings ---------- */
+
+h1 {
+  font-size: 2.1rem;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.5rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 3px solid var(--accent);
+}
+
+h2 {
+  font-size: 1.42rem;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+  margin: 3.2rem 0 1rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--rule);
+}
+
+/* The first heading after the title does not need a rule above it. */
+h1 + h2 { border-top: 0; padding-top: 0; margin-top: 2rem; }
+
+h3 { font-size: 1.08rem; margin: 2rem 0 0.6rem; }
+
+/* ---------- text ---------- */
+
+p { margin: 0 0 1rem; }
+
+a {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  /* some links are bare URLs; let them break rather than widen the page */
+  overflow-wrap: anywhere;
+}
+a:hover { background: var(--accent-bg); }
+
+ol, ul { margin: 0 0 1.2rem; padding-left: 1.5rem; }
+li { margin-bottom: 0.55rem; }
+li > em:first-child { font-style: normal; font-weight: 600; }
+
+strong { font-weight: 650; }
+
+img { max-width: 100%; height: auto; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
+
+/* ---------- tables, shared ---------- */
+
+table { border-collapse: collapse; margin: 1.4rem 0 2rem; }
+td { vertical-align: top; }
+
+/* ---------- the 205-point grading table ---------- */
+
+.grades {
+  width: auto;
+  min-width: min(30rem, 100%);
+  background: var(--panel);
+  border: 1px solid var(--rule);
+}
+.grades td { padding: 0.55rem 1.1rem; border-top: 1px solid var(--rule-soft); }
+.grades tr:first-child td { border-top: 0; }
+.grades td:last-child {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  width: 5rem;
+  color: var(--ink-soft);
+}
+.grades tr:last-child td {
+  border-top: 2px solid var(--rule);
+  font-weight: 650;
+  color: var(--ink);
+}
+
+/* ---------- the class schedule ---------- */
+
+.schedule {
+  width: 100%;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+}
+.schedule td {
+  padding: 0.5rem 0.6rem;
+  border-top: 1px solid var(--rule-soft);
+}
+.schedule tr:nth-child(even) td { background: var(--stripe); }
+
+/* header row */
+.schedule tr:first-child td {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--panel);
+  border-top: 0;
+  border-bottom: 2px solid var(--rule);
+  box-shadow: 0 1px 0 var(--rule);
+  font-weight: 650;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.schedule td:nth-child(1) { width: 11rem; color: var(--ink-soft); }
+.schedule td:nth-child(2) { width: 8rem;  font-size: 0.8rem; color: var(--ink-faint); font-style: italic; }
+.schedule td:nth-child(3),
+.schedule td:nth-child(4) { width: 7.5rem; }
+.schedule td:nth-child(6) { width: 5.5rem; color: var(--ink-faint); font-size: 0.8rem; }
+
+/* a day something is due: quiz days and the midterm */
+.schedule tr.milestone td,
+.schedule tr.milestone:nth-child(even) td {
+  background: var(--accent-bg);
+}
+/* one rule down the left edge of the row, not one per cell */
+.schedule tr.milestone td:first-child { box-shadow: inset 3px 0 0 var(--accent); }
+.schedule tr.milestone td:nth-child(4) { color: var(--accent); font-weight: 650; }
+
+/* a student-led discussion */
+.schedule tr.panel td:nth-child(6) { color: var(--accent); font-weight: 600; }
+
+/* fall break */
+.schedule tr.off td { color: var(--ink-faint); font-style: italic; }
+
+/* ---------- suggested demonstrations ---------- */
+
+.demos {
+  width: 100%;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  font-size: 0.94rem;
+}
+.demos td { padding: 0.75rem 0.9rem; border-top: 1px solid var(--rule-soft); }
+.demos td:first-child { width: 14rem; }
+.demos tr:first-child td {
+  border-top: 0;
+  border-bottom: 2px solid var(--rule);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ---------- the two-column topic map ---------- */
+
+.topicmap { width: 100%; }
+.topicmap > tbody > tr > td { width: 50%; padding: 0 2rem 0 0; }
+.topicmap > tbody > tr > td:last-child { padding: 0 0 0 2rem; }
+.topicmap p { margin: 1.4rem 0 0.4rem; font-weight: 650; }
+.topicmap ul { margin-bottom: 0; }
+.topicmap li { margin-bottom: 0.2rem; font-size: 0.94rem; }
+
+/* ---------- narrow screens ---------- */
+
+@media (max-width: 900px) {
+  body { font-size: 15px; }
+  .user_content { padding: 2rem 1rem 4rem; }
+  h1 { font-size: 1.7rem; }
+  h2 { font-size: 1.25rem; }
+  /* let the wide tables scroll on their own rather than the whole page */
+  .schedule, .demos { display: block; overflow-x: auto; }
+  .schedule { font-size: 0.8rem; }
+  .schedule tr:first-child td { position: static; box-shadow: none; }
+  .topicmap, .topicmap > tbody, .topicmap > tbody > tr, .topicmap > tbody > tr > td {
+    display: block; width: auto; padding: 0 !important;
+  }
+}
+
+/* ---------- print ---------- */
+
+@media print {
+  :root { --bg: #fff; --panel: #fff; --stripe: #fff; --accent-bg: #fff; }
+  body { font-size: 10.5pt; color: #000; }
+  .user_content { max-width: none; padding: 0; }
+  a { color: #000; text-decoration: underline; }
+  h2 { page-break-after: avoid; }
+  tr, li { page-break-inside: avoid; }
+  .schedule tr:first-child td { position: static; }
+  .schedule tr.milestone td { box-shadow: none; font-weight: 650; }
+}
