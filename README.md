@@ -1,6 +1,6 @@
 # soacweb
 
-Source for <https://soac.baulab.info/>: SOAC, Scalable Oversight of AI Code.
+Source for <https://soac.baulab.info/>: CS 4973 SOAC, Scalable Oversight of AI Code (Northeastern).
 
 ## Layout
 
