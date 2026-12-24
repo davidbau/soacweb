@@ -18,6 +18,7 @@
 <div class="goal">
 <p>By now your squad knows how to go after its goal. That knowledge is in three places: your specification, your funnel, and several thousand lines of C that agents wrote and nobody has read end to end. Only the last of these actually runs.</p>
 <p>You have been writing a page of strategy since milestone 1: first stages and rules, then decisions riding in the back seat. Now it takes the wheel. Your team will make the staff's notation into its own small language for NetHack strategy. Your squad's page will drive the bot, the C it replaces will be deleted, and you will find out whether a stranger can read the result.</p>
+<p>The larger point is where your designs live. A design that sits in a document drifts away from the code. So hang every high-level design on the language: the goal and what counts as reaching it, the rules that must never break, the stages, the measure of better, the decisions. Then the checker, the funnel, the counts and the bot's behaviour all come from one page, and that page is the thing a person reads, reviews and changes.</p>
 </div>
 <p>This milestone covers the sixth principle: <em>define your language</em>. When code arrives faster than you can read it, change what has to be read. The <a href="m3-notes.html">notes and reading</a> explain it.</p>
 
@@ -52,6 +53,14 @@
 <h2><span>The squad part</span></h2>
 <h3><span>1. The strategy</span></h3>
 <p>Write <code>goals/GOAL/strategy</code> in your team's language. It must carry the decisions, not call out to C for them.</p>
+<p>It must also carry the design. Everything high-level you have written this term hangs on this page:</p>
+<ul>
+<li>What counts as reaching the goal, and the measure of better, from your specification: stated in the language, and the board's number for your goal is computed from that statement.</li>
+<li>What must never happen: the <code>never</code> lines, from which your checker is generated.</li>
+<li>The stages: the <code>stage</code> lines, from which your funnel is generated.</li>
+<li>The decisions: the <code>when … do</code> lines, which drive the bot and carry the counts.</li>
+</ul>
+<p>Go through your <code>SPEC.md</code> and <code>ANALYSIS.md</code> and mark each design statement with the line of the strategy that carries it. A statement with no line is either added to the strategy or struck from the document, and you say which. When the page and a document disagree, the page is what runs.</p>
 <h3><span>2. The same, or better on purpose</span></h3>
 <p>In milestone 2 your strategy rode in the back seat. Show that, driving, it plays games identical to the bot run by the C it replaced. Or list each difference and say why the new behaviour is the right one. Then delete the C.</p>
 <h3><span>3. Count</span></h3>
