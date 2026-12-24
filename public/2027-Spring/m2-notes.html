@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes for milestone 2: who checks the checker? CS 4973 SOAC</title>
+<link rel="stylesheet" href="syllabus.css">
+<link rel="stylesheet" href="hw.css">
+</head>
+<body>
+<div class="user_content enhanced">
+<p class="nav"><a href="index.html">Syllabus</a> · <a href="m1-notes.html">Notes for milestone 1</a> · <a href="m2.html">Milestone 2</a> · Notes and reading · <a href="m3-notes.html">Notes for milestone 3</a></p>
+<h1><span>Who checks the checker?</span></h1>
+<p class="kicker">Notes and reading for milestone 2. Weeks 11 and 12. Principle 5: test your tests. And principle 1 again.</p>
+<p class="draft">Draft.</p>
+
+<h2><span>Where we are</span></h2>
+<p>From staged starts, your squad's bot reaches its goal, and the skill it leans on runs on its own, on a hundred situations, checked against the truth. All hundred pass.</p>
+<p>What does that tell you? It depends entirely on the hundred. If they are a hundred open rooms, your pathfinder could be wrong about every door in the dungeon and you would never know. A passing test tells you something only if it <em>would have failed</em> had the code been wrong.</p>
+<p>So far you have taken that on faith. This milestone measures it.</p>
+
+<h2><span>First, look</span></h2>
+<p>In milestone 1 the bot was set down at the door. In a real game it has to get to the door, and most games will not. Your squad's number, "takes the prize in 12% of games that enter Sokoban", will be small, and a small number invites guessing. Someone will say the solver is too slow. Someone's agent will propose a rewrite.</p>
+<p>In week 1 the answer to guessing was to watch games. It still is, but you now have five hundred games a night and cannot watch them. So you build something that watches for you and shows you where to look.</p>
+<p>The simplest such instrument is a funnel. Cut the road to your goal into stages. Count how many games reach each. The stage where the count falls furthest is where your problem is, and it is very often not where you were working. A squad polishing its Sokoban solver may find that most games never reach Sokoban because the bot dies on the stairs above it.</p>
+<p>Three things make a funnel worth having.</p>
+<ul>
+<li><em>It has reasons, not only counts.</em> "140 stopped here" is a number. "140 died here, 122 of them to soldier ants" is a finding.</li>
+<li><em>It has two versions of each stage:</em> when the bot thought it passed, and when the truth says it did. Where they differ, the bot believes something false, and you know which belief.</li>
+<li><em>Every number opens a game.</em> A chart you cannot click through is a summary. One that drops you into the replay viewer at the moment a game went wrong is an instrument. Feynman's question from week 1 was what you actually know and how; a number you can trace to a recording is one you know.</li>
+</ul>
+<p>This is the thread called "invest in human insight" on the syllabus, made into a deliverable. Agents will produce changes as fast as you can ask for them. What they cannot do is tell you which change is worth asking for. That comes from a person looking at a good picture, and good pictures have to be built.</p>
+<p>It is also a guard on the second half of this milestone. Before you ask whether your tests are any good, know what the code is doing.</p>
+
+<h2><span>Principle 5: test your tests</span></h2>
+<p>The method is blunt. Break the code on purpose, in a small way. Run the tests. If they still pass, they were not testing that.</p>
+<p>The deliberately broken version is called a <em>mutant</em>, and the practice is mutation testing. The idea is from the 1970s. For decades it was thought too expensive to use, because there are so many ways to break a program. Two things changed. Machines got fast. And it turned out you do not need every mutant, only a sample of plausible ones, shown to a person at the moment they are reviewing the code.</p>
+<div class="reading">
+<p>Goran Petrović and Marko Ivanković, <a href="https://research.google/pubs/state-of-mutation-testing-at-google/">"State of Mutation Testing at Google"</a> (2018). How it is done on a codebase of two billion lines, and what they had to leave out to make it bearable.</p>
+</div>
+<p>Then agents arrived, and it turned out they are good at exactly the two hard parts: thinking of realistic ways code might be wrong, and writing a test that tells the broken version from the right one.</p>
+<div class="reading">
+<p>Christopher Foster et al., <a href="https://arxiv.org/abs/2501.12862">"Mutation-Guided LLM-based Test Generation at Meta"</a> (2025). Agents that plant realistic faults and then write the tests that catch them. Note how they decide a mutant is worth keeping.</p>
+</div>
+<p>Notice the turn this gives to the course. For ten weeks the agent has been the thing you oversee. Here it is a tool for overseeing: its fluency at producing plausible, subtly wrong code, the very thing that makes it risky, is what you want from a mutant generator.</p>
+
+<h3><span>What a surviving mutant means</span></h3>
+<p>A mutant your tests do not catch is one of three things.</p>
+<ul>
+<li><em>A hole.</em> The code is wrong and no test says so. Write the test.</li>
+<li><em>Not a fault.</em> The change makes no difference that matters: two orderings that are both fine, a bound that was never reached. Say why. Often the honest conclusion is that the original code was doing something unnecessary.</li>
+<li><em>A hole in the specification.</em> Nobody ever said what should happen in that case. The test cannot be written until someone decides. These are the most valuable of the three.</li>
+</ul>
+<p>You have met this once already, from the other side. In homework 3 your test games were scored on how many of the staff's broken beliefs they caught. Now you make the broken versions yourself.</p>
+
+<h3><span>What a serious test suite looks like</span></h3>
+<p>SQLite is a small database library that runs in nearly every phone and browser in the world. It has about 150 thousand lines of code and, for each of them, roughly 600 lines of tests.</p>
+<div class="reading">
+<p>SQLite, <a href="https://www.sqlite.org/testing.html">"How SQLite Is Tested."</a> Read sections 1 to 4 and 7. Look for three things you have now done yourself: more than one independent test harness, tests against other databases, and tests of the tests.</p>
+</div>
+<p>They go a step beyond mutants. They require that every branch in the code be taken both ways by some test, and they check that claim by machine. It is a different measure of the same thing: is there any part of this code that could be wrong without a test noticing?</p>
+
+<h2><span>The flag, and why it is the same idea</span></h2>
+<p>The other half of this milestone is putting your skill into the bot behind a flag, and showing that with the flag off, every game is identical to before.</p>
+<p>That is also a test of a test. When you later measure "flag on against flag off" and report a gain, the measurement means something only if flag off is truly the old bot. If merging your code changed play a little even when switched off, your baseline has moved and your comparison is measuring something else. The identical-games check is what makes the later number believable.</p>
+<p>It rests on homework 2. You can only say "identical" about a program that repeats.</p>
+
+<h2><span>The history case: Therac-25</span></h2>
+<p>Between 1985 and 1987 a radiation therapy machine, the Therac-25, gave six patients massive overdoses. Several died.</p>
+<p>Earlier models had hardware interlocks: physical switches that made a dangerous setting impossible. The Therac-25 removed them and relied on software, much of it carried over from the older machines, where it had run for years without known trouble. It had, in fact, the same faults. On the older machines the interlocks had been catching them silently, and so nobody knew.</p>
+<div class="reading">
+<p>Nancy Leveson and Clark Turner, <a href="https://web.stanford.edu/class/cs240/old/sp2014/readings/therac-25.pdf">"An Investigation of the Therac-25 Accidents"</a> (1993). Long, and worth all of it. If short of time: the introduction, the Tyler accidents, and the lessons at the end.</p>
+</div>
+<p>Read it as a story about untested checks. The software's record of safety was really the hardware's. No one had ever asked: if this code were wrong, what would tell us? When operators reported that the machine had hurt someone, the maker replied that it could not have, because the software had checks.</p>
+<p>Come to class in week 12 with an answer to this: name one check in your team's gate that has never, as far as you know, failed. How do you know it can?</p>
+
+<h2><span>The ring</span></h2>
+<p>There is a limit to breaking your own code. You break what you can imagine being wrong, and what you can imagine is roughly what you already tested. Knight and Leveson's finding from last milestone applies to you and your teammates too.</p>
+<p>So the last step hands your tests to people who think differently and have a reason to try: the next team round the ring. They get points for every real fault they can slip past your tests. You get points for closing each one within three days.</p>
+<p>Notice how the incentives are arranged. The attackers are paid to find weaknesses. The owners are paid to fix them, not to have had none. And everything found is published, so by the end the squads hold between them a set of tests none of them would have written alone.</p>
+<p>This is how open-source security works when it works, and it is one honest answer to the question in this page's title. Nobody can check their own checker completely. You arrange for someone else to want to.</p>
+
+<h2><span>The four classes, and what to read</span></h2>
+<p>The quiz is five minutes at the start of class 2, on the readings marked for it. It checks that you read them, not that you mastered them.</p>
+<table class="points">
+<tr><td>When</td><td></td><td>What</td></tr>
+<tr><td>Tue Mar 30, class 1</td><td></td><td>The milestone and the principle</td></tr>
+<tr><td>Thu Apr 1, class 2</td><td></td><td><strong>Quiz</strong> on Petrović and Ivanković; Leveson and Turner (the introduction, the Tyler accidents, and the lessons at the end). Claims are due</td></tr>
+<tr><td>Tue Apr 6, class 3</td><td></td><td>Each team shows its funnels and what they showed</td></tr>
+<tr><td>Thu Apr 8, class 4</td><td></td><td>Demonstrations. The ring begins. Next cycle's quiz readings are named</td></tr>
+</table>
+<p><em>Further reading</em>, not on the quiz: Foster et al.; "How SQLite Is Tested".</p>
+</div>
+</body>
+</html>

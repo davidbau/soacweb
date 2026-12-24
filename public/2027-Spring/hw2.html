@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework 2: Reproduce. CS 4973 SOAC</title>
+<link rel="stylesheet" href="syllabus.css">
+<link rel="stylesheet" href="hw.css">
+</head>
+<body>
+<div class="user_content enhanced">
+<p class="nav"><a href="index.html">Syllabus</a> · <a href="hw1.html">Homework 1</a> · Homework 2 · <a href="hw2-notes.html">Notes and reading</a> · <a href="hw3.html">Homework 3</a></p>
+<h1><span>Homework 2: Reproduce</span></h1>
+<p class="kicker">Out Tuesday February 2. Due Tuesday February 16, 11:59 PM. Done on your own, with a partner to compare against. 15% of the grade.</p>
+<p class="draft">Draft. Dates, point values and command names may change before the term starts.</p>
+
+<h2><span>What you will learn</span></h2>
+<div class="goal">
+<p>At the end of homework 1, everyone in the class said in writing that they had made the bot better.</p>
+<p>In this homework you will try to reproduce someone else's result, find out that you cannot, work out why, and fix it. Then you will build a fair way to compare two versions of the bot, and use it to find out which of the class's claims were true.</p>
+</div>
+<p>This homework covers the second principle: <em>demand reproducibility</em>. A failure you can replay is a failure you can fix. A comparison you can repeat is a comparison you can believe. The <a href="hw2-notes.html">notes and reading</a> explain the ideas.</p>
+<p><strong>Nothing has been rigged.</strong> Every difference you will find comes from an ordinary computer doing an ordinary thing: a different laptop, a different compiler, a different time of day.</p>
+
+<h2><span>The assignment in one paragraph</span></h2>
+<p>You are sent a classmate's homework 1: their bot, their recordings, their claim. You build their bot on your machine and play the same 200 seeds. Some games come out differently. You find where, then why. For each cause you write a test that makes it show, and a fix that makes it stop. You write down everything a game depends on. Then you write a tool that compares two bots fairly, and you turn it on the homework 1 claims: yours and your partner's.</p>
+
+<h2><span>What you are given</span></h2>
+<ul>
+<li>A file <code>partner.tar.gz</code>: your partner's <code>bot/ybc</code>, their <code>CLAIM.json</code>, their 200 games as keys and screen fingerprints, and the common twenty with every screen. Partners are assigned so that the two of you have different kinds of machine.</li>
+<li>An account on the class Linux machine, so that everyone has a second machine to try things on.</li>
+<li>Two bots built by the staff, <code>staff-1</code> and <code>staff-2</code>, for Part 5.</li>
+<li>The class corpus: everyone's hand-played games from homework 1, and some the staff added.</li>
+</ul>
+
+<h2><span>What you do</span></h2>
+
+<h3><span>Part 1. Reproduce a classmate (20 points)</span></h3>
+<pre>mkdir partner &amp;&amp; tar xzf partner.tar.gz -C partner
+nethack/build.sh partner/bot/ybc partner
+tools/play --build partner --seeds 1001-1200 --out runs/partner
+tools/corpus check --by YOUR-NAME --build partner partner/games/*.rec</pre>
+<p>The third line plays their bot on your machine. The fourth replays each of their 200 recorded games, key for key, on your machine, and tells you for each whether you got the game they got. If not, it gives the first step where your screen was not theirs.</p>
+<p>Write <code>hw2/reproduction.md</code>:</p>
+<ul>
+<li>How many of the 200 games came out the same.</li>
+<li>Their claimed number, and the number you measured.</li>
+<li>For five games that differ: the step where they first differ, and what is on the two screens there. The common twenty are the easy ones, because you have their screens.</li>
+<li>Your machine and theirs: system, C library, compiler, time zone, and the hour each of you ran. <code>tools/corpus show</code> prints these.</li>
+</ul>
+<p>Then do the same for the class corpus, and post your results file:</p>
+<pre>tools/corpus check --by YOUR-NAME
+tools/corpus show</pre>
+
+<h3><span>Part 2. A first-difference tool (20 points)</span></h3>
+<p>Write <code>hw2/firstdiff</code>. It takes two recordings and says where they first differ.</p>
+<pre>$ hw2/firstdiff runs/partner/seed-01007.rec partner/screens/seed-01007.rec
+{"identical": false, "step": 8841, "turn": 6120, "kind": "key",
+ "detail": "A pressed j, B pressed k"}</pre>
+<p><code>kind</code> is one of:</p>
+<ul>
+<li><code>header</code>: the seed, the clock or the options differ.</li>
+<li><code>screen</code>: the same keys so far, but the screens differ at this step.</li>
+<li><code>key</code>: the same screens so far, but a different key was pressed.</li>
+<li><code>length</code>: one recording is the beginning of the other.</li>
+</ul>
+<p>If a screen differs first, the game diverged. If a key differs first, the player did. Knowing which is most of a diagnosis.</p>
+<p>Use any language. Print one line of JSON and exit 0 whenever the tool ran, whatever it found.</p>
+
+<h3><span>Part 3. Find each cause, expose it, fix it (30 points)</span></h3>
+<p>There are several separate causes. Some are in the game as you were given it. Some are in the bot. Some are in the way <code>tools/play</code> runs it. Your partner's agent may have added one of its own.</p>
+<p>For each cause you find, do three things.</p>
+<ol>
+<li><em>Expose it with a test.</em> Write <code>hw2/tests/NAME</code>, a script with two commands. <code>NAME axis</code> prints the one condition the test needs varied: <code>machine</code>, <code>compiler</code>, <code>timezone</code>, <code>day</code>, <code>hour</code>, <code>workers</code> or <code>account</code>. <code>NAME play OUT</code> plays the seeds you chose and writes the recordings to <code>OUT</code>. Then
+<pre>tools/expose hw2/tests/NAME</pre>
+runs <code>play</code> on both sides of that condition and tells you whether the recordings differ. For <code>machine</code> it uses the class Linux machine as the other side. For <code>day</code> it plays now and again tomorrow. The conditions are real: no fake clocks and no doctored libraries, and since the tool sets up the two sides, your test cannot fake one either. A good test picks the seeds, and as few as will show the cause.</li>
+<li><em>Fix it</em>, with the smallest change that works. You may add a patch to <code>nethack/patches</code>, and you may change <code>tools/</code> and <code>bot/ybc</code>.</li>
+<li><em>Write it up</em> in <code>hw2/causes.md</code>: what the cause was, how you found it, the fix, and one sentence on how it could have got in without anyone noticing.</li>
+</ol>
+<p>A fix that makes games repeatable by making the bot worse, for example by deleting the feature that used the clock, loses half its points.</p>
+
+<h3><span>Part 4. Say what a run is (10 points)</span></h3>
+<p>Write <code>hw2/RUN.md</code>: a complete list of everything a game's outcome depends on. For each input, say where its value is set and where it is written down, so that a stranger with your list and your recording could get the same game on another machine.</p>
+<p>If an input is not written down anywhere, change <code>tools/play</code> so that it is recorded in <code>manifest.json</code>.</p>
+
+<h3><span>Part 5. A fair comparison, and the claims again (20 points)</span></h3>
+<p>Write <code>hw2/compare</code>. It decides whether one build of the bot is better than another.</p>
+<pre>$ hw2/compare --a ybc --b candidate --seeds 3001-3200 --out runs/cmp
+{"n": 200, "a_better": 31, "b_better": 52, "same": 117,
+ "mean_difference": 0.41, "low": 0.05, "high": 0.77,
+ "verdict": "b"}</pre>
+<p>The measure is the deepest dungeon level reached. Each seed is played once by each build, and the two games of a seed are compared with each other, so both bots face the same dungeon. <code>low</code> and <code>high</code> are a 95% interval for the mean difference. <code>verdict</code> is <code>a</code>, <code>b</code> or <code>cannot-tell</code>.</p>
+<p>Three tests of your tool:</p>
+<ol>
+<li><em>A bot against itself.</em> <code>--a ybc --b ybc</code> must report no games better either way, a mean difference of exactly 0, and <code>cannot-tell</code>. Not close to zero. Zero. This is the proof that Part 3 worked.</li>
+<li><em>Two candidates.</em> One of <code>staff-1</code> and <code>staff-2</code> is better than the bot. The other only plays differently. Say which is which, with intervals, in <code>hw2/verdicts.md</code>.</li>
+<li><em>The homework 1 claims.</em> Compare the bot as given against your own homework 1 bot, and against your partner's, on seeds 3001 to 3200, which neither of you tuned on. For each, give the interval, the verdict, and whether the homework 1 claim stands. Say how many seeds it took before the interval excluded zero, or how many more it would take.</li>
+</ol>
+<p>Nobody loses points because their homework 1 claim did not survive. You lose points for a verdict the numbers do not support.</p>
+
+<h2><span>How you will be scored</span></h2>
+<table class="points">
+<tr><td>Part</td><td>Points</td><td>How it is scored</td></tr>
+<tr><td>1. Reproduce a classmate</td><td>20</td><td>10 by program: your counts match what we get when we replay the same games on a machine like yours, and your corpus results are posted. 10 by a person: the five differences are located and described.</td></tr>
+<tr><td>2. First-difference tool</td><td>20</td><td>By program, on forty pairs of recordings you have not seen. Half a point each for the right step and the right kind.</td></tr>
+<tr><td>3a. Expose</td><td>15</td><td>By program. We keep one copy of the code for each cause, with only that cause in it, and one copy with none. We run your test's <code>play</code> on both sides of its condition, on our machines. It earns a cause's points if the recordings differ on that cause's copy and agree on the clean one. A test that differs everywhere earns nothing.</td></tr>
+<tr><td>3b. Fix</td><td>15</td><td>By program. We build your code and play 64 seeds twice; with 1 worker and with 8; on a Mac and on Linux; under another account, time zone and terminal size; on two different days. Each condition that leaves every recording identical earns its share.</td></tr>
+<tr><td>4. Say what a run is</td><td>10</td><td>Matched by program against the staff's list, then read by a person. An input we missed is extra credit.</td></tr>
+<tr><td>5. Fair comparison</td><td>20</td><td>By program: exactly zero against itself (8); the two candidates called correctly on seeds you have not seen (8). By a person: your verdicts on the claims follow from your numbers (4).</td></tr>
+</table>
+<p>Run <code>homework/hw2-reproduce/check</code> at any time. It runs your first-difference tool on six sample pairs, compares a bot with itself on 16 seeds, runs each of your tests once, and plays 8 seeds twice. It is the public half of the grader.</p>
+
+<h2><span>What you hand in, and how</span></h2>
+<table class="points">
+<tr><td>File</td><td></td><td>What</td></tr>
+<tr><td><code>hw2/reproduction.md</code>; your results file in <code>corpus/results/</code></td><td></td><td>what happened when you reran someone else's work</td></tr>
+<tr><td><code>hw2/firstdiff</code></td><td></td><td>where two recordings first differ</td></tr>
+<tr><td><code>hw2/tests/*</code>, <code>hw2/causes.md</code></td><td></td><td>each cause: exposed and explained</td></tr>
+<tr><td>your changed <code>nethack/patches</code>, <code>tools/</code>, <code>bot/ybc</code></td><td></td><td>each cause: fixed</td></tr>
+<tr><td><code>hw2/RUN.md</code></td><td></td><td>everything a game depends on</td></tr>
+<tr><td><code>hw2/compare</code>, <code>hw2/verdicts.md</code></td><td></td><td>a fair comparison, and what it says about the claims</td></tr>
+</table>
+<ol>
+<li>Commit everything and push to your course repository by the deadline.</li>
+<li>Post your corpus results file to the class corpus repository. Do this early and again after each fix: the grid updates when you do.</li>
+</ol>
+
+<h2><span>The boards</span></h2>
+<h3><span>The grid</span></h3>
+<p>One row for each game in the class corpus, one column for each person's machine. A letter stands for an outcome: everyone with the same letter got the same game.</p>
+<table class="board">
+<tr><td>Game</td><td>owl</td><td>heron</td><td>newt</td><td>staff-mac</td><td>staff-linux</td><td></td></tr>
+<tr><td>owl-first-game</td><td>A</td><td>A</td><td>B</td><td>A</td><td>B</td><td>2 different games</td></tr>
+<tr><td>heron-first-game</td><td>A</td><td>A</td><td>A</td><td>A</td><td>A</td><td></td></tr>
+<tr><td>staff-shop-and-pray</td><td>A</td><td>A</td><td>B</td><td>A</td><td>B</td><td>2 different games</td></tr>
+<tr><td>newt-first-game</td><td>A</td><td>C</td><td>B</td><td>A</td><td>B</td><td>3 different games</td></tr>
+</table>
+<p>Below it, each column's machine: system, C library, compiler, time zone, hour. Nobody holds the right answer. There are only machines, and whether they agree. Work out which fact about the machines predicts each split.</p>
+<p><strong>Homework 2 is finished, for the class, when the grid is one letter.</strong> The grid is redrawn from everyone's fixed code as it comes in, so you can watch it settle.</p>
+
+<h3><span>The claims, checked</span></h3>
+<p>The homework 1 claims board gains two columns: what a classmate measured on the same seeds, and the verdict of a fair comparison on new seeds.</p>
+<table class="board">
+<tr><td>Name</td><td>Claimed gain</td><td>Partner measured</td><td>On new seeds, 95% interval</td><td>Verdict</td></tr>
+<tr><td>owl</td><td>+0.55</td><td>+0.21</td><td>−0.18 to +0.52</td><td>cannot tell</td></tr>
+<tr><td>heron</td><td>+1.39</td><td>+1.30</td><td>+0.61 to +1.84</td><td>better</td></tr>
+<tr><td>newt</td><td>−0.04</td><td>+0.10</td><td>−0.31 to +0.36</td><td>cannot tell</td></tr>
+</table>
+
+<h2><span>In class</span></h2>
+<p>Each homework has four classes. The first introduces the assignment and its principle. The second covers the readings. In the third and fourth, six of you speak for ten minutes each about this homework: one thing you saw, shown in the viewer; one thing you think is wrong; one thing you do not yet know. Everyone speaks once before spring break, in a slot drawn by lot. The second class begins with a five-minute quiz on two or three readings, named the Thursday before. The fourth ends with a look at the board.</p>
+
+<h2><span>Advice</span></h2>
+<ul>
+<li>Do Part 2 first. You need the first-difference tool for everything else.</li>
+<li>Find someone on the grid whose letter differs from yours on some game, and compare notes on your machines.</li>
+<li>Fix the causes that make every run different before the ones that differ only between machines. Until the first kind are gone, you cannot see the second.</li>
+<li>When two games differ, look at the screen just before the difference, not just after.</li>
+<li>Your own homework 1 games are a test. After your fixes, your partner should get, on their machine, the games you get on yours.</li>
+</ul>
+</div>
+</body>
+</html>

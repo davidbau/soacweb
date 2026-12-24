@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teams: three bots, one upstream. CS 4973 SOAC</title>
+<link rel="stylesheet" href="syllabus.css">
+<link rel="stylesheet" href="hw.css">
+</head>
+<body>
+<div class="user_content enhanced">
+<p class="nav"><a href="index.html">Syllabus</a> · <a href="hw3.html">Homework 3</a> · Teams · <a href="m1.html">Milestone 1</a> · <a href="m2.html">Milestone 2</a> · <a href="m3.html">Milestone 3</a></p>
+<h1><span>Teams: three bots, one upstream</span></h1>
+<p class="kicker">Weeks 9 to 14, after spring break. 35% of the grade across three milestones.</p>
+<p class="draft">Draft. Three teams assumes about 30 to 36 students. With fewer than about 27 there will be two teams.</p>
+
+<h2><span>The idea</span></h2>
+<div class="goal">
+<p>For eight weeks you have worked alone on your own copy of the bot. After break the class becomes three teams of ten to twelve. Each team has its own bot and six weeks to make it play NetHack better.</p>
+<p>Every team's code is open to the whole class. This is a friendly open-source competition: you may take anything another team has written, if you can show that it does what they say it does.</p>
+</div>
+<p>That last condition is the course. Until now the code you did not write came from an agent. Now it also comes from eleven teammates, each with agents of their own, and from two other teams who would like to beat you. All of it arrives with a claim attached. Your job is to know which claims to believe.</p>
+
+<h2><span>Three bots, one upstream</span></h2>
+<ul>
+<li><strong>Upstream</strong> is the staff's repository. On the first day after break it holds the bot as given. Every team starts from it.</li>
+<li><strong>Each team has a fork.</strong> Everyone in the class can read it. Its members can write to it, through a gate.</li>
+<li><strong>Your team's first decision</strong> is which of the class's homework 3 fixes to take. All of them are on offer, each with its author's claim. That is the team part of <a href="m1.html">milestone 1</a>.</li>
+<li>When the staff have verified a change's claim, in any team, it is merged upstream with its authors' names on it. At the end of term, upstream is the class's bot: the best verified work of all three teams.</li>
+</ul>
+<p>Teams are made by the staff, balanced on the first three homeworks and mixed by kind of machine. They are announced on Thursday March 4. Each team chooses its own name.</p>
+
+<h2><span>Squads: something to go and get</span></h2>
+<p>Your team picks <strong>three goals from a list of twelve</strong> and puts a squad of about four on each. A goal is something a good NetHack player sets out to do, which the bot as given does badly or not at all.</p>
+<table class="points">
+<tr><td>Things to achieve</td><td></td><td>Done when the game's truth says</td></tr>
+<tr><td>Excalibur</td><td></td><td>the hero wields an artifact weapon</td></tr>
+<tr><td>Protection</td><td></td><td>a temple priest has granted at least one point</td></tr>
+<tr><td>The Sokoban prize</td><td></td><td>the bag or amulet from the top level is in the pack</td></tr>
+<tr><td>A blessed luckstone</td><td></td><td>the luckstone from the bottom of the mines is in the pack, and blessed</td></tr>
+<tr><td>The quest (stretch)</td><td></td><td>the quest artifact is in the pack</td></tr>
+<tr><td>The castle wand (stretch)</td><td></td><td>the wand of wishing is in the pack and a wish has been made</td></tr>
+</table>
+<table class="points">
+<tr><td>Things to maximize</td><td></td><td>The number, averaged over games</td></tr>
+<tr><td>Armour class</td><td></td><td>the best armour class the hero had</td></tr>
+<tr><td>Hit points</td><td></td><td>the largest maximum hit points the hero had; shown beside the highest experience level reached</td></tr>
+<tr><td>Depth</td><td></td><td>the deepest level reached</td></tr>
+<tr><td>Monsters vanquished</td><td></td><td>the summed difficulty of the monsters the hero killed; shown beside the plain count, the number of different kinds, and hit points lost per kill</td></tr>
+<tr><td>Magic put to use</td><td></td><td>spells that took effect, and wands, scrolls and potions used on purpose; shown beside how many the hero died still carrying</td></tr>
+<tr><td>Gold put to use or kept</td><td></td><td>gold paid to priests and shopkeepers, plus gold carried at the end</td></tr>
+</table>
+<ul>
+<li>Teams choose in turn on Thursday March 4. A goal may be taken by at most two teams. So some squads have a rival in another team, and every team lacks something another team is building.</li>
+<li>A team may take at most one stretch goal. Few real games get that far, so stretch goals are worked mostly from staged starts.</li>
+<li>Goals do not suit every role equally. Magic is mostly a Wizard's goal and Excalibur mostly a Valkyrie's. A claim names its roles.</li>
+<li>Achievements are measured as a rate among games that got the chance: of the games that entered Sokoban, in how many did the bot take the prize?</li>
+<li>A number can be farmed: a thousand newts on level 1 is not what "vanquished" means. So that goal sums difficulty and not heads, and every number is measured over games capped at the same number of turns.</li>
+<li>A goal reached by making the bot die sooner everywhere else is not reached. Every claim is read beside the deepest level reached on the same seeds.</li>
+</ul>
+<p>A goal cuts across the code. Getting the luckstone takes moving, fighting, and knowing what is blessed. So squads on one team will want to change the same files. That is what flags and the gate are for.</p>
+<p>Code still needs owners for review. Your team lists who must approve changes to each part of the bot, usually the squad whose goal leans on that part most.</p>
+
+<h2><span>How a change gets into your team's bot</span></h2>
+<ol>
+<li><strong>Put it behind a flag</strong> that starts off. With the flag off, the bot plays exactly as before.</li>
+<li><strong>Say what it changes</strong>, in one line: "only when a floating eye is adjacent".</li>
+<li><strong>Pass the gate.</strong> A program checks every pull request in a few minutes.</li>
+<li><strong>Get one approval</strong> from an owner of the code you touched.</li>
+<li><strong>Survive the night.</strong> Each night your bot plays seeds nobody has seen. A change that makes it worse is reverted.</li>
+</ol>
+<h3><span>What the gate checks</span></h3>
+<ul>
+<li>It builds, and runs clean under the memory checkers.</li>
+<li>The bot reads only what a player could see.</li>
+<li>The same seed gives the same game every time, on a Mac and on Linux.</li>
+<li>Every squad's saved situations and test games still pass.</li>
+<li>With your flag off, games are identical to before.</li>
+<li>With your flag on, games are identical until a turn where your one-line condition holds.</li>
+</ul>
+<p>You have built a small version of every one of these checks already, in homeworks 1 to 3. The staff run one gate for each team. It is the same program for all three.</p>
+<p>A flag lives two weeks at most. Then it becomes the default or is deleted. A team keeps at most twelve alive.</p>
+
+<h2><span>Taking another team's work</span></h2>
+<p>Anything in another team's fork may be adopted. It goes through the same five steps, and two more:</p>
+<ul>
+<li>The commit says where it came from.</li>
+<li>The pull request includes <em>your own</em> reproduction of the claim that came with it, on your bot, with your own compare tool. Their number is not evidence. Yours is.</li>
+</ul>
+<p>The team that wrote an adopted change gets credit. So does the team that adopted it. Sharing is worth more than hoarding.</p>
+<p>A change that leans on something the other team did differently will not drop in cleanly. Working out why is the job.</p>
+
+<h2><span>The board</span></h2>
+<p>Every night the three bots and upstream play the same held-out seeds as a Valkyrie, a Wizard, an Archeologist and a Monk. The numbers below are made up, to show what the board looks like.</p>
+<table class="board">
+<tr><td>Valkyrie, 300 seeds</td><td>Mean deepest level</td><td>Reached level 10</td><td>Belief violations per game</td><td>Lines a person must trust</td><td>Flags on</td></tr>
+<tr><td>team one</td><td>10.4</td><td>49%</td><td>0.0</td><td>58,200</td><td>5</td></tr>
+<tr><td>team two</td><td>10.9</td><td>52%</td><td>0.3</td><td>61,900</td><td>9</td></tr>
+<tr><td>team three</td><td>9.8</td><td>46%</td><td>0.0</td><td>44,100</td><td>3</td></tr>
+<tr><td>upstream</td><td>9.6</td><td>44%</td><td>0.0</td><td>60,300</td><td>0</td></tr>
+<tr><td>the bot in week 9</td><td>9.1</td><td>41%</td><td>6.2</td><td>60,300</td><td>0</td></tr>
+</table>
+<h3><span>Every goal, every team, every role</span></h3>
+<p>All twelve goals are measured every night for all three bots in all four roles, whether or not a team chose that goal. One table for each role:</p>
+<table class="board">
+<tr><td>Wizard, 300 seeds</td><td>team one</td><td>team two</td><td>team three</td><td>upstream</td><td>week 9</td></tr>
+<tr><td>Excalibur</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td></tr>
+<tr><td>Protection</td><td>6%</td><td><strong>44%</strong></td><td>5%</td><td>5%</td><td>5%</td></tr>
+<tr><td>Sokoban prize</td><td><strong>11%</strong></td><td><strong>19%</strong></td><td>0%</td><td>0%</td><td>0%</td></tr>
+<tr><td>Blessed luckstone</td><td>0%</td><td>0%</td><td><strong>6%</strong></td><td>0%</td><td>0%</td></tr>
+<tr><td>Armour class</td><td><strong>5.8</strong></td><td>7.9</td><td>8.0</td><td>8.1</td><td>8.1</td></tr>
+<tr><td>Maximum hit points</td><td>41</td><td>47</td><td>39</td><td>38</td><td>38</td></tr>
+<tr><td>Deepest level</td><td>6.9</td><td><strong>7.8</strong></td><td>6.4</td><td>6.2</td><td>6.2</td></tr>
+<tr><td>Monsters vanquished</td><td>212</td><td>260</td><td>198</td><td>190</td><td>190</td></tr>
+<tr><td>Magic put to use</td><td>9</td><td>8</td><td><strong>31</strong></td><td>8</td><td>8</td></tr>
+<tr><td>Gold put to use or kept</td><td>610</td><td>1,480</td><td><strong>2,310</strong></td><td>590</td><td>590</td></tr>
+</table>
+<p>Bold marks a goal that team chose. Read across a row to see who is ahead on a goal and who has not tried. That second group is looking at something to adopt. Read down a column to see what a team's choices did to everything else: team two bought protection and its hit points and depth went up with it.</p>
+<p>Read the four role tables side by side, too. A change that helps Valkyries and hurts Wizards shows up nowhere else.</p>
+<p>Below it are the comparisons between each pair of teams, with intervals. Most nights the honest verdict between two teams is "cannot tell".</p>
+<p>The board has more than one column on purpose. Team two goes deepest and believes false things. Team three is a level behind with a quarter less code to trust. Which is the better bot is a real question, and you will argue about it.</p>
+<p>Each team has an advocate for each role, who looks at how that role died this week and tells the squads what would help most.</p>
+
+<h2><span>Your grade does not depend on your team's rank</span></h2>
+<p>The board is for fun and for evidence. Grades come from the things this course teaches: claims that hold, tests that catch faults, changes that are contained. Two squads in different teams with the same goal are graded against their own claims, never against each other.</p>
+<table class="points">
+<tr><td>In every milestone</td><td>Share</td><td></td></tr>
+<tr><td>The claim was filed on time, a program can check it, and it is not trivially true</td><td>15%</td><td>squad</td></tr>
+<tr><td>The staff's re-run meets the claim</td><td>35%</td><td>squad</td></tr>
+<tr><td>The checks: no violations on the re-run; the gate passed on every change you merged</td><td>25%</td><td>squad</td></tr>
+<tr><td>The team part</td><td>15%</td><td>team</td></tr>
+<tr><td>The demo</td><td>10%</td><td>squad</td></tr>
+</table>
+<p>The gate records who wrote each accepted change. Every student must land at least one. Marks are adjusted for each person by what the gate credits to them and by a short peer assessment.</p>
+
+<h2><span>The three milestones</span></h2>
+<table class="points">
+<tr><td>Milestone</td><td>Due</td><td>Your squad</td><td>Your team</td></tr>
+<tr><td><a href="m1.html">1. Specify it, and make it work on its own</a></td><td>Thu Mar 25</td><td>A specification of your goal: what correct means, what better and worse mean, the approach and its tradeoffs. Then, from staged starts, the bot reaches it, and a check that knows the truth says so</td><td>Decide which homework 3 fixes to take, checking each claim</td></tr>
+<tr><td><a href="m2.html">2. See it work in the real game</a></td><td>Thu Apr 8</td><td>It reaches your goal in real games, behind a flag. A picture and analysis of where the games are lost. Your tests catch broken versions</td><td>The ring: hunt for holes in another team's tests</td></tr>
+<tr><td><a href="m3.html">3. Write the strategy, not the code</a></td><td>Thu Apr 22</td><td>Your goal's strategy, written in your team's language, replaces the C. A stranger can read it. The bot is no worse, with evidence</td><td>Design a small language for NetHack strategy; adopt something from another team</td></tr>
+</table>
+
+<h2><span>Each week</span></h2>
+<ul>
+<li>Two members of each team are that team's <em>integration crew</em>. They sort out changes that conflict, look into the night's reverts, and report in class on Thursday. Everyone takes a turn.</li>
+<li>Each milestone has four classes: the milestone and its principle; a five-minute quiz, then the readings; work in progress from each team; then the demonstrations and the board.</li>
+</ul>
+
+<h2><span>Who decides what</span></h2>
+<ul>
+<li>The gate decides whether a change is correct.</li>
+<li>The code's owners decide whether it is readable and belongs.</li>
+<li>The nightly run decides whether it helped.</li>
+<li>The staff own the gates, the held-out seeds, the answer keys and upstream. No team, and nobody's agent, can change those.</li>
+</ul>
+</div>
+</body>
+</html>

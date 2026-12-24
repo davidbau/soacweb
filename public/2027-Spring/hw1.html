@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homework 1: Watch, map, improve. CS 4973 SOAC</title>
+<link rel="stylesheet" href="syllabus.css">
+<link rel="stylesheet" href="hw.css">
+</head>
+<body>
+<div class="user_content enhanced">
+<p class="nav"><a href="index.html">Syllabus</a> · Homework 1 · <a href="hw1-notes.html">Notes and reading</a> · <a href="hw2.html">Homework 2</a> · <a href="hw3.html">Homework 3</a></p>
+<h1><span>Homework 1: Watch, map, improve</span></h1>
+<p class="kicker">Out Thursday January 14. Due Tuesday February 2, 11:59 PM. Done on your own. 15% of the grade.</p>
+<p class="draft">Draft. Dates, point values and command names may change before the term starts.</p>
+
+<h2><span>What you will learn</span></h2>
+<div class="goal">
+<p>You have been handed a program of about 100,000 lines of C that plays NetHack. AI agents wrote it. Their reports say it works.</p>
+<p>By the end of this homework you will have found out for yourself what it does, drawn a map of it you can use for the rest of the term, and made it a little better. You will also have learned how far to trust what an agent tells you about code, including code it has just changed for you.</p>
+</div>
+<p>This homework covers the first principle of the course: <em>see for yourself</em>. Watch what the bot does, and map what it is, before you believe any summary of either. The <a href="hw1-notes.html">notes and reading</a> explain why they come first.</p>
+<p>You may use AI agents for anything here. Use them a lot. The homework is built so that you have to check what they say.</p>
+
+<h2><span>The assignment in one paragraph</span></h2>
+<p>Play NetHack once yourself. Watch the bot play twenty games, closely, then run it on 200. Work out what kills it. Find the faults in it: some we planted, some nobody planted. Draw a map of the code. Fix a little of what you found, in at most 150 lines. Run the 200 games again and say, in writing, how much better your bot is.</p>
+<p>Everyone uses the same seeds: <strong>1001 to 1200</strong>. The first twenty, <strong>1001 to 1020</strong>, are the <em>common twenty</em>. Everyone studies those closely, so we can talk about the same games in class.</p>
+
+<h2><span>Before you start</span></h2>
+<p>You need a Mac or a Linux machine (on Windows, use WSL2). Follow the setup page in the course repository; it takes about ten minutes. When it works, this plays three games and tells you how they ended:</p>
+<pre>nethack/fetch.sh
+nethack/build.sh bot/ybc
+tools/play --build ybc --seeds 1001-1003 --out runs/try</pre>
+
+<h2><span>What you do</span></h2>
+
+<h3><span>Part 1. Play the game (10 points)</span></h3>
+<p>You cannot judge a player of a game you have not played.</p>
+<pre>tools/human --seed 2027 --out hw1/my-game.rec</pre>
+<p>Play until you die, or reach dungeon level 4, or pass turn 2,000. The <code>?</code> key in the game is the manual, and the repository has a one-page primer on surviving the first ten minutes. Then give your game to the class:</p>
+<pre>tools/corpus add hw1/my-game.rec --as first-game --by YOUR-MADE-UP-NAME --what "my first game"</pre>
+<p>Choose a made-up name and keep using it. It is how you appear on every board in this course.</p>
+
+<h3><span>Part 2. Watch the bot die (20 points)</span></h3>
+<pre>tools/play --build ybc --seeds 1001-1020 --out runs/hw1-twenty
+tools/view runs/hw1-twenty</pre>
+<p>The viewer opens in your browser. A recording holds the screen before every key the bot pressed. You can drag through a game, see where the hit points went and what took them, and put two games side by side.</p>
+<p>Watch all twenty to the end. Then run all 200, which takes one to three hours depending on your laptop:</p>
+<pre>tools/play --build ybc --seeds 1001-1200 --out runs/hw1-before
+tools/pack runs/hw1-before hw1/before.tar.gz</pre>
+<p>Write <code>hw1/deaths.md</code>, at most 400 words: what kills this bot, how often each, and how sure you are. Include a table of counts over all 200 games, and say how you counted. An agent can read 200 final screens faster than you can. Say how you checked what it told you.</p>
+
+<h3><span>Part 3. Find what is wrong (25 points)</span></h3>
+<p>The bot has faults in it. We planted at least six, and each of those shows itself in at least 15 of your 200 games. Some change what the bot does in an obvious way. Some only make it believe something false. There are also faults nobody planted, and those are worth more.</p>
+<p>For each fault you find, add an entry to <code>hw1/findings.json</code>:</p>
+<pre>{"seed": 1017, "step": 9120,
+ "what": "Walks into the same wall for 40 turns. It thinks the doorway at 44,9 is open floor.",
+ "where": "bot/ybc/navigation/grid.c"}</pre>
+<ul>
+<li><code>seed</code> and <code>step</code>: one place in your own 200 games where the fault can be seen on screen.</li>
+<li><code>what</code>: what you saw, and what you think the bot wrongly believed.</li>
+<li><code>where</code>: the file you think is responsible. A directory earns part credit.</li>
+</ul>
+<p>Hand in at most twelve. Wrong ones cost nothing.</p>
+<p><em>Show it, if you can.</em> You can replay a game up to any key and then take the keyboard yourself:</p>
+<pre>tools/replay runs/hw1-twenty/seed-01017.rec --build ybc --to 9100 --then tty --out hw1/whatif-1017.rec</pre>
+<p>If your line of play outlives the bot's by 1,000 turns, hand the recording in with the finding. It is extra credit, and it is the most convincing bug report there is.</p>
+
+<h3><span>Part 4. Map it (15 points)</span></h3>
+<p>Write <code>hw1/MAP.md</code>, at most two pages. It is for you in week 9, when you will need to answer "where would I look?" in a hurry. Draw the pieces of the bot, say in one line what each is for, and draw which pieces talk to which.</p>
+<p>Mark every place the bot learns something about the game, and whether it learns it from what a player could see or from inside the game. You will need this distinction all term.</p>
+<p>Answer the fifteen where-is-it questions in the repository in <code>hw1/map.json</code>. Each answer is a file and a function.</p>
+<p>End <code>MAP.md</code> with a short section: three things an agent told you about this code that turned out to be false, and how you found out.</p>
+
+<h3><span>Part 5. Make it better, and say by how much (20 points)</span></h3>
+<p>Fix some of what you found. Keep it small: <strong>at most 150 changed lines, in at most five files, all under <code>bot/ybc</code></strong>. Use your agents. Read what they write.</p>
+<pre>tools/play --build ybc --seeds 1001-1200 --out runs/hw1-after
+tools/pack runs/hw1-after hw1/after.tar.gz --full 1001-1020 hw1/after-screens.tar.gz</pre>
+<p>Then write <code>hw1/CLAIM.json</code>:</p>
+<pre>{"measure": "mean deepest level over seeds 1001-1200",
+ "before": 9.05, "after": 9.60,
+ "claim": "My change makes the bot reach deeper levels.",
+ "because": "It no longer starves on level 3 after a shopkeeper blocks the door (findings 2 and 5)."}</pre>
+<p><strong>You are not graded here on whether the claim is true.</strong> In homework 2 a classmate will be given your code and your recordings and asked to reproduce your numbers. Write the claim you would want to defend.</p>
+
+<h2><span>How you will be scored</span></h2>
+<table class="points">
+<tr><td>Part</td><td>Points</td><td>How it is scored</td></tr>
+<tr><td>1. Play the game</td><td>10</td><td>By program. Your recording replays, is on seed 2027, was played by hand, and got far enough. Your game is in the class corpus.</td></tr>
+<tr><td>2. Watch the bot die</td><td>20</td><td>5 by program: all 200 games are handed in and replay. 15 by a person: your counts are right, and you say how you know.</td></tr>
+<tr><td>3. Find what is wrong</td><td>25</td><td>By program. We replay your own games through a copy of the bot that logs each moment a planted fault acts. A finding counts if its step is within 200 steps after such a moment and it names the right file (full) or directory (half). Four found is full marks.</td></tr>
+<tr><td>4. Map it</td><td>15</td><td>8 by program: the fifteen questions, against a key. 7 by a person: the map, and the three false things.</td></tr>
+<tr><td>5. Make it better</td><td>20</td><td>By program. The change is small, is where you say, builds, and touches a fault you reported. The claim says what was measured. Its truth is not scored.</td></tr>
+<tr><td>Extra credit</td><td>up to 10</td><td>Each planted fault beyond four. A real fault we did not plant, confirmed by the staff. A what-if recording that outlives the bot.</td></tr>
+</table>
+<p>Nothing here is scored on how strong your bot is. Run <code>homework/hw1-watch-and-map/check</code> at any time: it tells you whether each file is present and well made. It cannot tell you whether your findings are right.</p>
+
+<h2><span>What you hand in, and how</span></h2>
+<table class="points">
+<tr><td>File</td><td></td><td>What</td></tr>
+<tr><td><code>hw1/my-game.rec</code>, and your entry in <code>corpus/</code></td><td></td><td>your own game</td></tr>
+<tr><td><code>hw1/before.tar.gz</code></td><td></td><td>200 games of the bot as given: keys and screen fingerprints</td></tr>
+<tr><td><code>hw1/deaths.md</code></td><td></td><td>what kills it</td></tr>
+<tr><td><code>hw1/findings.json</code></td><td></td><td>what is wrong with it</td></tr>
+<tr><td><code>hw1/MAP.md</code>, <code>hw1/map.json</code></td><td></td><td>where things are</td></tr>
+<tr><td>your changed <code>bot/ybc</code></td><td></td><td>the fix</td></tr>
+<tr><td><code>hw1/after.tar.gz</code>, <code>hw1/after-screens.tar.gz</code></td><td></td><td>200 games of your bot; the common twenty with every screen</td></tr>
+<tr><td><code>hw1/CLAIM.json</code></td><td></td><td>what you say you achieved</td></tr>
+</table>
+<ol>
+<li>Commit everything except the three <code>.tar.gz</code> files and push to your course repository by the deadline.</li>
+<li>Upload the three <code>.tar.gz</code> files to the homework 1 assignment on Canvas. Together they are under 100 MB.</li>
+<li>Keep <code>runs/hw1-before</code> and <code>runs/hw1-after</code> on your machine until homework 2 is over.</li>
+</ol>
+
+<h2><span>The boards</span></h2>
+<p>Three pages on the course site update as people hand things in. All use made-up names.</p>
+<ul>
+<li><em>The common twenty.</em> After the deadline, every student's bot on the same twenty games, side by side. Pick seed 1007 and watch how 36 bots handled the same dungeon.</li>
+<li><em>The corpus.</em> Every hand-played game the class has contributed, and how much of NetHack the corpus has reached. A game that goes somewhere no other game has gone moves the count.</li>
+<li><em>The claims.</em> Every student's claimed improvement, in one table, marked <strong>not yet checked</strong>.</li>
+</ul>
+<table class="board">
+<tr><td>Name</td><td>Before</td><td>After</td><td>Claimed gain</td><td>Checked</td></tr>
+<tr><td>owl</td><td>9.05</td><td>9.60</td><td>+0.55</td><td>not yet</td></tr>
+<tr><td>heron</td><td>9.01</td><td>10.40</td><td>+1.39</td><td>not yet</td></tr>
+<tr><td>newt</td><td>9.12</td><td>9.08</td><td>−0.04</td><td>not yet</td></tr>
+</table>
+<p>Look at that last column. Homework 2 is about filling it in.</p>
+
+<h2><span>In class</span></h2>
+<p>Each homework has four classes. The first introduces the assignment and its principle. The second covers the readings. In the third and fourth, six of you speak for ten minutes each about this homework: one thing you saw, shown in the viewer; one thing you think is wrong; one thing you do not yet know. Everyone speaks once before spring break, in a slot drawn by lot. The second class begins with a five-minute quiz on two or three readings, named the Thursday before. The fourth ends with a look at the board.</p>
+
+<h2><span>Advice</span></h2>
+<ul>
+<li>Start the 200-game run in the first week. It takes hours, and everything else waits on it.</li>
+<li>Do daily work on the common twenty. Twenty games take a few minutes.</li>
+<li>Watch games before you read code. You will read the code very differently once you have seen the bot stand still while a jackal eats it.</li>
+<li>When an agent tells you where something happens in the code, open the file and look.</li>
+<li>When an agent tells you its fix worked, run the games.</li>
+</ul>
+</div>
+</body>
+</html>
