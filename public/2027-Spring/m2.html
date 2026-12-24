@@ -16,11 +16,11 @@
 
 <h2><span>What you will learn</span></h2>
 <div class="goal">
-<p>From a staged start your bot reaches its goal. In a real game it mostly will not, and a success rate will not tell you why. You will build the picture that does: where, on the way to the goal, the games are lost.</p>
-<p>Your skill also passes its tests. How good are the tests? You will find out by breaking your own code on purpose and seeing whether they notice. Then another team will try to break it in ways you did not think of.</p>
+<p>By now you are collecting a great many numbers: a rate for your goal, a count at every stage, a count on every line of your strategy, twelve measures on the nightly board. This milestone is about those numbers. You will learn to <em>see</em> them, in pictures that show where the games are lost, and to <em>validate</em> them: to show that each one measures what you say it measures.</p>
+<p>A measurement is a test, and it can be wrong like any other. A number is worth trusting when you have opened the games behind it, and when breaking the bot on purpose makes it move. You will do both. Then another team will try to find what your measures and tests miss.</p>
 <p>You will also put your skill into your team's bot in a way that provably changes nothing until it is switched on.</p>
 </div>
-<p>This milestone covers the fifth principle: <em>test your tests</em>. It also returns to the first, <em>see for yourself</em>, now with instruments you build. The <a href="m2-notes.html">notes and reading</a> explain the idea and where it came from.</p>
+<p>This milestone covers the fifth principle: <em>test your tests</em>, where the tests include every measure you rely on. It also returns to the first, <em>see for yourself</em>, now with instruments you build. The <a href="m2-notes.html">notes and reading</a> explain the idea and where it came from.</p>
 
 <h2><span>The squad part</span></h2>
 <h3><span>1. Into the bot, behind a flag</span></h3>
@@ -47,6 +47,7 @@
 </table>
 <p>Three things about this table. The largest loss is not where the squad was working: 140 games die between Minetown and the bottom. The last two rows differ, and the difference is a belief fault. And every number is a link: one click opens a game in the replay viewer at the step where it stopped, with your stages marked on its timeline, the bot's above and the truth's below.</p>
 <p>Write <code>goals/GOAL/ANALYSIS.md</code>, two pages: where the games are lost, the three recordings that show it best, what you changed because of what you saw, and the funnel before and after. Say which stage surprised you.</p>
+<p><em>Validate the numbers.</em> For each number in your funnel, and for your goal's column on the board, show that it is right. Open ten games from each stage in the viewer, chosen by lot, and record whether the stage really happened where the funnel says: put the tally in <code>ANALYSIS.md</code>. Then show that the number can move: name a broken version of the bot from part 5 that should change it, and show that it does. A measure that no broken bot can move is measuring nothing. If you find the board's measure for your goal is wrong or can be gamed, say so; a confirmed report earns the same credit as a hole found in the ring.</p>
 <h3><span>3. The strategy in the back seat</span></h3>
 <p>Now add the decisions to your strategy file: <code>when</code> lines that say what to do in each stage. They still do not drive. The engine runs your page in the back seat of the bot: at every step it says what your page would have decided, beside what the C actually did, and logs where they differ.</p>
 <pre>goal luckstone
@@ -107,7 +108,7 @@
 <tr><td>Part</td><td>Share</td><td>How it is scored</td></tr>
 <tr><td>The claim</td><td>10%</td><td>On time, two numbers, each at or above the published floor.</td></tr>
 <tr><td>The re-run</td><td>25%</td><td>Half for the game rate: the staff play 500 seeds with your flag on. Half for the catch rate: the staff run their own broken versions, which you have not seen, against your tests.</td></tr>
-<tr><td>The picture and the analysis</td><td>20%</td><td>Read by a person. Does the funnel show where games are lost? Do the bot's stages agree with the truth's, and is it shown where they do not? Did what you saw change what you built?</td></tr>
+<tr><td>The picture and the analysis</td><td>20%</td><td>Read by a person. Does the funnel show where games are lost? Do the bot's stages agree with the truth's, and is it shown where they do not? Are the numbers validated: games opened and tallied, and each measure shown to move when the bot is broken? Did what you saw change what you built?</td></tr>
 <tr><td>The checks</td><td>20%</td><td>With the flag off, 500 games identical to your team's nightly bot, or this row is zero. With it on, your checker and the staff's report nothing. The gate passed on every change you merged.</td></tr>
 <tr><td>The team part</td><td>15%</td><td>The ring: holes your team found, and holes in your tests that you closed. A team whose tests had no holes scores the closing half in full.</td></tr>
 <tr><td>The demo</td><td>10%</td><td>Four minutes: your funnel, one game opened from it, and one broken version your tests missed.</td></tr>
