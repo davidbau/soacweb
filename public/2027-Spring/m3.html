@@ -23,30 +23,43 @@
 <p>This milestone covers the sixth principle: <em>define your language</em>. When code arrives faster than you can read it, change what has to be read. The <a href="m3-notes.html">notes and reading</a> explain it.</p>
 
 <h2><span>The idea</span></h2>
-<pre>goal luckstone
-  stage reach-bottom
-    when in mines and hp above half        descend
-    when in minetown and gold >= 400*(xl+1) and not protected
-                                           do protection
-    never descend while luck may be below 0
-  stage find-stone
-    when at mines-end and not seen stone   search spots from map mines-end
-  stage bless
-    when holding stone and stone not known blessed and holding holy-water
-                                           dip stone in holy-water
-    when holding stone and stone may be cursed
-                                           drop stone</pre>
+<pre>plan stone_first(mines: Branch)
+  when    mines_known and not carrying_luckstone
+  set     spend_target = holy_water
+  enables blessed_stone(mines)
+  drop    when carrying_confirmed_blessed_luckstone
+
+goal blessed_stone(mines: Branch)
+    done    carrying_confirmed_blessed_luckstone
+    measure done among reached(mines_end)
+    stage   reach_bottom, find_stone, pick_up, bless
+    method use_water
+        need carry_stone(mines)
+        need holy_water()
+        use  bless_verified_stone
+
+choose pack: Set&lt;Item&gt;
+  from    carried_or_underfoot
+  within  total_weight &lt;= unburdened_capacity
+  require contains(luckstone), food_nutrition &gt;= 800
+  value   item_value(i)
+  bonus   holy_water + luckstone : 60
+  exclude two_handed_weapon + shield
+
+never descend when luck_may_be_negative
+never dip(luckstone) when water_not_known_holy</pre>
 <p>That is an illustration, not a design. Yours will look different. What matters is that a NetHack player who cannot read C can read it, say "that is wrong, you never go down with luck unknown", and be right.</p>
 <p>A small engine in the bot runs the strategy. The C that used to hold those decisions goes away. What a person must trust is now a page of strategy and the engine.</p>
-<p>You have most of the vocabulary already. The stages are the ones in your funnel. The conditions are questions to the beliefs from homework 3: "luck may be below 0" asks a range. The <code>never</code> lines are the rules from your specification.</p>
+<p>Three things are new in this milestone. A <code>plan</code> is a commitment: it sets preferences that the rest of the strategy reads, and says when it is dropped. A <code>choose</code> states a packing problem, what fits, what is required, what each thing is worth, what goes well together and what must not, and a built-in solver does the packing. You never write the search. And the page now drives.</p>
+<p>You have most of the vocabulary already. The stages are the ones in your funnel. The conditions are questions to the beliefs from homework 3: <code>luck_may_be_negative</code> asks a range. The <code>never</code> lines are the rules from your specification. The numbers after <code>value</code> and <code>bonus</code> are claims about the game, and you validated numbers in milestone 2.</p>
 
 <h2><span>The team part: the language</span></h2>
-<p>The staff's notation is the seed: <code>goal</code>, <code>stage</code>, <code>when … do</code>, <code>never</code>, and a starting vocabulary. Its core stays fixed, so any team can read any other team's strategy. Each team grows its own dialect: the conditions it can ask and the actions it can name. That is where the design is.</p>
+<p>The words of the language and their meaning are fixed for the term, so any team can read any other team's strategy: goals and methods, plans, <code>choose</code> for a value, a set or a sequence, <code>never</code>, <code>stage</code>, <code>measure</code>. Each team grows its own dialect in the registries: the facts it can ask, the errands it knows, the preferences its plans set, the skills it can name, and every number. That is where the design is.</p>
 <ul>
-<li><strong>A proposal</strong>, one page, due with milestone 2 on Thursday April 8: what your dialect adds, what it refuses to add, and three lines of an example that the seed could not say.</li>
+<li><strong>A proposal</strong>, one page, due with milestone 2 on Thursday April 8: what your dialect adds, what it refuses to add, and one <code>choose</code> or <code>plan</code> that the registry as given could not say.</li>
 <li><strong>Your additions to the engine</strong>, small enough that someone on your team has read all of them. Every new condition is a question to a belief or to the screen. Every new action is a named skill with a one-line contract. Nothing reads the clock or the game's hidden state.</li>
-<li><strong>Checks on the text itself.</strong> Every stage can be reached and has a way out. No two lines fire on one condition with different actions. No <code>when</code> contradicts a <code>never</code>. A line that never fired in 500 games is reported.</li>
-<li><strong><code>LANGUAGE.md</code></strong>, two pages: the whole language, seed and dialect. If it does not fit in two pages, the language is too big.</li>
+<li><strong>Checks on the text itself.</strong> The validator rejects a stage that cannot be reached or left, a preference set by two plans with no precedence, a method whose skill a <code>never</code> always refuses, and a requirement that can never be met. A line that never fired in 500 games is reported.</li>
+<li><strong><code>LANGUAGE.md</code></strong>, two pages: your dialect: every fact, errand, preference and skill you added, each with its one-line contract and its unit. If it does not fit in two pages, the dialect is too big.</li>
 </ul>
 <p>And, once in the term, an adoption: your team takes a change or a strategy from another team, reproduces on your own bot the claim that came with it, and writes it up in <code>ADOPTED.md</code>. A strategy written as a page of text travels more easily than C, though you will have to translate it. "We tried, and here is the evidence it does not help us" is full credit.</p>
 
@@ -58,7 +71,7 @@
 <li>What counts as reaching the goal, and the measure of better, from your specification: stated in the language, and the board's number for your goal is computed from that statement.</li>
 <li>What must never happen: the <code>never</code> lines, from which your checker is generated.</li>
 <li>The stages: the <code>stage</code> lines, from which your funnel is generated.</li>
-<li>The decisions: the <code>when … do</code> lines, which drive the bot and carry the counts.</li>
+<li>The decisions: the offers, methods, plans and choices, which drive the bot and carry the counts.</li>
 </ul>
 <p>Go through your <code>SPEC.md</code> and <code>ANALYSIS.md</code> and mark each design statement with the line of the strategy that carries it. A statement with no line is either added to the strategy or struck from the document, and you say which. When the page and a document disagree, the page is what runs.</p>
 <h3><span>2. The same, or better on purpose</span></h3>

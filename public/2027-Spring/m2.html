@@ -49,14 +49,20 @@
 <p>Write <code>goals/GOAL/ANALYSIS.md</code>, two pages: where the games are lost, the three recordings that show it best, what you changed because of what you saw, and the funnel before and after. Say which stage surprised you.</p>
 <p><em>Validate the numbers.</em> For each number in your funnel, and for your goal's column on the board, show that it is right. Open ten games from each stage in the viewer, chosen by lot, and record whether the stage really happened where the funnel says: put the tally in <code>ANALYSIS.md</code>. Then show that the number can move: name a broken version of the bot from part 5 that should change it, and show that it does. A measure that no broken bot can move is measuring nothing. If you find the board's measure for your goal is wrong or can be gamed, say so; a confirmed report earns the same credit as a hole found in the ring.</p>
 <h3><span>3. The strategy in the back seat</span></h3>
-<p>Now add the decisions to your strategy file: <code>when</code> lines that say what to do in each stage. They still do not drive. The engine runs your page in the back seat of the bot: at every step it says what your page would have decided, beside what the C actually did, and logs where they differ.</p>
-<pre>goal luckstone
-  stage reach-bottom
-    when in mines and hp above half        descend           fired 3,412   died within 50 turns: 61
-    never descend while luck may be below 0                  would have stopped the C 208 times
-  stage find-stone
-    when at mines-end and not seen stone   search spots      fired 131     agreed with the C: 97</pre>
-<p>The numbers on the right are added by the tool: how often each line fired, how often it agreed with the code, how often the bot died soon after. Your page is ready to drive when the two agree, or when you can explain every disagreement.</p>
+<p>Now add the decisions to your strategy file: the <code>offer</code> that admits your goal, and its <code>method</code>s, each with when it may <code>start</code>, when to <code>keep</code> going, what it <code>need</code>s first, and the one skill it will <code>use</code>. They still do not drive. The engine runs your page in the back seat of the bot: at every step it says what your page would have decided, beside what the C actually did, and logs where they differ.</p>
+<pre>policy after_sokoban
+    offer carry_stone(mines) when review_mines and mines_known     admitted 412   declined, unknown: 71
+
+goal carry_stone(mines: Branch)
+    done carrying_probable_prize(mines)
+    method expedition
+        start ready_for_mines_end        fired 290   agreed with the C: 251   died within 50 turns: 61
+        keep  expedition_viable
+        need  at_mines_end(mines)
+        use   search_prize_sites         fired 131   agreed with the C: 97
+
+never descend when luck_may_be_negative  would have refused the C 208 times</pre>
+<p>The numbers on the right are added by the tool, from the trace: how often each named line fired, how often it agreed with the code, how often the bot died soon after, and how often a fact was unknown when it was asked. Your page is ready to drive when the two agree, or when you can explain every disagreement.</p>
 
 <h3><span>4. Edit and replay</span></h3>
 <p>This is the working loop for the rest of the term.</p>

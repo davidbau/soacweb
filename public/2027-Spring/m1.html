@@ -36,15 +36,17 @@
 <tr><td>6. How it will be tested</td><td></td><td>The staged starts. The one skill you will take out of the game, and the slow or obvious method its answers will be checked against.</td></tr>
 </table>
 <p>An agent may help draft it. Every sentence in sections 2 and 3 is yours: you will be held to them for the rest of the term.</p>
-<p><strong>Write the stages and the rules in the strategy notation.</strong> The staff supply a small notation for strategy. In this milestone you use only its declarations: the stages of your goal, and the <code>never</code> rules from section 2. Put them in <code>goals/GOAL/strategy</code>.</p>
-<pre>goal sokoban-prize
-  stage enter
-  stage level-1 .. level-4
-  stage take-prize
-  never push a boulder into a corner that is not a hole
-  never break a boulder
-  never enter while luck may be below 0</pre>
-<p>Nothing runs from this yet. But the truth check for every <code>never</code> line is generated from it, the same text will draw your funnel in milestone 2, and in milestone 3 it will drive the bot. You are starting the page that replaces the code.</p>
+<p><strong>Write the goal, its stages and its rules in the strategy language.</strong> The bot has a small language for strategy, described in <code>docs/STRATEGY.md</code>. In this milestone you use only its declarations: what counts as done, the measure you will be judged by, the stages on the way, and the <code>never</code> rules from section 2. Put them in <code>goals/GOAL/strategy</code>.</p>
+<pre>goal take_prize(soko: Branch)
+    done    carrying_prize_from(soko)
+    measure done among entered(soko)
+    stage   enter, level_1, level_2, level_3, level_4, take_prize
+
+never push_boulder when corner_not_hole(target)
+never break_boulder
+never enter(soko) when luck_may_be_negative</pre>
+<p>Every word after a keyword is a named fact or a named action from the bot's registry. Where you need one that does not exist, add it, with a one-line contract. A fact can be unknown, and only a fact that is <em>true</em> ever permits anything.</p>
+<p>Nothing is decided by this page yet. But the truth check for every <code>never</code> line is generated from it, the board's number for your goal is computed from its <code>measure</code> line, the same stages will draw your funnel in milestone 2, and in milestone 3 the page will drive the bot. You are starting the page that replaces the code.</p>
 <p><strong>Design review, Tuesday March 23.</strong> Each squad presents its specification in eight minutes. A squad from another team is its reviewer and hands in one page of objections: a rule that is missing, a cost not counted, a case the approach cannot handle. You answer them in an appendix. Good objections earn the reviewers credit.</p>
 
 <h3><span>2. The check</span></h3>
@@ -92,7 +94,7 @@ make -C skills/sokoban/standalone test</pre>
 <table class="points">
 <tr><td>File</td><td></td><td>What</td></tr>
 <tr><td><code>goals/GOAL/SPEC.md</code></td><td></td><td>the specification, with your reviewers' objections and your answers</td></tr>
-<tr><td><code>goals/GOAL/strategy</code></td><td></td><td>the stages and the <code>never</code> rules, in the strategy notation</td></tr>
+<tr><td><code>goals/GOAL/strategy</code></td><td></td><td>the goal, its measure, its stages and the <code>never</code> rules, in the strategy language</td></tr>
 <tr><td>the flagged change</td><td></td><td>in your team's fork, through the gate</td></tr>
 <tr><td><code>goals/GOAL/check</code></td><td></td><td>your truth check</td></tr>
 <tr><td><code>skills/SKILL/standalone/</code></td><td></td><td>the harness; <code>make test</code> runs it</td></tr>
