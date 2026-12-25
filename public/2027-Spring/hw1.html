@@ -42,20 +42,20 @@ tools/play --build ybc --seeds 1001-1003 --out runs/try</pre>
 <p>Choose a made-up name and keep using it. It is how you appear on every board in this course.</p>
 
 <h3><span>Part 2. Watch the bot die (20 points)</span></h3>
-<pre>tools/play --build ybc --seeds 1001-1020 --out runs/hw1-twenty
-tools/view runs/hw1-twenty</pre>
-<p>The viewer opens in your browser. A recording holds the screen before every key the bot pressed. You can drag through a game, see where the hit points went and what took them, and put two games side by side.</p>
-<p>Watch all twenty to the end. Then run all 200, which takes one to three hours depending on your laptop:</p>
 <pre>tools/play --build ybc --seeds 1001-1200 --out runs/hw1-before
-tools/pack runs/hw1-before hw1/before.tar.gz</pre>
+tools/pack runs/hw1-before hw1/before.tar.gz
+tools/view runs/hw1-before</pre>
+<p>Two hundred games take one to three hours, depending on your laptop. Start them and read the map section while they run. Play them once only: the games you watch must be the games you hand in, so that a step you point to is a step the staff can find.</p>
+<p>The viewer opens in your browser. A recording holds the screen before every key the bot pressed. You can drag through a game, see where the hit points went and what took them, and put two games side by side.</p>
+<p>Watch the first twenty, seeds 1001 to 1020, to the end.</p>
 <p>Write <code>hw1/deaths.md</code>, at most 400 words: what kills this bot, how often each, and how sure you are. Include a table of counts over all 200 games, and say how you counted. An agent can read 200 final screens faster than you can. Say how you checked what it told you.</p>
 
 <h3><span>Part 3. Find what is wrong (25 points)</span></h3>
 <p>The bot has faults in it. We planted at least six, and each of those shows itself in at least 15 of your 200 games. Some change what the bot does in an obvious way. Some only make it believe something false. There are also faults nobody planted, and those are worth more.</p>
 <p>For each fault you find, add an entry to <code>hw1/findings.json</code>:</p>
 <pre>{"seed": 1017, "step": 9120,
- "what": "Walks into the same wall for 40 turns. It thinks the doorway at 44,9 is open floor.",
- "where": "bot/ybc/navigation/grid.c"}</pre>
+ "what": "Picks up the same rock and drops it again, four times running. It seems to forget it just decided the rock was useless.",
+ "where": "bot/ybc/inventory/drop.c"}</pre>
 <ul>
 <li><code>seed</code> and <code>step</code>: one place in your own 200 games where the fault can be seen on screen.</li>
 <li><code>what</code>: what you saw, and what you think the bot wrongly believed.</li>
@@ -63,7 +63,7 @@ tools/pack runs/hw1-before hw1/before.tar.gz</pre>
 </ul>
 <p>Hand in at most twelve. Wrong ones cost nothing.</p>
 <p><em>Show it, if you can.</em> You can replay a game up to any key and then take the keyboard yourself:</p>
-<pre>tools/replay runs/hw1-twenty/seed-01017.rec --build ybc --to 9100 --then tty --out hw1/whatif-1017.rec</pre>
+<pre>tools/replay runs/hw1-before/seed-01017.rec --build ybc --to 9100 --then tty --out hw1/whatif-1017.rec</pre>
 <p>If your line of play outlives the bot's by 1,000 turns, hand the recording in with the finding. It is extra credit, and it is the most convincing bug report there is.</p>
 
 <h3><span>Part 4. Map it (15 points)</span></h3>
@@ -108,8 +108,7 @@ tools/pack runs/hw1-after hw1/after.tar.gz --full 1001-1020 hw1/after-screens.ta
 <tr><td><code>hw1/CLAIM.json</code></td><td></td><td>what you say you achieved</td></tr>
 </table>
 <ol>
-<li>Commit everything except the three <code>.tar.gz</code> files and push to your course repository by the deadline.</li>
-<li>Upload the three <code>.tar.gz</code> files to the homework 1 assignment on Canvas. Together they are under 100 MB.</li>
+<li>Commit everything, the three <code>.tar.gz</code> files included, and push to your course repository by the deadline. Together the three are under 100 MB.</li>
 <li>Keep <code>runs/hw1-before</code> and <code>runs/hw1-after</code> on your machine until homework 2 is over.</li>
 </ol>
 
