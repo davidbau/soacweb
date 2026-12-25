@@ -26,18 +26,18 @@
 </ul>
 <p>Looking by hand, as in homework 1, is still needed. Automated tests cover what you cannot watch: every step of hundreds of games, and state that is not on the screen.</p>
 </div>
-<p>This homework covers the third principle: <em>exploit omniscience</em>. You can see what the bot cannot, so test with it. The <a href="hw3-notes.html">notes and reading</a> explain the ideas.</p>
+<p>This homework covers the third principle: <em>exploit omniscience</em>. A test can read game state that the bot cannot, so build your tests on it. The <a href="hw3-notes.html">notes and reading</a> explain the principle.</p>
 
 <h2><span>The idea</span></h2>
-<p>NetHack hides most of its state. The game knows your luck; you do not. It knows which potion is which, how long until you may safely pray again, whether the ring you are wearing is cursed. A player works these out from evidence: a price in a shop, a message, how many turns have passed.</p>
-<p>The bot does the same. Its estimates live in one part of the code, the <em>belief module</em>, and each estimate is one of three shapes:</p>
+<p>NetHack hides much of its state from the player: your luck, which potion is which, how long until you may safely pray again, whether the ring you are wearing is cursed. A player works these out from evidence: a price in a shop, a message, how many turns have passed.</p>
+<p>The bot does the same. Its estimates are kept in one part of the code, the <em>belief module</em>, and each estimate has one of three shapes:</p>
 <table class="points">
 <tr><td>Shape</td><td></td><td>Example</td></tr>
 <tr><td>A fact, or "unknown"</td><td></td><td>"The dwarf at 31,9 is peaceful."</td></tr>
 <tr><td>A set of possibilities</td><td></td><td>"The pink potion is healing, extra healing or sleeping."</td></tr>
 <tr><td>A range</td><td></td><td>"My luck is between −1 and 0."</td></tr>
 </table>
-<p>We can ask the game for the truth. When we record a game, we write down beside each belief what was really so. The bot never sees this. You do.</p>
+<p>When we record a game, we write the true value beside each belief. The bot does not see these values; you and your tests do.</p>
 <figure class="shot">
 <svg viewBox="0 0 720 250" role="img" aria-label="A belief about luck drawn as a band, with the true value as a line">
 <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
@@ -78,14 +78,14 @@
 </table>
 <p>Harder families are marked in class and carry a few extra points.</p>
 
-<h2><span>Two tools you will use all the time</span></h2>
+<h2><span>Two tools</span></h2>
 <h3><span>Backseat mode</span></h3>
 <p>Any recorded game can be played again with the bot <em>in the back seat</em>: the keys come from the recording, the bot sees every step and updates what it believes, and whatever it wants to press is ignored.</p>
 <pre>tools/replay corpus/owl-first-game.rec --build ybc --check-bot --truth --out runs/ride.rec</pre>
-<p>The bot, left to itself, rarely does the things that test a belief: it tries not to kill a peaceful monster or pray too early. In backseat mode you can run the belief module over any game at all: yours from homework 1, a classmate's, or one you write on purpose.</p>
+<p>The bot, left to itself, rarely does the things that test a belief: it tries not to kill a peaceful monster or pray too early. In backseat mode you can run the belief module over any recorded game: yours from homework 1, a classmate's, or one you write on purpose.</p>
 <h3><span>The belief checker</span></h3>
 <pre>tools/beliefs runs/ride.rec --family luck</pre>
-<p>It reports every step where the belief ruled the truth out, and how sharp the belief was the rest of the time. The viewer draws the band and the line under the game.</p>
+<p>The checker reports every step where the belief ruled the truth out, and how sharp the belief was on the other steps. The viewer draws the band and the line under the game.</p>
 
 <h2><span>What you do</span></h2>
 
@@ -106,24 +106,24 @@ tools/beliefs runs/mirror.rec --family luck</pre>
 
 <h3><span>Part 3. Find where it is wrong, and fix it (25 points)</span></h3>
 <p>Run the checker over your test games, over the class corpus, and over the bot's own games on seeds 1001 to 1200. Your family has at least one planted fault. It may well have faults nobody planted: the belief module is new and has had little checking.</p>
-<p>Fix what you find. The change must stay inside your family's file. Each family has a switch; with yours off, every game must be identical, key for key, to the games before your change.</p>
+<p>Fix the faults you find. The change must stay inside your family's file. Each family has a switch; with yours off, every game must be identical, key for key, to the games before your change.</p>
 <p>Write <code>hw3/FAULTS.md</code>: for each fault, the test game and step that shows it, the rule in your spec it broke, and the fix.</p>
 
 <h3><span>Part 4. Make it sharp (15 points)</span></h3>
-<p>Now tighten the belief without breaking soundness, using evidence the bot was ignoring. Each narrowing needs a rule in your spec and a test game.</p>
+<p>Narrow the belief without breaking soundness, using evidence the bot was ignoring. Each narrowing needs a rule in your spec and a test game.</p>
 
 <h3><span>Part 5. Does knowing help? (15 points)</span></h3>
 <p>The bot uses your family's belief to make at least one decision. Before you run anything, write a claim in <code>hw3/CLAIM.json</code>: with your corrected belief switched on, how the bot's play will differ on 400 new seeds, with a number. Then measure it with your compare tool from homework 2.</p>
-<p>This time the claim is graded, against the same comparison run by the staff on seeds you have not seen. A modest claim that holds scores full marks. So does "no measurable difference", if that is what we find too. A bold claim that fails scores nothing.</p>
+<p>This time the claim is graded against the same comparison, which we run on seeds you have not seen. A claim that holds scores full marks, however small. So does "no measurable difference", if that is what we find too. A claim that fails scores nothing.</p>
 
 <h2><span>How you will be scored</span></h2>
 <table class="points">
 <tr><td>Part</td><td>Points</td><td>How it is scored</td></tr>
 <tr><td>1. Say what correct means</td><td>20</td><td>By a person. Is every rule there, is each one right according to the game's source, and could a program check the last section?</td></tr>
-<tr><td>2. Test games</td><td>25</td><td>By program. The staff hold about ten broken versions of your family, each with one fault. A broken version is <em>caught</em> if the checker reports a violation on at least one of your test games. Your score is the share caught. Your tests must report no violations on the staff's correct version.</td></tr>
+<tr><td>2. Test games</td><td>25</td><td>By program. We hold about ten broken versions of your family, each with one fault. A broken version is <em>caught</em> if the checker reports a violation on at least one of your test games. Your score is the share caught. Your tests must report no violations on the staff's correct version.</td></tr>
 <tr><td>3. Find and fix</td><td>25</td><td>By program. Violations on games you have not seen: zero earns 15. The change stays in your family's file (5). With the switch off, games are identical (5).</td></tr>
 <tr><td>4. Make it sharp</td><td>15</td><td>By program. Sharpness on games you have not seen, on a scale from the bot as given (0) to the staff's version (full). Any violation scores zero here.</td></tr>
-<tr><td>5. Does knowing help?</td><td>15</td><td>By program. Your claim against the staff's paired comparison on held-out seeds.</td></tr>
+<tr><td>5. Does knowing help?</td><td>15</td><td>By program. Your claim against our paired comparison on held-out seeds.</td></tr>
 <tr><td>Extra credit</td><td>up to 10</td><td>A real fault we did not plant, with a test game that shows it. A rule the staff's version got wrong. Beating the staff's sharpness while staying sound.</td></tr>
 </table>
 <p>Run <code>homework/hw3-what-it-believes/check</code> at any time. It runs the checker over your test games and the public corpus, and tells you your violations and sharpness on those.</p>
@@ -140,7 +140,7 @@ tools/beliefs runs/mirror.rec --family luck</pre>
 <p>Commit everything and push to your course repository by the deadline. Commit <code>CLAIM.json</code> before you run the comparison: the grader checks the order.</p>
 
 <h2><span>The board</span></h2>
-<p>One table for each family, updated nightly from everyone's pushed code, on held-out games. The numbers below are made up.</p>
+<p>There will be one table for each family, updated nightly from everyone's pushed code and scored on held-out games. The numbers below are made up.</p>
 <table class="board">
 <tr><td>Luck</td><td>Violations</td><td>Sharpness (range width)</td><td>Broken versions caught</td></tr>
 <tr><td>staff version</td><td>0</td><td>1.4</td><td>10 of 10</td></tr>
@@ -149,18 +149,18 @@ tools/beliefs runs/mirror.rec --family luck</pre>
 <tr><td>newt</td><td>3</td><td>1.1</td><td>6 of 10</td></tr>
 <tr><td>bot as given</td><td>41</td><td>2.6</td><td></td></tr>
 </table>
-<p>Read it top to bottom by violations first. newt has the sharpest belief on the board and it is wrong three times, so it ranks below owl, whose belief is vague and never wrong.</p>
-<p>A second board shows the class corpus: for each family, how many of its rules have a test game from somebody. The class is done when every rule of every family has one.</p>
+<p>The board ranks by violations first. newt has the narrowest range on the board (1.1) but 3 violations, so it ranks below owl, whose range is wide (4.2) and has no violations.</p>
+<p>A second board shows the class corpus: for each family, how many of its rules have a test game from at least one student. The class is done when every rule of every family has one.</p>
 
 <h2><span>In class</span></h2>
 <p>Thursday February 18 begins with a five-minute quiz on the <a href="hw3-notes.html">readings</a>. On February 23 and 25, six of you each speak for ten minutes about this homework: one thing you saw, shown in the viewer; one thing you think is wrong; one thing you do not yet know. On Thursday March 4 teams form and choose their goals for the rest of the term.</p>
 
 <h2><span>Advice</span></h2>
 <ul>
-<li>Write the spec first, from the game's source. You cannot test a rule you have not written down.</li>
+<li>Write the spec first, from the game's source. Parts 2, 3 and 4 each refer to rules in your spec.</li>
 <li>Write the test game for a rule before you look at how the bot handles it.</li>
-<li>Short test games are better. If a game tests one rule in 200 keys, a violation at step 150 is easy to read.</li>
-<li>When the checker reports a violation, do not start with the bot's code. Start with the step before, and ask what evidence arrived.</li>
+<li>Keep test games short. If a game tests one rule in 200 keys, a violation at step 150 is easy to read.</li>
+<li>When the checker reports a violation, look at the step before it and what evidence arrived there before you read the bot's code.</li>
 <li>If an agent tells you how luck works in NetHack, ask it for the file and line, and open it.</li>
 </ul>
 </div>

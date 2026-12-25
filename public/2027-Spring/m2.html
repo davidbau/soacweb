@@ -16,15 +16,21 @@
 
 <h2><span>What you will learn</span></h2>
 <div class="goal">
-<p>By now you are collecting a great many numbers: a rate for your goal, a count at every stage, twelve measures on the nightly board. You will practise <em>seeing</em> them, in pictures that show where the games are lost, and <em>validating</em> them: showing that each one measures what you say it measures.</p>
-<p>A measurement is a test, and it can be wrong like any other. A number earns some trust when you have opened the games behind it, and when breaking the bot on purpose makes it move. You will do both. Then another team will try to find what your measures and tests miss.</p>
-<p>You will also put your skill into your team's bot so that, on every seed checked, it changes nothing until it is switched on.</p>
+<p>This milestone teaches how to check that your measures and your tests are right. With your squad and team you will:</p>
+<ul>
+<li>put your skill into your team's bot behind a flag so that, on every seed checked, it changes nothing until it is switched on;</li>
+<li>build a funnel page showing how many games reach each stage of your goal, and why the rest stop;</li>
+<li>validate each number: open the games behind it, and show that it moves when the bot is broken on purpose;</li>
+<li>write broken versions of your code and count how many your tests catch;</li>
+<li>find faults another team's tests miss, and close the holes found in yours.</li>
+</ul>
+<p>A measure, such as the rate for your goal or a count on the nightly board, is a test too, and can be wrong like any other test.</p>
 </div>
-<p>This milestone covers the fifth principle: <em>test your tests</em>, where the tests include every measure you rely on. It also returns to the first, <em>see for yourself</em>, now with instruments you build. The <a href="m2-notes.html">notes and reading</a> explain the idea and where it came from.</p>
+<p>This milestone covers the fifth principle: <em>test your tests</em>, where the tests include every measure you rely on. It also returns to the first, <em>see for yourself</em>, using the funnel you build. The <a href="m2-notes.html">notes and reading</a> explain the idea and where it came from.</p>
 
 <h2><span>The squad part</span></h2>
 <h3><span>1. Into the bot, behind a flag</span></h3>
-<p>In milestone 1 the bot was set down where the goal was. Now it has to get there in a real game, decide the moment is right, and not die of it. Your work goes into your team's bot, switched by a flag that starts off.</p>
+<p>In milestone 1 the bot was set down where the goal was. Now it has to get there in a real game, decide the moment is right, and survive the attempt. Your work goes into your team's bot, switched by a flag that starts off.</p>
 <ul>
 <li>With the flag off, every game is identical, key for key, to the bot without your code. The gate checks this on every change.</li>
 <li>With the flag on, games are identical until the first turn on which your one-line condition holds ("only on a Sokoban level").</li>
@@ -33,7 +39,7 @@
 <pre>tools/gate --base main --flag SOKO_PRIZE --when "on a Sokoban level" --seeds 64</pre>
 
 <h3><span>2. A picture of the process</span></h3>
-<p>Your strategy file declares the stages of your goal, five to eight of them. The bot notes each stage as it believes it passes it, and your truth check says when each really happened.</p>
+<p>Your strategy file declares the stages of your goal, five to eight of them. Each stage is recorded twice: when the bot believed it passed it, and when your truth check says it did.</p>
 <p>Write <code>goals/GOAL/funnel</code>: from a directory of recordings, it makes one web page showing how many games reached each stage, where the rest stopped, and why.</p>
 <p>The numbers below are made up.</p>
 <table class="board">
@@ -46,11 +52,11 @@
 <tr><td>Blessed it (the bot's view)</td><td>40</td><td>21</td><td>21 had no holy water and no altar</td></tr>
 <tr><td>Blessed it (the truth)</td><td>29</td><td>11</td><td>11 thought it was blessed and it was not</td></tr>
 </table>
-<p>The largest loss is not where the squad was working: 140 games die between Minetown and the bottom. The last two rows differ, and the difference is a belief fault. Every number is a link that opens a game in the viewer at the step where it stopped, with your stages marked on its timeline: the bot's above, the truth's below.</p>
+<p>Here the largest loss, 140 deaths between Minetown and the bottom, is not where the squad was working. The last two rows differ by 11 games, and that difference is a belief fault. Every number is a link that opens a game in the viewer at the step where it stopped, with your stages marked on its timeline: the bot's above, the truth's below.</p>
 <p>Write <code>goals/GOAL/ANALYSIS.md</code>, two pages: where the games are lost, the three recordings that show it best, what you changed because of what you saw, and the funnel before and after. Say which stage surprised you.</p>
 <p><em>Validate the numbers.</em> For each number in your funnel, and for your goal's column on the board, show that it is right. Open ten games from each stage in the viewer, chosen by lot, and record whether the stage really happened where the funnel says: put the tally in <code>ANALYSIS.md</code>. Then show that the number can move: name a broken version of the bot from part 5 that should change it, and show that it does. If you find the board's measure for your goal is wrong or can be gamed, say so; a confirmed report earns the same credit as a hole found in the ring.</p>
 <h3><span>3. The strategy in the back seat</span></h3>
-<p>Now add the decisions to your strategy file: the <code>offer</code> that admits your goal, and its <code>method</code>s, each with when it may <code>start</code>, when to <code>keep</code> going, what it <code>need</code>s first, and the one skill it will <code>use</code>. The engine runs your page in the back seat of the bot: at every step it logs what your page would have decided beside what the C actually did.</p>
+<p>Now add the decisions to your strategy file: the <code>offer</code> that admits your goal, and its <code>method</code>s, each with when it may <code>start</code>, when to <code>keep</code> going, what it <code>need</code>s first, and the one skill it will <code>use</code>. The engine runs your page in the back seat of the bot. At every step the log shows what your page would have decided beside what the C actually did.</p>
 <p>The counts in this example are made up.</p>
 <pre>policy after_sokoban
     offer carry_stone(mines) when review_mines and mines_known     admitted 412   declined, unknown: 71
@@ -72,7 +78,7 @@ never descend when luck_may_be_negative  would have refused the C 208 times</pre
 <li>From the funnel, open a game at the step where it went wrong. The viewer shows the stage and the line in force.</li>
 <li>Change one line of the strategy.</li>
 <li>Replay <em>that game</em> under the new strategy, from the start or from that step.</li>
-<li>See the two games side by side, with the first step where they part. Before it they are identical, so the cause is not in doubt.</li>
+<li>See the two games side by side, with the first step where they part. Before it they are identical, so the difference comes from your change.</li>
 <li><strong>Then run it on three hundred seeds.</strong> A line that rescues one game may cost fifty others. The tool shows both results together.</li>
 </ol>
 <p>The output shown is made up.</p>
@@ -84,7 +90,7 @@ never descend when luck_may_be_negative  would have refused the C 208 times</pre
 <p>Other pictures are welcome where they show more: a map of where on a level the bot spends its turns, a belief plotted against the truth over a game, what the bot was carrying when it died.</p>
 
 <h3><span>5. Break it on purpose</span></h3>
-<p>Write at least ten deliberately broken versions of the code your goal depends on. Each is a small patch of the kind an agent makes without noticing: off by one, two arguments swapped, a case left out, a remembered value not refreshed, a strategy line deleted.</p>
+<p>Write at least ten deliberately broken versions of the code your goal depends on. Each is a small patch of a kind an agent might make without noticing: off by one, two arguments swapped, a case left out, a remembered value not refreshed, a strategy line deleted.</p>
 <p>The output shown is made up.</p>
 <pre>make -C skills/sokoban mutants
   m01-off-by-one-width      caught by situations/s0412
@@ -95,10 +101,10 @@ never descend when luck_may_be_negative  would have refused the C 208 times</pre
 <p>For each one that got through, hand in either a new test that catches it, or an argument that it is not a fault at all.</p>
 
 <h3 id="claim"><span>6. Claim, then measure</span></h3>
-<p>By Thursday April 1, file a claim with two numbers. A rate in real games, among those that got the chance: "with the flag on, the bot takes the prize in at least 20% of games that enter Sokoban". For a goal that maximizes a number, an average against flag off. And a catch rate: "our tests catch at least 9 of the staff's 10 broken versions".</p>
+<p>By Thursday April 1, file a claim with two numbers. The first is a rate in real games, among those that got the chance: "with the flag on, the bot takes the prize in at least 20% of games that enter Sokoban". For a goal that maximizes a number, the first is an average against flag off. The second is a catch rate: "our tests catch at least 9 of the staff's 10 broken versions".</p>
 
 <h2><span>The team part: the ring</span></h2>
-<p>The three teams go after each other's tests, in a ring. Team one attacks team two's. Team two attacks team three's. Team three attacks team one's. Where the next team has a squad with your goal, you attack that squad. Otherwise the staff pair squads off.</p>
+<p>The three teams attack each other's tests, in a ring: team one attacks team two's, team two attacks team three's, and team three attacks team one's. Where the next team has a squad with your goal, you attack that squad. Otherwise we pair squads off.</p>
 <ol>
 <li><em>Thursday April 8 to Wednesday April 14, attack.</em> It starts when the squad parts are handed in. Write broken versions of their code that their tests do not catch. Each must be a real fault, and you must supply a game or situation that shows it: the bot plays worse, takes an illegal step, or holds an unsound belief. A broken version that gets past their tests is a <strong>hole</strong>.</li>
 <li><em>Thursday April 15 to Saturday April 17, repair.</em> The owners get three days to close each hole with a new test.</li>
@@ -149,11 +155,10 @@ never descend when luck_may_be_negative  would have refused the C 208 times</pre
 <ul>
 <li>Build the funnel in the first three days, before you improve anything. It shows you where to look.</li>
 <li>Look at the stage with the biggest drop, not the stage you find most interesting.</li>
-<li>Never stop at step 4 of edit and replay. A line that rescues one game still has to be run on the three hundred.</li>
-<li>Write your broken versions before you look at your tests. Otherwise you will break only what you know you test.</li>
-<li>Ask an agent for twenty plausible mistakes in your skill. It is good at this. Then check each really is a mistake.</li>
-<li>When attacking, read their tests first and their code second. You are looking for what the tests never ask.</li>
-<li>The team that finds a hole in your tests has done a day of your testing for you.</li>
+<li>Do not stop at step 4 of edit and replay. A line that rescues one game still has to be run on the three hundred.</li>
+<li>Write your broken versions before you look at your tests. Otherwise you tend to break only what you know you test.</li>
+<li>Ask an agent for twenty plausible mistakes in your skill. Then check each really is a mistake.</li>
+<li>When attacking, read their tests first and their code second. Look for cases their tests do not cover.</li>
 </ul>
 </div>
 </body>

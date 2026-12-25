@@ -15,73 +15,72 @@
 <p class="draft">Draft.</p>
 
 <h2><span>Where we are</span></h2>
-<p>Three weeks ago you were handed a bot. You watched it, mapped it, changed it, ran 200 games before and 200 after, and wrote down that it got better. So did everyone else in the class.</p>
-<p>Now look at the claims board. The claims differ. Some are large, some small, and a few say the change made no difference. Which of these are true?</p>
-<p>You cannot tell yet, and the first reason is not statistics. The same code, on the same seed, does not always play the same game twice.</p>
+<p>In homework 1 you changed the bot, ran 200 games before and 200 after, and wrote down how much the change helped. So did everyone else in the class. The claims board lists those claims, and this homework asks which of them hold.</p>
+<p>Before any statistics there is a simpler problem. The same code, on the same seed, does not always play the same game twice.</p>
 
 <h2><span>Principle 2: demand reproducibility</span></h2>
-<p>If you can make a thing happen again, you can study it. You can change one thing and see what changes. You can show it to someone else. You can check that your fix fixed it.</p>
-<p>If you cannot, you have a story. "It died on level 4 once, for no reason." "It was faster yesterday." "It works on my machine."</p>
-<p>Small programs are mostly repeatable without anyone trying. Large systems often are not, for reasons that are individually tiny. The program asks what time it is. It sorts a list in which two items are equal. It asks the operating system for memory and gets a different address than last time. Two parts of it run at once and one finishes first. Each of these is legal, sensible, and invisible. Together they mean you cannot count on two runs being the same run.</p>
+<p>If you can make a failure happen again, you can study it: change one thing and see what changes, show it to someone else, and check that your fix fixed it.</p>
+<p>If you cannot, you have a report that is hard to check: "It died on level 4 once, for no reason." "It was faster yesterday." "It works on my machine."</p>
+<p>Small programs are mostly repeatable without anyone trying. Large systems often are not, for reasons that are each small. The program asks what time it is. It sorts a list in which two items are equal. It asks the operating system for memory and gets a different address than last time. Two parts of it run at once and one finishes first. Each of these is legal and sensible, and easy to miss. Together they mean you cannot count on two runs being the same.</p>
 
 <h3><span>A database that tests itself by being deterministic</span></h3>
-<p>A well-known engineering answer to this comes from a database company. FoundationDB is a distributed database: many machines, networks that drop messages, disks that fail. Testing such a thing is hard, because many bugs depend on exact timing and are hard to make happen again.</p>
-<p>Their answer was to write the whole database so that it could run inside a simulator in which <em>everything</em> that could vary was controlled by one random seed: the network, the disks, the clock, the order of events. A simulated run with seed 81,422 does exactly the same thing every time. They estimate they have run the equivalent of about a trillion CPU-hours of simulation, with failures injected. When a run failed, they had the seed, and so they had the bug, as many times as they wanted to look at it.</p>
+<p>One engineering answer comes from FoundationDB, a distributed database: many machines, networks that drop messages, disks that fail. Testing such a thing is hard, because many bugs depend on exact timing and are hard to make happen again.</p>
+<p>Their answer was to write the whole database so that it could run inside a simulator in which <em>everything</em> that could vary was controlled by one random seed: the network, the disks, the clock, the order of events. A simulated run with seed 81,422 does exactly the same thing every time. They estimate they have run the equivalent of about a trillion CPU-hours of simulation, with failures injected. When a run failed, they could run the same seed again and see the same failure, as many times as they needed.</p>
 <div class="reading">
 <p>FoundationDB, <a href="https://apple.github.io/foundationdb/testing.html">"Simulation and Testing."</a> Short. Read it first.</p>
 <p>Jingyu Zhou et al., <a href="https://www.foundationdb.org/files/fdb-paper.pdf">"FoundationDB: A Distributed Unbundled Transactional Key Value Store"</a> (2021). Read section 4, on simulation testing.</p>
 </div>
-<p>Notice what they did not do. They did not make failures rare. They made failures repeatable, and then went looking for as many as they could find.</p>
-<p>A recording of a NetHack game is the same idea at small scale. It holds a seed, the options and every key pressed. If the game is deterministic, that is the whole game: anyone with the same build can get every screen back. If it is not, the recording is a description of something that happened once.</p>
+<p>They made failures repeatable, and then went looking for as many as they could find.</p>
+<p>Your recordings of NetHack games use the same idea at small scale. A recording holds a seed, the options and every key pressed. If the game is deterministic, anyone with the same build can get every screen back from it. If it is not, replaying the recording can give a different game.</p>
 
-<h2><span>What you will find</span></h2>
-<p>We are not going to tell you the causes. Finding them is the homework. But here is the shape of what you are looking for, because the same shapes turn up in many large programs.</p>
+<h2><span>What to look for</span></h2>
+<p>We do not list the causes here, because finding them is part of the homework. These are the kinds of cause to look for. The same kinds turn up in many large programs.</p>
 <ul>
 <li><em>Something that depends on when.</em> The time of day, the date, how long something took.</li>
 <li><em>Something that depends on where.</em> Which machine, which system libraries, which compiler, which time zone.</li>
 <li><em>Something that depends on who.</em> The account name, the home directory, the size of the terminal window.</li>
 <li><em>Something that depends on what else is happening.</em> How many games are running at once, what files an earlier game left behind.</li>
-<li><em>Something the language leaves open.</em> C says what a program must do, and in a surprising number of places says "either is fine". Two correct compilers, or two correct libraries, may then do different things, and both are right.</li>
+<li><em>Something the language leaves open.</em> C says what a program must do, and in a number of places says "either is fine". Two correct compilers, or two correct libraries, may then do different things, and both are right.</li>
 </ul>
-<p>The last kind is the hardest to see, because nothing is broken. On any one machine the game may repeat perfectly. It is only when two of you compare that anything looks wrong. That is why this homework gives you a partner on a different kind of machine, and a grid showing the whole class at once.</p>
+<p>The last kind is hard to see, because nothing is broken. On any one machine the game may repeat perfectly, and a difference shows only when two of you compare. That is why this homework gives you a partner, on a different kind of machine where we can, and a grid showing the whole class at once.</p>
 
 <h3><span>Finding where before finding why</span></h3>
-<p>Two games that should be identical are not. They are 10,000 steps long. The final screens are completely different, because two games that part almost never rejoin.</p>
+<p>Suppose two games that should be identical are not. Each is 10,000 steps long, and the final screens are completely different, because two games that part almost never rejoin.</p>
 <p>The place to start is the <em>first</em> step where they differ. Before it, every key and every screen is the same. What changes there is your first clue. So the first tool you build finds that step.</p>
 <p>It also tells you which kind of difference came first:</p>
 <ul>
 <li>The same keys, and then a different screen: the <em>game</em> did something different. Look in the game and in how it was started.</li>
 <li>The same screens, and then a different key: the <em>player</em> did something different. Look in the bot.</li>
 </ul>
-<p>This is the first use of your map from homework 1. The line between the game and the bot is a boundary, and a first-difference tool tells you which side to look on first.</p>
+<p>This uses your map from homework 1. The line between the game and the bot is a boundary on it, and a first-difference tool tells you which side to look on first.</p>
 
 <h3><span>Exposing a cause is half the work</span></h3>
 <p>For each cause you find, the homework asks for a test that makes it show, before it asks for the fix. There are three reasons.</p>
 <ul>
-<li>If you cannot make it show on demand, you do not yet understand it.</li>
-<li>Without the test, you cannot know your fix worked. The game not differing today proves little about a problem that shows one day in three.</li>
-<li>The test stays. If somebody's agent adds a call to the clock in April, a test like yours is what catches it.</li>
+<li>Making a cause show on demand checks that you understand it.</li>
+<li>Without the test, it is hard to know your fix worked. The game not differing today proves little about a problem that shows one day in three.</li>
+<li>The test keeps working after the fix. If somebody's agent adds a call to the clock in April, a test like yours can catch it.</li>
 </ul>
 <p>The tests have to use real conditions: a real second machine, a real change of time zone setting, a real different hour. A test may not manufacture a difference.</p>
 
 <h2><span>The second half: was it really better?</span></h2>
-<p>Suppose every run is now repeatable. You still have the original question. You ran 200 games with the old bot and 200 with yours, and yours averaged a quarter of a level deeper. Is it better?</p>
-<p>NetHack is a game of luck as well as skill. Some dungeons are kind and some are brutal. The spread between seeds is far larger than the half level you are trying to detect. If the two bots played <em>different</em> seeds, the difference you measured is mostly the difference between the seeds.</p>
-<p>So play the same seeds with both, and compare game by game: seed 3001 against seed 3001. Now both bots faced the same dungeon, and much of the luck cancels. This is a paired comparison, and it is why reproducibility came first. Pairing only works if seed 3001 means the same dungeon both times.</p>
+<p>Suppose every run is now repeatable. You ran 200 games with the old bot and 200 with yours, and yours averaged a quarter of a level deeper. You still have to decide whether it is better.</p>
+<p>NetHack is a game of luck as well as skill, and some dungeons are much harder than others. The spread between seeds is far larger than the quarter of a level you are trying to detect. If the two bots played <em>different</em> seeds, the difference you measured may be mostly the difference between the seeds.</p>
+<p>So play the same seeds with both, and compare game by game: seed 3001 against seed 3001. Then both bots face the same dungeon, and much of the luck cancels. This is a paired comparison, and it is why reproducibility came first. Pairing only works if seed 3001 means the same dungeon both times.</p>
 <p>Three things follow, and each is a test in Part 5.</p>
 <ul>
-<li><em>A bot compared with itself must come out at exactly zero.</em> Every pair of games is the same game. If your tool reports a small difference, your runs are still not repeatable, and every other number it prints is suspect.</li>
-<li><em>Different is not better.</em> One of the staff's two bots plays visibly different games and is no stronger. Change a bot at all and its games change. You need an interval that tells you whether the change in the average could be chance.</li>
-<li><em>Seeds you tuned on do not count.</em> You spent three weeks looking at seeds 1001 to 1200 and fixing what went wrong in them. A bot tuned on those seeds will look better there than it is. The honest test is on seeds neither of you has seen.</li>
+<li><em>A bot compared with itself must come out at exactly zero.</em> Every pair of games is the same game. If your tool reports a small difference, your runs are still not repeatable, and the other numbers it prints are suspect.</li>
+<li><em>A bot that plays differently is not necessarily better.</em> One of the two bots we built plays visibly different games and is no stronger. Most changes to a bot change its games. You need an interval that tells you whether the change in the average could be chance.</li>
+<li><em>Seeds you tuned on do not count.</em> You spent three weeks looking at seeds 1001 to 1200 and fixing what went wrong in them. A bot tuned on those seeds is likely to look better there than on other seeds. The fair test is on seeds neither of you has seen.</li>
 </ul>
-<p>The two METR reports from the opening weeks are worth another look here. In the 2025 study, experienced developers were sure the tools had made them faster. Measured, they were slower. The 2026 follow-up shows how hard that measurement is to repeat. The lesson is not about AI in particular. It is that the feeling of improvement and a measurement of improvement are different things, and only one of them survives being checked by someone else.</p>
+<p>The two METR reports from the opening weeks are relevant here. In the 2025 study, experienced developers believed the tools had made them faster, and the measurement found they were slower. The 2026 follow-up shows how hard that measurement is to repeat. For this homework, the result to take from them is that the feeling of improvement and a measurement of improvement can differ, and a measurement is something another person can check.</p>
 <div class="reading">
 <p>Joel Becker et al., <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">"Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity"</a> (METR, 2025), and the <a href="https://metr.org/blog/2026-02-24-uplift-update/">February 2026 follow-up</a>. Read the method sections this time: how did they make the comparison fair?</p>
 </div>
 
 <h2><span>What is being asked of you, and why it is fair</span></h2>
-<p>Your homework 1 claim will be tested in public, by a classmate and by your own tool. Some claims may not survive. That costs nothing: homework 1 did not grade the claim's truth, and neither does homework 2. What this homework grades is whether, by the end, you can tell.</p>
-<p>From here on, this course follows one rule. A claim comes with the means to check it: the code, the seeds, the recordings. A modest claim that holds is worth more than a bold one that fails.</p>
+<p>Your homework 1 claim will be tested in public, by a classmate and by your own tool. Some claims may not hold up. You lose no points if yours does not: homework 1 did not grade the claim's truth, and neither does homework 2. This homework grades whether your verdict on each claim follows from your numbers.</p>
+<p>From here on in this course, a claim comes with the means to check it: the code, the seeds, the recordings. A modest claim that holds is worth more than a bold one that fails.</p>
 
 <h2><span>The four classes, and what to read</span></h2>
 <p>The quiz is five minutes at the start of class 2, on the readings marked for it. It checks that you read them, not that you mastered them.</p>

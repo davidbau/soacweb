@@ -50,7 +50,7 @@
   <li><em>Class 4.</em> More talks, or the teams' demonstrations; then the board, and where everyone stands.</li>
   </ul>
   <p>We are inviting senior engineers and researchers who do this work at scale. None is confirmed yet.</p>
-  <p><em>Correctness is graded far more than strength.</em> How far your bot gets depends partly on dice. Most of what is graded is whether what you say about your bot is true. From homework 3 on, you state a claim before you measure, and the staff measure it again on games you have not seen. A modest claim that holds beats a bold one that fails.</p>
+  <p><em>Correctness is graded far more than strength.</em> How far your bot gets depends partly on dice. Most of what is graded is whether what you say about your bot is true. From homework 3 on, you state a claim before you measure, and we measure it again on games you have not seen. A modest claim that holds scores higher than a bold one that fails.</p>
 
   <h2><span>Grading</span></h2>
   <table border="1" cellspacing="0" cellpadding="0" class="schedule">
@@ -119,7 +119,7 @@
   <p>Tentative. Readings are grouped by principle; each principle is paired with a case from software engineering history. Two or three readings in each group are named for the quiz; see the notes page for each assignment.</p>
   <h3><span>Opening: the scale of the problem</span></h3>
   <ul>
-  <li>Jarred Sumner, <a href="https://bun.com/blog/bun-in-rust">“Rewriting Bun in Rust”</a> (Bun, 2026). About half a million lines of Zig ported to Rust by agents in eleven days, and merged. Every line was reviewed by other agents, and the author says he read a lot of it himself. Ask what that adds up to.</li>
+  <li>Jarred Sumner, <a href="https://bun.com/blog/bun-in-rust">“Rewriting Bun in Rust”</a> (Bun, 2026). About half a million lines of Zig ported to Rust by agents in eleven days, and merged. Every line was reviewed by other agents, and the author says he read a lot of it himself. Ask how much assurance that gives.</li>
   <li>Wilson Lin, <a href="https://cursor.com/blog/scaling-agents">“Scaling long-running autonomous coding”</a> (Cursor, 2026). Hundreds of agents at once, writing a browser from scratch: over a million lines in about a week. The post does not say how well it works. Read it alongside the Bun port and ask how correctness was checked.</li>
   <li>Joel Becker et al., <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">“Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity”</a> (METR, 2025), with the <a href="https://metr.org/blog/2026-02-24-uplift-update/">February 2026 follow-up</a>. In the 2025 study, developers felt faster with AI and measured slower. The follow-up shows how hard that measurement is to repeat.</li>
   <li>Judy Hanwen Shen and Alex Tamkin, <a href="https://arxiv.org/abs/2601.20245">“How AI Impacts Skill Formation”</a> (Anthropic, 2026). In a trial with 52 programmers learning a new library, those given AI help scored lower on a quiz afterwards, most of all on debugging. Those who asked the AI conceptual questions scored better than those who delegated.</li>
@@ -154,7 +154,7 @@
   <li>METR, <a href="https://metr.org/blog/2025-06-05-recent-reward-hacking">“Recent Frontier Models Are Reward Hacking”</a> (2025). Models that edit the tests or the scoring code instead of solving the task.</li>
   <li>Ziqian Zhong, Aditi Raghunathan and Nicholas Carlini, <a href="https://arxiv.org/abs/2510.20270">“ImpossibleBench: Measuring LLMs’ Propensity of Exploiting Test Cases”</a> (ICLR, 2026).</li>
   <li>Bowen Baker et al., <a href="https://arxiv.org/abs/2503.11926">“Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation”</a> (OpenAI, 2025).</li>
-  <li>Victoria Krakovna et al., <a href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">“Specification gaming: the flip side of AI ingenuity”</a> (DeepMind, 2020). A short list of memorable examples.</li>
+  <li>Victoria Krakovna et al., <a href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">“Specification gaming: the flip side of AI ingenuity”</a> (DeepMind, 2020). A short list of examples.</li>
   <li>Optional: Monte MacDiarmid et al., <a href="https://arxiv.org/abs/2511.18397">“Natural Emergent Misalignment from Reward Hacking in Production RL”</a> (Anthropic, 2025). Why gaming the tests matters beyond the score.</li>
   </ul>
   <h3><span>4. Know your goals</span></h3>
@@ -188,14 +188,14 @@
   </ul>
 
   <h2><span>Homework and Projects</span></h2>
-  <p>Each piece of work has an assignment page, and a notes page that tells the story of its principle and places the readings.</p>
+  <p>Each piece of work has an assignment page, and a notes page that explains its principle and says where each reading fits.</p>
   <table border="1" cellspacing="0" cellpadding="0" class="schedule">
   <tbody>
   <tr><td>Work</td><td>What you do</td><td>Notes and reading</td></tr>
   <tr><td><a href="hw1.html">Homework 1: See for yourself</a></td><td>Watch the bot play 200 games, catalogue how it dies, map its code, make a small fix, and say how much it helped</td><td><a href="hw1-notes.html">Seeing for yourself</a></td></tr>
   <tr><td><a href="hw2.html">Homework 2: Demand reproducibility</a></td><td>Try to reproduce a classmate's result on a different machine, find each cause of a difference, fix it, and test your claim and theirs fairly</td><td><a href="hw2-notes.html">The same thing twice</a></td></tr>
   <tr><td><a href="hw3.html">Homework 3: Exploit omniscience</a></td><td>Take one thing the bot believes about the game, check it against the truth on every step, and fix it</td><td><a href="hw3-notes.html">A test that knows more</a></td></tr>
-  <tr><td><a href="teams.html">Teams</a></td><td>Three teams, three bots, eight goals, one upstream</td><td></td></tr>
+  <tr><td><a href="teams.html">Teams</a></td><td>How the teams, their bots, the eight goals on offer and the shared upstream work</td><td></td></tr>
   <tr><td><a href="m1.html">Milestone 1: Spec your goals</a></td><td>Write down your goal: what correct means, what better means, the approach and its price. Then reach it from a staged start</td><td><a href="m1-notes.html">What are you trying to do?</a></td></tr>
   <tr><td><a href="m2.html">Milestone 2: Test your tests</a></td><td>Reach the goal in real games; picture where the games are lost; show that your numbers measure what you say; break your own tests, then let a rival try</td><td><a href="m2-notes.html">Who checks the checker?</a></td></tr>
   <tr><td><a href="m3.html">Milestone 3: Define your language</a></td><td>Hang your goal's whole design (its rules, stages, measures and decisions) on one page a stranger can read, and delete the code it replaces</td><td><a href="m3-notes.html">What do you have to read?</a></td></tr>

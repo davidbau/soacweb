@@ -16,16 +16,21 @@
 
 <h2><span>What you will learn</span></h2>
 <div class="goal">
-<p>Your squad has a goal: the Sokoban prize, a blessed luckstone, a better armour class. Before you build anything you will write down what it means to reach it correctly, what better and worse mean, how you plan to build it, and what it will cost. Another team will review that.</p>
-<p>Then you will make the bot reach the goal from a prepared start, and write a check that decides from the game's truth, not from the bot's opinion, whether it really did.</p>
-<p>And your team will make its first decisions about other people's code: which of the class's homework 3 fixes, each with its author's claim, to build on.</p>
+<p>This milestone teaches how to say what a goal means before you build it, and how to check by program that the bot reached it. Your squad has one goal, such as the Sokoban prize, a blessed luckstone or a better armour class. You will:</p>
+<ul>
+<li>write down what it means to reach the goal correctly, what better and worse mean, how you plan to build it, and what it will cost;</li>
+<li>have a squad from another team review that;</li>
+<li>make the bot reach the goal from a prepared start;</li>
+<li>write a check that reads the game's truth and reports whether the bot reached it;</li>
+<li>with your team, decide which of the class's homework 3 fixes to build on, checking each author's claim.</li>
+</ul>
 </div>
-<p>This milestone covers the fourth principle: <em>know your goals</em>. Say what correct means and what better means before you build. Then check it the way you did in homework 3: your test is allowed to know everything, and your skill is not. The <a href="m1-notes.html">notes and reading</a> explain why that gap matters so much when agents write the code.</p>
+<p>This milestone covers the fourth principle: <em>know your goals</em>. You check the goal as you checked a belief in homework 3, with a test that reads the game's truth, which the bot does not see. The <a href="m1-notes.html">notes and reading</a> explain the ideas.</p>
 
 <h2><span>The squad part</span></h2>
 
 <h3 id="spec"><span>1. The specification (first week)</span></h3>
-<p>Write <code>goals/GOAL/SPEC.md</code>, at most four pages. It is what you did for one belief in homework 3, for something four people and their agents will build against for six weeks.</p>
+<p>Write <code>goals/GOAL/SPEC.md</code>, at most four pages. In homework 3 you wrote a specification for one belief. This one is for a goal four people and their agents will build on for six weeks.</p>
 <table class="points">
 <tr><td>Section</td><td></td><td>What it says</td></tr>
 <tr><td>1. The goal</td><td></td><td>What it is in the game's terms, and why a player wants it: what it is worth later in the game.</td></tr>
@@ -35,7 +40,7 @@
 <tr><td>5. Challenges and tradeoffs</td><td></td><td>The hard cases. The alternatives you considered and why you set them aside. What you do not yet know.</td></tr>
 <tr><td>6. How it will be tested</td><td></td><td>The staged starts. The one skill you will take out of the game, and the slow or obvious method its answers will be checked against.</td></tr>
 </table>
-<p>An agent may help draft it. Every sentence in sections 2 and 3 is yours: you will be held to them for the rest of the term.</p>
+<p>An agent may help draft it. You answer for every sentence in sections 2 and 3: we hold you to them for the rest of the term.</p>
 <p><strong>Write the goal, its stages and its rules in the strategy language.</strong> The bot has a small language for strategy, described in <code>docs/STRATEGY.md</code>. In this milestone you use only its declarations: what counts as done, the measure you will be judged by, the stages on the way, and the <code>never</code> rules from section 2. Put them in <code>goals/GOAL/strategy</code>.</p>
 <pre>goal take_prize(soko: Branch)
     done    carrying_prize_from(soko)
@@ -49,8 +54,8 @@
 never push_boulder when corner_not_hole(target)
 never break_boulder
 never enter(soko) when luck_may_be_negative</pre>
-<p>Stages are listed in the order the goal passes them, and the current stage is the last one whose <code>when</code> is true. Every word after a keyword is a named fact or action from the bot's registry. Where you need one that does not exist, add it, with a one-line contract. A fact can be unknown, and only a fact that is <em>true</em> ever permits anything.</p>
-<p>The truth check for every <code>never</code> line is generated from this page, and the board's number for your goal is computed from its <code>measure</code> line. The same stages draw your funnel in milestone 2, and in milestone 3 the page drives the bot.</p>
+<p>Stages are listed in the order the goal passes them, and the current stage is the last one whose <code>when</code> is true. Every word after a keyword is a named fact or action from the bot's registry. Where you need one that does not exist, add it, with a one-line contract. A fact can be unknown, and only a fact that is <em>true</em> permits anything.</p>
+<p>The truth check for every <code>never</code> line is generated from this file, and the board's number for your goal is computed from its <code>measure</code> line. The same stages draw your funnel in milestone 2, and in milestone 3 the file drives the bot.</p>
 <p><strong>Design review, Tuesday March 23.</strong> Each squad presents its specification in eight minutes. A squad from another team is its reviewer and hands in one page of objections: a rule that is missing, a cost not counted, a case the approach cannot handle. You answer them in an appendix. Good objections earn the reviewers credit.</p>
 
 <h3><span>2. The check</span></h3>
@@ -62,10 +67,10 @@ never enter(soko) when luck_may_be_negative</pre>
 <tr><td>I bought protection</td><td></td><td>The gold was 10 short of the price. The priest took it and gave nothing</td></tr>
 <tr><td>My armour class is 3</td><td></td><td>It is 3, and two of the pieces are cursed and cannot come off</td></tr>
 </table>
-<p>Your check is allowed to know everything. The bot is not.</p>
+<p>Your check reads the truth lines in the recording, which the bot does not see.</p>
 
 <h3><span>3. From a staged start</span></h3>
-<p>Few real games get the chance at most goals. So for each goal the staff supply <em>staged starts</em>: the bot is set down at the door of Sokoban, or on the last level of the mines, or in a temple with gold in its purse, with a stated kit, on many seeds. For a goal that maximizes a number, a staged start is a fixed stretch of game: 2,000 turns from a given position.</p>
+<p>In ordinary games the bot seldom gets the chance at most goals. So for each goal we supply <em>staged starts</em>: the bot is set down at the door of Sokoban, or on the last level of the mines, or in a temple with gold in its purse, with a stated kit, on many seeds. For a goal that maximizes a number, a staged start is a fixed stretch of game: 2,000 turns from a given position.</p>
 <pre>tools/stage sokoban --seeds 1-100 --build ybc --flags SOKO_PRIZE --truth --out runs/soko
 goals/sokoban/check runs/soko</pre>
 <p>From the staged starts, make the bot go after your goal, behind the flag your specification names.</p>
@@ -76,21 +81,21 @@ goals/sokoban/check runs/soko</pre>
 make -C skills/sokoban/standalone test</pre>
 
 <h3 id="claim"><span>5. Claim, then measure</span></h3>
-<p>With the specification on Thursday March 18, file <code>claims/TEAM-GOAL-m1.json</code>: a rate, or an average, on staged starts you have not seen, in the terms your section 3 set. "Takes the Sokoban prize in at least 30 of 100 starts at the door, breaking no rule." "From the temple start, buys protection in at least 80 of 100." The staff publish, for each goal, the lowest number that counts as a claim.</p>
+<p>With the specification on Thursday March 18, file <code>claims/TEAM-GOAL-m1.json</code>: a rate, or an average, on staged starts you have not seen, in the terms your section 3 set. "Takes the Sokoban prize in at least 30 of 100 starts at the door, breaking no rule." "From the temple start, buys protection in at least 80 of 100." We publish, for each goal, the lowest number that counts as a claim.</p>
 
 <h2><span>The team part: what will you build on?</span></h2>
-<p>Every homework 3 fix in the class is on offer to every team: one change from each student, across nine belief families, each with its author's claim. Expect some to be sound, some sharp and wrong, and many to make no measurable difference to play.</p>
+<p>Every homework 3 fix in the class is on offer to every team: one change from each student, across nine belief families, each with its author's claim. Some may be sound, some sharp and wrong, and some may make no measurable difference to play.</p>
 <p>In the first week your team decides which to take. For each one taken, a member who <em>did not write it</em> reproduces its claim on your team's bot, with their own compare tool and the belief checker, and writes three lines in <code>ADOPTED.md</code>: the claim, what you measured, your verdict. For each one refused, one line saying why.</p>
-<p>Scored on whether your verdicts match the staff's. Taking a fix whose claim does not hold costs more than refusing one that does.</p>
+<p>We score this part on whether your verdicts match ours. Taking a fix whose claim does not hold costs more than refusing one that does.</p>
 
 <h2><span>How you will be scored</span></h2>
 <table class="points">
 <tr><td>Part</td><td>Share</td><td>How it is scored</td></tr>
 <tr><td>The specification</td><td>25%</td><td>Read by a person. Are the rules there, and right according to the game's source? Is better and worse defined so that it can be measured? Is the approach placed on the map? Are the tradeoffs real ones?</td></tr>
 <tr><td>The claim</td><td>10%</td><td>On time, at or above the published floor, in the terms your section 3 set.</td></tr>
-<tr><td>The re-run</td><td>25%</td><td>The staff play their own staged starts with your flag on and apply their own truth check. Full marks if the result meets your claim; part marks in proportion if it falls short.</td></tr>
-<tr><td>The checks</td><td>15%</td><td>Your truth check agrees with the staff's on their recordings. No rules broken on the way to the goal. The staff break your chosen skill in three ways; your situations should notice each.</td></tr>
-<tr><td>The team part</td><td>15%</td><td>Your verdicts in <code>ADOPTED.md</code> against the staff's.</td></tr>
+<tr><td>The re-run</td><td>25%</td><td>We play our own staged starts with your flag on and apply our own truth check. Full marks if the result meets your claim; part marks in proportion if it falls short.</td></tr>
+<tr><td>The checks</td><td>15%</td><td>Your truth check agrees with ours on our recordings. No rules broken on the way to the goal. We break your chosen skill in three ways; your situations should notice each.</td></tr>
+<tr><td>The team part</td><td>15%</td><td>Your verdicts in <code>ADOPTED.md</code> against ours.</td></tr>
 <tr><td>The design review</td><td>10%</td><td>Your presentation on March 23, and the page of objections you wrote for another team's squad.</td></tr>
 </table>
 
@@ -122,7 +127,7 @@ make -C skills/sokoban/standalone test</pre>
 
 <h2><span>Advice</span></h2>
 <ul>
-<li>Share situations across teams. A situation is a test, and tests are not secrets. Two Sokoban squads are both better off with 200 boards than with 100 each.</li>
+<li>Share situations across teams. A situation is a test, and you may share tests. Two Sokoban squads are both better off with 200 boards than with 100 each.</li>
 <li>Write section 3 before section 4. Decide what better means before you decide how.</li>
 <li>Write the truth check before the behaviour. Then you will know when you are done.</li>
 <li>When you review another squad's specification, look for the cost they did not count.</li>

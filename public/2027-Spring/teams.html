@@ -16,19 +16,23 @@
 
 <h2><span>The idea</span></h2>
 <div class="goal">
-<p>For eight weeks you have worked alone on your own copy of the bot. After break the class becomes three teams of ten to twelve. Each team has its own bot and six weeks to make it play NetHack better.</p>
-<p>Every team's code is open to the whole class. This is a friendly open-source competition: you may take anything another team has written, if you can show that it does what they say it does.</p>
+<p>The team project teaches how to decide which code from teammates, other teams and their agents to build on, by checking the claim that comes with it. After break the class becomes three teams of ten to twelve, each with its own bot and six weeks to make it play NetHack better. You will:</p>
+<ul>
+<li>work in a squad of about four on one of your team's three goals;</li>
+<li>file a claim in each milestone, which we check with our own re-run;</li>
+<li>put each change behind a flag and through a gate before it joins your team's bot;</li>
+<li>reproduce the claim of any change you adopt from another team.</li>
+</ul>
+<p>Every team's code is open to the whole class, and any team may adopt it.</p>
 </div>
-<p>Until now the code you did not write came from an agent. Now it also comes from your teammates, each with agents of their own, and from other teams who would like to beat you. Most of it arrives with a claim attached. Your job is to know which claims to believe.</p>
-
 <h2><span>Three bots, one upstream</span></h2>
 <ul>
 <li><strong>Upstream</strong> is the staff's repository. On the first day after break it holds the bot as given. Every team starts from it.</li>
 <li><strong>Each team has a fork.</strong> Everyone in the class can read it. Its members can write to it, through a gate.</li>
 <li><strong>Your team's first decision</strong> is which of the class's homework 3 fixes to take. All of them are on offer, each with its author's claim. That is the team part of <a href="m1.html">milestone 1</a>.</li>
-<li>When the staff have verified a change's claim, in any team, it is merged upstream with its authors' names on it. At the end of term, upstream is the class's bot: the verified work of all the teams.</li>
+<li>When we have verified a change's claim, in any team, it is merged upstream with its authors' names on it. At the end of term, upstream is the class's bot: the verified work of all the teams.</li>
 </ul>
-<p>Teams are made by the staff, balanced on the first two homeworks and mixed by kind of machine. They are announced on Thursday March 4. Each team chooses its own name.</p>
+<p>We make the teams, balanced on the first two homeworks and mixed by kind of machine. They are announced on Thursday March 4. Each team chooses its own name.</p>
 
 <h2><span>Squads: something to go and get</span></h2>
 <p>Your team picks <strong>three goals from a list of eight</strong> and puts a squad of about four on each. A goal is something a good NetHack player sets out to do, which the bot as given does badly or not at all.</p>
@@ -51,10 +55,10 @@
 <li>Goals do not suit every role equally. There may be more than one way to a goal: only a lawful hero can dip for Excalibur, anyone can sacrifice for a gift, and a Monk, who fights bare-handed, has little use for either. A claim names its roles.</li>
 <li>Achievements are measured as a rate among games that got the chance: of the games that entered Sokoban, in how many did the bot take the prize?</li>
 <li>Numbers are measured over games capped at the same number of turns, and "vanquished" sums difficulty, so a thousand newts on level 1 earn little.</li>
-<li>Every claim is read beside the deepest level reached on the same seeds. A goal reached by making the bot die sooner everywhere else is not reached.</li>
+<li>Every claim is read beside the deepest level reached on the same seeds. A goal reached by making the bot die sooner everywhere else does not count as reached.</li>
 <li>The board also tracks depth, magic put to use, the quest, and the castle's wand of wishing. Those four are not open to squads this term.</li>
 </ul>
-<p>A goal cuts across the code. Getting the luckstone takes moving, fighting, and knowing what is blessed. So squads on one team will want to change the same files. That is what flags and the gate are for.</p>
+<p>A goal touches many parts of the code: getting the luckstone takes moving, fighting, and knowing what is blessed. So squads on one team will want to change the same files. Flags and the gate keep those changes apart.</p>
 <p>Code still needs owners for review. Your team lists who must approve changes to each part of the bot, usually the squad whose goal leans on that part most.</p>
 
 <h2><span>How a change gets into your team's bot</span></h2>
@@ -63,7 +67,7 @@
 <li><strong>Say what it changes</strong>, in one line: "only when a floating eye is adjacent".</li>
 <li><strong>Pass the gate.</strong> A program checks every pull request. We are aiming for a few minutes.</li>
 <li><strong>Get one approval</strong> from an owner of the code you touched.</li>
-<li><strong>Survive the night.</strong> Each night your bot plays held-out seeds. A change the run shows to make it worse is reverted.</li>
+<li><strong>Pass the nightly run.</strong> Each night your bot plays held-out seeds. A change the run shows to make it worse is reverted.</li>
 </ol>
 <h3><span>What the gate checks</span></h3>
 <ul>
@@ -110,8 +114,8 @@
 <tr><td>Gold put to use or kept</td><td>610</td><td>1,480</td><td><strong>2,310</strong></td><td>590</td><td>590</td></tr>
 </table>
 <p>Bold marks a goal that team chose. Read across a row to see who is ahead on a goal, and what there is to adopt. Read down a column to see what a team's choices did to everything else: team two bought protection and its hit points and depth went up with it. Read the four role tables side by side to catch a change that helps Valkyries and hurts Wizards.</p>
-<p>Below it are the comparisons between each pair of teams, with intervals. On many nights the verdict between two teams will be "cannot tell".</p>
-<p>In the first table, team two goes deepest and believes false things. Team three is a level behind with a quarter less code to trust. Which is the better bot is a question you will argue about.</p>
+<p>Below it are the comparisons between each pair of teams, with intervals. On many nights the verdict between two teams may be "cannot tell".</p>
+<p>In the first table, team two goes deepest and has 0.3 belief violations per game. Team three is a level behind with a quarter less code to trust. The board does not say which is the better bot.</p>
 <p>Each team has an advocate for each role, who looks at how that role died this week and tells the squads what would help most.</p>
 
 <h2><span>Your grade does not depend on your team's rank</span></h2>
@@ -119,7 +123,7 @@
 <table class="points">
 <tr><td>In every milestone</td><td>Share</td><td></td></tr>
 <tr><td>The claim was filed on time, a program can check it, and it is not trivially true</td><td>15%</td><td>squad</td></tr>
-<tr><td>The staff's re-run meets the claim</td><td>35%</td><td>squad</td></tr>
+<tr><td>Our re-run meets the claim</td><td>35%</td><td>squad</td></tr>
 <tr><td>The checks: no violations on the re-run; the gate passed on every change you merged</td><td>25%</td><td>squad</td></tr>
 <tr><td>The team part</td><td>15%</td><td>team</td></tr>
 <tr><td>The demo</td><td>10%</td><td>squad</td></tr>
@@ -145,7 +149,7 @@
 <li>The gate decides whether a change may merge.</li>
 <li>The code's owners decide whether it is readable and belongs.</li>
 <li>The nightly run is the evidence for whether it helped.</li>
-<li>The staff own the gates, the held-out seeds, the answer keys and upstream. Teams and their agents have no write access to those.</li>
+<li>We own the gates, the held-out seeds, the answer keys and upstream. Teams and their agents have no write access to those.</li>
 </ul>
 </div>
 </body>

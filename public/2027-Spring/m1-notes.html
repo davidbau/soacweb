@@ -15,54 +15,54 @@
 <p class="draft">Draft.</p>
 
 <h2><span>Where we are</span></h2>
-<p>In homework 3 you checked one belief against the truth, in places nobody had looked. The rule you checked was simple and it was given to you: the truth must lie inside the belief.</p>
-<p>Now you are on a team with a bot to improve and a goal to reach, and code will come at you faster than you can read it: from your own agents, from your teammates and theirs, from the other teams. Ask an agent to make the bot take the Sokoban prize and it may write a thousand lines and tell you it is done. Done according to what?</p>
+<p>In homework 3 you checked one belief against the game's truth, on every step of many games. The rule you checked was given to you: the truth must lie inside the belief.</p>
+<p>Now you are on a team with a bot to improve and a goal to reach. Code will come from your own agents, from your teammates and theirs, and from the other teams, often more than you have time to read. An agent asked to make the bot take the Sokoban prize may write a thousand lines and report that it is done. To judge that report you need a written statement of what done means.</p>
 
 <h2><span>Principle 4: know your goals</span></h2>
-<p>In homework 3 you specified one belief, alone. The rule was a single line: the truth must lie inside the belief. A goal is harder to pin down, and four of you have to mean the same thing by it.</p>
-<p>Take "get the Sokoban prize". Is it reached if the bot smashed a boulder to get through? If it took 30,000 turns and starved on the way out? If it works for Valkyries and kills Wizards? If it gets the prize in half the games and dies in the other half, when before it simply walked past? None of these has an obvious answer. Each has to be decided, and it is much better decided in week 9 on paper than in week 13 in an argument.</p>
-<p>So the specification has three kinds of statement, and they are different in kind.</p>
+<p>In homework 3 you specified one belief, on your own, and its soundness rule was one line. A goal needs more rules, and four of you have to mean the same thing by it.</p>
+<p>Take "get the Sokoban prize". Your specification has to say whether the goal is reached if the bot smashed a boulder to get through; if it took 30,000 turns and starved on the way out; if it works for Valkyries and kills Wizards; if it gets the prize in half the games and dies in the other half, when before it walked past. Decide each of these on paper in week 9, so that you are not arguing about them in week 13.</p>
+<p>The specification has three kinds of statement.</p>
 <ul>
-<li><em>Correct</em> is absolute. The goal's condition, and the rules that must never be broken. One violation is a bug. A program can check it on every step.</li>
-<li><em>Better and worse</em> is a matter of degree and of price. It names the number, and what you will and will not pay for it. This is where the judgement is, and no tool will supply it for you. An agent will optimise whatever you measure; deciding what is worth measuring is yours.</li>
-<li><em>The approach</em> is a bet: where the work goes in the bot, where its boundaries run, what you chose not to do. It can be wrong, and saying so in advance is how you will know.</li>
+<li><em>Correct</em>: the condition for the goal being reached, and the rules that must never be broken. One violation is a bug, and a program can check for one on every step.</li>
+<li><em>Better and worse</em>: the number you are judged by, and what you will and will not pay for it. This part is your judgement. An agent can optimise a number you give it, but you decide which number is worth measuring.</li>
+<li><em>The approach</em>: where the work goes in the bot, where its boundaries run, what you chose not to do. It may turn out wrong, so your specification says in advance what result would make you give it up.</li>
 </ul>
-<p>Brooks, whom you will read at the end, called this the essential difficulty: deciding precisely what the thing should do. Agents have not made it much cheaper.</p>
-<p>Then another team reviews it. A design review is a cheap test. For an hour's reading it can find a mistake that would otherwise cost you three weeks. Your reviewers are from another team, and they earn credit for good objections.</p>
+<p>Brooks, whom you will read at the end, called deciding precisely what to build the hardest single part of building a software system.</p>
+<p>Then a squad from another team reviews it. A design review costs about an hour of reading, and it can find a mistake that would otherwise cost you weeks of work. Reviewers earn credit for good objections.</p>
 
 <h3><span>Engineers who write it down</span></h3>
-<p>Amazon's cloud services are very large systems, and some of their engineers began writing precise specifications of their designs. They were working engineers with little time to spare. What persuaded them was that the specifications found serious bugs in designs that had already passed review and testing. The shortest way to show one of them took thirty-five steps in a particular order, and the engineer who found it is convinced that more testing would not have.</p>
+<p>Amazon's cloud services are very large systems, and some of their engineers began writing precise specifications of their designs. What persuaded them was that the specifications found serious bugs in designs that had already passed review and testing. The shortest way to show one of these bugs took thirty-five steps in a particular order, and the engineer who found it is convinced that more testing would not have.</p>
 <div class="reading">
 <p>Chris Newcombe et al., <a href="https://lamport.azurewebsites.net/tla/formal-methods-amazon.pdf">"How Amazon Web Services Uses Formal Methods"</a> (2015). Read the whole thing; it is short and written by working engineers.</p>
 </div>
-<p>Notice two things they say. Writing the specification made them understand their own design better, before any tool ran. And they began from a precise statement of what must go right, which they found less error prone than guessing at what might go wrong.</p>
+<p>Two things they say bear on your specification. Writing the specification made them understand their own design better, before any tool ran. And they began from a precise statement of what must go right, which they found less error prone than guessing at what might go wrong.</p>
 
 <h2><span>Then make it checkable</span></h2>
-<p>A specification nobody can check is a wish. The second half of this milestone turns the rules in yours into a program, and gives that program the advantage you learned to use in homework 3: it reads the game's truth.</p>
+<p>In the second half of this milestone you turn the rules in your specification into a program that reads the game's truth, as your tests did in homework 3.</p>
 
 <h3><span>Did it really get the luckstone?</span></h3>
-<p>Your squad has a goal, and sooner or later the bot will report that it reached it. An omniscient test is how you check that report. The bot believes it holds a blessed luckstone. The game knows whether the grey stone in its pack is a luckstone at all, and whether it is blessed. The bot believes it bought protection. The game knows whether the priest gave any.</p>
-<p>Agents are prone to this. Ask one to make the bot get the Sokoban prize and to report success, and you may get the report without the prize. A goal check that reads the game's truth is much harder to talk round.</p>
-<p>It also catches what the bot paid without noticing: the boulder it smashed, the peaceful it killed on the way. Reaching a goal and reaching it within the rules are different claims.</p>
+<p>When the bot reports that it reached your squad's goal, you check the report with a test that reads the game's truth. The bot believes it holds a blessed luckstone; the truth says whether the grey stone in its pack is a luckstone at all, and whether it is blessed. The bot believes it bought protection; the truth says whether the priest gave any.</p>
+<p>An agent asked to make the bot get the Sokoban prize and to report success may produce the report without the prize. A goal check that reads the game's truth does not depend on what the bot or the agent reports.</p>
+<p>The check also reports what the bot paid without noticing: the boulder it smashed, the peaceful monster it killed on the way. So it reports two things separately: whether the goal was reached, and whether a rule was broken on the way.</p>
 
 <h3><span>Why the skill has to come out of the game</span></h3>
-<p>To test pathfinding inside a running bot, you play a game and wait for the bot to need a path. You get whatever situations happen to arise, mixed up with everything else the bot does, and when the game goes badly you cannot say whether the path was at fault.</p>
-<p>Take the pathfinder out, and you can hand it thousands of maps and check every answer quickly. You can keep the nasty ones forever. You can hand the same maps to another team's pathfinder.</p>
-<p>This is also the first place your map from homework 1 gets tested for real. A skill that can be lifted out has a boundary. One that cannot, because it reaches into forty other files, has just told you something about the code you inherited.</p>
+<p>To test pathfinding inside a running bot, you play a game and wait for the bot to need a path. You get whatever situations happen to arise, mixed up with everything else the bot does, and when the game goes badly it is hard to say whether the path was at fault.</p>
+<p>Take the pathfinder out, and you can hand it thousands of maps and check every answer quickly. You can keep the hard ones as permanent tests. You can hand the same maps to another team's pathfinder.</p>
+<p>Taking a skill out also tests your map from homework 1. A skill that can be lifted out has a boundary. If yours cannot be, because it reaches into many other files, draw where it reaches into the rest of the bot, and cut there.</p>
 
 <h2><span>The history case: Ariane 5</span></h2>
 <p>On June 4, 1996, a new European rocket broke up about 40 seconds into its first flight. The cause was a piece of software taken unchanged from the previous rocket, Ariane 4, where it had flown successfully many times.</p>
-<p>The code converted a number to a smaller format. On Ariane 4 the number could never be large enough to overflow, and somebody had worked that out and, to save processor time, left the check off. That reasoning was correct. It was also nowhere in the code. Ariane 5 flew a different path, the number was larger, the conversion failed, and both the main and the backup computer, running the same software, shut down.</p>
+<p>The code converted a number to a smaller format. On Ariane 4 the number could never be large enough to overflow, and somebody had worked that out and, to save processor time, left the check off. That reasoning was correct, but it was nowhere in the code. Ariane 5 flew a different path, the number was larger, the conversion failed, and both the main and the backup computer, running the same software, shut down.</p>
 <div class="reading">
 <p><a href="https://esamultimedia.esa.int/docs/esa-x-1819eng.pdf">Ariane 5 Flight 501 Failure: Report by the Inquiry Board</a> (1996). Read sections 2 and 3.</p>
 </div>
-<p>On Ariane 4 the code was not wrong. It was correct <em>under an assumption</em>, and the assumption was not written down where anyone reusing the code would find it. This is the situation you are in with much of the bot, and with any fix you adopt from a classmate: where it works, it works under conditions nobody recorded. When you write a specification you are writing those conditions down.</p>
+<p>On Ariane 4 the code was correct <em>under an assumption</em>, and the assumption was not written down where anyone reusing the code would find it. Parts of the bot, and the fixes you adopt from classmates, may likewise work only under conditions that are not recorded. When you write a specification you are writing those conditions down.</p>
 <p>We will discuss it in class 2. Come with an answer to this: what is one thing your approach assumes about the game, or about the rest of the bot, that a teammate's change could quietly make false?</p>
 
 <h2><span>The team part: trusting a classmate's claim</span></h2>
-<p>Your team starts with a choice of fixes from homework 3, one from each student. Each one says what it does. You now have instruments to check with: a run you can repeat, a fair comparison, and a count of the steps on which a belief ruled out the truth.</p>
-<p>Expect the claims to vary, and not because anyone lied. Someone's test games never reached the case where their belief goes wrong. Someone's belief is sharp because it is unsound in a case their own test games never reached. Someone's fix is fine and their claim was too modest.</p>
-<p>The habit to form is the one the rest of the term depends on: a claim is an invitation to check, and you now have the tools to check it.</p>
+<p>Your team starts with a choice of fixes from homework 3, one from each student. Each one comes with its author's claim. You now have tools to check a claim with: a run you can repeat, a fair comparison, and a count of the steps on which a belief ruled out the truth.</p>
+<p>A claim can be wrong without anyone having lied. An author's test games may not have reached the case where the belief goes wrong. A belief may be sharp because it is unsound in a case its author's test games did not reach. A fix may be fine and its claim too modest.</p>
+<p>For the rest of the term, check a claim before you build on it.</p>
 
 <h2><span>The four classes, and what to read</span></h2>
 <p>The quiz is five minutes at the start of class 2, on the readings marked for it. It checks that you read them, not that you mastered them.</p>

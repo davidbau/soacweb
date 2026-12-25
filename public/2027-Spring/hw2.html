@@ -16,20 +16,24 @@
 
 <h2><span>What you will learn</span></h2>
 <div class="goal">
-<p>At the end of homework 1, everyone in the class wrote down how much their change helped the bot.</p>
-<p>In this homework you will try to reproduce someone else's result. Where you cannot, you will work out why and fix it. Then you will build a fair way to compare two versions of the bot, and use it to test your claim and your partner's.</p>
+<p>This homework teaches how to make a result repeatable, so that someone else can check it. You will:</p>
+<ul>
+<li>build a classmate's homework 1 bot on your machine, play the same 200 seeds, and count how many games come out the same;</li>
+<li>write a tool that finds the first step where two recordings differ;</li>
+<li>for each cause of a difference that you find, write a test that shows it and a fix that removes it;</li>
+<li>list everything a game's outcome depends on;</li>
+<li>write a tool that compares two builds of the bot on the same seeds, and use it to test your homework 1 claim and your partner's.</li>
+</ul>
+<p>The claims are the ones everyone wrote at the end of homework 1, saying how much their change helped the bot.</p>
 </div>
-<p>This homework covers the second principle: <em>demand reproducibility</em>. A failure you can replay is one you can study. A comparison you cannot repeat is one nobody can check. The <a href="hw2-notes.html">notes and reading</a> explain the ideas.</p>
-
-<h2><span>The assignment in one paragraph</span></h2>
-<p>You are sent a classmate's homework 1: their bot, their recordings, their claim. You build their bot on your machine and play the same 200 seeds. Some games come out differently. You find where, then why. For each cause you write a test that makes it show, and a fix that makes it stop. You write down everything a game depends on. Then you write a tool that compares two bots fairly, and you turn it on the homework 1 claims: yours and your partner's.</p>
+<p>This homework covers the second principle: <em>demand reproducibility</em>. When a game can be replayed exactly, you can study a failure in it, and someone else can repeat a comparison you ran. The <a href="hw2-notes.html">notes and reading</a> explain the ideas.</p>
 
 <h2><span>What you are given</span></h2>
 <ul>
 <li>A file <code>partner.tar.gz</code>: your partner's <code>bot/ybc</code>, their <code>CLAIM.json</code>, their 200 games as keys and screen fingerprints, and the common twenty with every screen. Where we can, partners are assigned so that the two of you have different kinds of machine.</li>
 <li>An account on the class Linux machine, so that everyone has a second machine to try things on.</li>
-<li>Two bots built by the staff, <code>staff-1</code> and <code>staff-2</code>, for Part 5.</li>
-<li>The class corpus: everyone's hand-played games from homework 1, and some the staff added.</li>
+<li>Two bots that we built, <code>staff-1</code> and <code>staff-2</code>, for Part 5.</li>
+<li>The class corpus: everyone's hand-played games from homework 1, and some we added.</li>
 </ul>
 
 <h2><span>What you do</span></h2>
@@ -114,7 +118,7 @@ A good test picks the right axis, and as few seeds as will show the cause.</li>
 <li><em>Two candidates.</em> One of <code>staff-1</code> and <code>staff-2</code> is better than the bot. The other only plays differently. Say which is which, with intervals, in <code>hw2/verdicts.md</code>.</li>
 <li><em>The homework 1 claims.</em> Compare the bot as given against your own homework 1 bot, and against your partner's, on seeds 3001 to 3200, which neither of you tuned on. For each, give the interval, the verdict, and whether the homework 1 claim stands. Say how many seeds it took before the interval excluded zero, or how many more it would take.</li>
 </ol>
-<p>Nobody loses points because their homework 1 claim did not survive. You lose points for a verdict the numbers do not support.</p>
+<p>You do not lose points if your homework 1 claim does not hold up. You lose points for a verdict the numbers do not support.</p>
 
 <h2><span>How you will be scored</span></h2>
 <table class="points">
@@ -123,7 +127,7 @@ A good test picks the right axis, and as few seeds as will show the cause.</li>
 <tr><td>2. First-difference tool</td><td>20</td><td>By program, on forty pairs of recordings you have not seen. Half a point each for the right step and the right kind.</td></tr>
 <tr><td>3a. Expose</td><td>15</td><td>By program. A test earns a cause's points if its games differ on a copy of the code with only that cause in it, and agree on a clean copy. One test earns at most one cause.</td></tr>
 <tr><td>3b. Fix</td><td>15</td><td>By program. We play 64 seeds on your code twice; with 1 worker and with 8; on a Mac and on Linux; under another account, time zone and terminal size; on two different days. Each condition that leaves every recording identical earns its share.</td></tr>
-<tr><td>4. Say what a run is</td><td>10</td><td>Matched by program against the staff's list, then read by a person. An input we missed is extra credit.</td></tr>
+<tr><td>4. Say what a run is</td><td>10</td><td>Matched by program against our list, then read by a person. An input we missed is extra credit.</td></tr>
 <tr><td>5. Fair comparison</td><td>20</td><td>By program: exactly zero against itself (8); the two candidates called correctly on seeds you have not seen (8). By a person: your verdicts on the claims follow from your numbers (4).</td></tr>
 </table>
 <p>Run <code>homework/hw2-reproduce/check</code> at any time. It is the public half of the grader, on a few seeds.</p>
@@ -155,7 +159,7 @@ A good test picks the right axis, and as few seeds as will show the cause.</li>
 <tr><td>newt-first-game</td><td>A</td><td>C</td><td>B</td><td>A</td><td>B</td><td>3 different games</td></tr>
 </table>
 <p>Below it, each column's machine: system, C library, compiler, time zone, hour. Work out which fact about the machines predicts each split.</p>
-<p><strong>Homework 2 is finished, for the class, when the grid is one letter.</strong> The grid is redrawn from everyone's fixed code as it comes in.</p>
+<p><strong>The class has finished homework 2 when every row of the grid shows a single letter.</strong> The grid is redrawn from everyone's fixed code as it comes in.</p>
 
 <h3><span>The claims, checked</span></h3>
 <p>The homework 1 claims board gains two columns: what a classmate measured on the same seeds, and the verdict of a fair comparison on new seeds.</p>
@@ -172,11 +176,11 @@ A good test picks the right axis, and as few seeds as will show the cause.</li>
 
 <h2><span>Advice</span></h2>
 <ul>
-<li>Do Part 2 first. You need the first-difference tool for everything else.</li>
+<li>Do Part 2 first. The later parts use the first-difference tool.</li>
 <li>Find someone on the grid whose letter differs from yours on some game, and compare notes on your machines.</li>
-<li>Fix the causes that make every run different before the ones that differ only between machines. Until the first kind are gone, you cannot see the second.</li>
+<li>Fix the causes that make every run different before the ones that differ only between machines. While the first kind remain, they hide the second.</li>
 <li>When two games differ, look at the screen just before the difference, not just after.</li>
-<li>Your own homework 1 games are a test. After your fixes, your partner should get, on their machine, the games you get on yours.</li>
+<li>Use your own homework 1 games as a test: after your fixes, your partner should get, on their machine, the games you get on yours.</li>
 </ul>
 </div>
 </body>

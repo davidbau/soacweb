@@ -16,9 +16,16 @@
 
 <h2><span>What you will learn</span></h2>
 <div class="goal">
-<p>By now your squad has learned a good deal about how to go after its goal. That knowledge is in three places: your specification, your funnel, and several thousand lines of C that agents wrote and that probably nobody has read end to end. Only the last of these actually runs.</p>
-<p>You have been writing a page of strategy since milestone 1: first stages and rules, then decisions riding in the back seat. Now it takes the wheel. Your team will make the staff's notation into its own small language for NetHack strategy. Your squad's page will drive the bot, the C it replaces will be deleted, and you will find out whether a stranger can read the result.</p>
-<p>The larger point is where your designs live. A design that sits in a document tends to drift away from the code. So hang every high-level design on the language: the goal and what counts as reaching it, the rules that must never break, the stages, the measure of better, the decisions. Then the never checks, the funnel's stages, the counts and the bot's decisions all come from one page, and that page is the thing a person reads, reviews and changes.</p>
+<p>This milestone teaches how to reduce the code a person must read by moving a design into a small language that runs. Your squad's strategy for its goal is now in your specification, your funnel, and several thousand lines of C that agents wrote and that probably nobody has read end to end. You will:</p>
+<ul>
+<li>with your team, learn our small language for NetHack strategy and extend it with your own facts and skills;</li>
+<li>write your squad's strategy as one page in that language: the goal and what counts as reaching it, the rules that must never break, the stages, the measure of better, and the decisions;</li>
+<li>have that page drive the bot, and delete the C it replaces;</li>
+<li>count the lines a person must read, before and after;</li>
+<li>have a member of another team read the page and predict what the bot will do;</li>
+<li>file a claim about depth, your goal's rate and readability before they are measured.</li>
+</ul>
+<p>A design that sits in a document tends to drift away from the code. Here the never checks, the funnel's stages, the counts and the bot's decisions all come from one page, and that page is what a person reads, reviews and changes.</p>
 </div>
 <p>This milestone covers the sixth principle: <em>define your language</em>. When code arrives faster than you can read it, change what has to be read. The <a href="m3-notes.html">notes and reading</a> explain it.</p>
 
@@ -55,7 +62,7 @@ choose pack: Set&lt;Item&gt;
 
 never descend when luck_may_be_negative
 never dip(luckstone) when water_not_known_holy</pre>
-<p>Yours will look different. What matters is that a NetHack player who cannot read C can read it, say "that is wrong, you never go down with luck unknown", and be right.</p>
+<p>Yours will look different. A NetHack player who cannot read C should be able to read it and point out a mistake, such as "that is wrong, you never go down with luck unknown".</p>
 <p>A small engine in the bot runs the page, and the C that used to hold those decisions is deleted. The facts and skills the page names still have to be tested.</p>
 <p>You know the <code>goal</code>, <code>stage</code> and <code>never</code> lines from your specification and your funnel, and the conditions are questions to the beliefs from homework 3. Two kinds of line are new:</p>
 <ul>
@@ -69,13 +76,13 @@ never dip(luckstone) when water_not_known_holy</pre>
 <li><strong>A proposal</strong>, one page, due with milestone 2 on Thursday April 8: what your dialect adds, what it refuses to add, and one <code>choose</code> or <code>plan</code> that the registry as given could not say.</li>
 <li><strong>Your additions to the engine</strong>, small enough that someone on your team has read all of them. Every new condition is a question to a belief or to the screen. Every new action is a named skill with a one-line contract. Nothing reads the clock or the game's hidden state.</li>
 <li><strong>Checks on the text itself.</strong> The validator rejects a stage that cannot be reached or left, a preference set by two plans with no precedence, a method whose skill a <code>never</code> always refuses, and a requirement that can never be met. A line that never fired in 500 games is reported.</li>
-<li><strong><code>LANGUAGE.md</code></strong>, two pages: your dialect: every fact, errand, preference and skill you added, each with its one-line contract and its unit. If it does not fit in two pages, the dialect is too big.</li>
+<li><strong><code>LANGUAGE.md</code></strong>, two pages describing your dialect: every fact, errand, preference and skill you added, each with its one-line contract and its unit. If it does not fit in two pages, the dialect is too big.</li>
 </ul>
 <p>And, once in the term, an adoption: your team takes a change or a strategy from another team, reproduces on your own bot the claim that came with it, and writes it up in <code>ADOPTED.md</code>. A strategy written as a page of text should travel more easily than C, though you will have to translate it. "We tried, and here is the evidence it does not help us" is full credit.</p>
 
 <h2><span>The squad part</span></h2>
 <h3><span>1. The strategy</span></h3>
-<p>Write <code>goals/GOAL/strategy</code> in your team's language. It must carry the decisions itself, and the design: everything high-level you have written this term hangs on this page.</p>
+<p>Write <code>goals/GOAL/strategy</code> in your team's language. It must carry both the decisions and the high-level design you have written this term:</p>
 <ul>
 <li>What counts as reaching the goal, and the measure of better, from your specification: stated in the language, and the board's number for your goal is computed from that statement.</li>
 <li>What must never happen: the <code>never</code> lines, from which your checker is generated.</li>
@@ -86,14 +93,14 @@ never dip(luckstone) when water_not_known_holy</pre>
 <h3><span>2. The same, or better on purpose</span></h3>
 <p>In milestone 2 your strategy rode in the back seat. Show that, driving, it plays games identical to the bot run by the C it replaced. Or list each difference and say why the new behaviour is the right one. Then delete the C.</p>
 <h3><span>3. Count</span></h3>
-<p>The output shown is made up.</p>
+<p>Count the lines a person must read, before and after. The output shown is made up.</p>
 <pre>tools/trusted-lines goals/luckstone
   before: 2,310 lines of C to read
   after:     41 lines of strategy, and the team's engine (540 lines, shared by three goals)</pre>
 <h3><span>4. Read by a stranger</span></h3>
-<p>A member of another team gets your strategy and your team's <code>LANGUAGE.md</code>, and nothing else. The staff show them twenty situations from real games and ask, for each, what the bot will do next. Your readability score is how many they get right.</p>
+<p>A member of another team gets your strategy and your team's <code>LANGUAGE.md</code>, and nothing else. We show them twenty situations from real games and ask, for each, what the bot will do next. Your readability score is how many they get right.</p>
 <h3><span>5. Better</span></h3>
-<p>Turn it on for good. On seeds held by the staff, the bot must go at least as deep as before your squad started, for the roles your goal touches. Depth is graded here, against your own claim.</p>
+<p>Turn it on for good. On seeds we hold, the bot must go at least as deep as before your squad started, for the roles your goal touches. Depth is graded here, against your own claim.</p>
 <h3 id="claim"><span>6. Claim, then measure</span></h3>
 <p>By Thursday April 15, file three numbers: a paired difference in depth with its interval, against the week-9 bot; your goal's rate in real games; and your readability score ("a stranger will predict at least 15 of 20").</p>
 
@@ -127,7 +134,7 @@ never dip(luckstone) when water_not_known_holy</pre>
 <tr><td>Sokoban prize</td><td>team one</td><td>5,120</td><td>230</td><td>11 of 20</td><td>+0.6 (0.2 to 1.0)</td></tr>
 <tr><td>Sokoban prize</td><td>team two</td><td>4,870</td><td>96</td><td>18 of 20</td><td>cannot tell</td></tr>
 </table>
-<p>Team one's Sokoban strategy makes the bot stronger and a stranger could predict it barely half the time. Team two's is readable and has not been shown to help. Which would you rather inherit?</p>
+<p>Team one's Sokoban strategy makes the bot stronger, and a stranger predicted it 11 times in 20. Team two's is readable and has not been shown to help.</p>
 <p>A second table shows what travelled: each change or strategy, who wrote it, who adopted it, and whether its claim held there. Every verified row is merged upstream.</p>
 
 <h2><span>The last class, Thursday April 22</span></h2>
@@ -135,16 +142,16 @@ never dip(luckstone) when water_not_known_holy</pre>
 <li>Each team's role advocates show the best game their role played all term, on the replay viewer.</li>
 <li>Each team puts one strategy on the screen, and the class reads it.</li>
 <li>The board: how deep each team's bot gets now, how deep the bot got in week 9, which changes moved it, and which travelled from one team to another.</li>
-<li>Last, the staff play upstream, which by then holds the verified changes from all the teams.</li>
+<li>Last, we play upstream, which by then holds the verified changes from all the teams.</li>
 </ul>
 
 <h2><span>Advice</span></h2>
 <ul>
 <li>Grow the dialect from three strategies you want to write, not from a grammar.</li>
-<li>Leave things out. A language that can say anything is C again.</li>
+<li>Leave things out. The more the language can say, the more a reader has to check.</li>
 <li>Have agents write the engine and the strategies. Then read both: they are short enough to read in full.</li>
 <li>Try the stranger test on a teammate from another squad before the real one.</li>
-<li>Make the claim you would bet on.</li>
+<li>Claim numbers you expect to hold.</li>
 </ul>
 </div>
 </body>
