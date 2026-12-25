@@ -16,9 +16,15 @@
 
 <h2><span>What you will learn</span></h2>
 <div class="goal">
-<p>In homework 1 you looked by hand, one game at a time. Keep doing that. But you cannot watch every step of 200 games, and some mistakes give you nothing to watch: the bot holds a wrong estimate of its luck, or of which potion is which, and plays on. For those you need automated tests.</p>
-<p>This homework is about how to make an automated test that works. A test needs a right answer to compare against, a precise statement of what correct means, inputs that reach the cases that matter, and some evidence that it would catch a fault if there were one.</p>
-<p>The right answer comes from an advantage the tester has over the bot: we can read the game's hidden state. You will take one thing the bot believes about the game, write down exactly what it would mean for that belief to be correct, and check it by program against the truth, on every step of every game. You will write games that test each rule, find where the belief is wrong, and fix it.</p>
+<p>This homework teaches how to build automated tests that find real faults. You will work on one thing the bot estimates about the game, such as its luck or which potion is which. You will:</p>
+<ul>
+<li>write down exactly what it means for that estimate to be correct;</li>
+<li>check it by program against the game's hidden state, which a test can read and the bot cannot, on every step of every game;</li>
+<li>write test games that exercise each rule;</li>
+<li>measure how many faults your tests catch, using versions of the code that were broken on purpose;</li>
+<li>fix the faults your tests find.</li>
+</ul>
+<p>Looking by hand, as in homework 1, is still needed. Automated tests cover what you cannot watch: every step of hundreds of games, and state that is not on the screen.</p>
 </div>
 <p>This homework covers the third principle: <em>exploit omniscience</em>. You can see what the bot cannot, so test with it. The <a href="hw3-notes.html">notes and reading</a> explain the ideas.</p>
 
