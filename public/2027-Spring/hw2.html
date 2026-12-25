@@ -12,22 +12,21 @@
 <p class="nav"><a href="index.html">Syllabus</a> · <a href="hw1.html">Homework 1</a> · Homework 2 · <a href="hw2-notes.html">Notes and reading</a> · <a href="hw3.html">Homework 3</a></p>
 <h1><span>Homework 2: Demand reproducibility</span></h1>
 <p class="kicker">Out Tuesday February 2. Due Tuesday February 16, 11:59 PM. Done on your own, with a partner to compare against. 15% of the grade.</p>
-<p class="draft">Draft. Dates, point values and command names may change before the term starts.</p>
+<p class="draft">Draft. Dates, point values and command names may change before the term starts. The boards at the end of this page are not built yet.</p>
 
 <h2><span>What you will learn</span></h2>
 <div class="goal">
-<p>At the end of homework 1, everyone in the class said in writing that they had made the bot better.</p>
-<p>In this homework you will try to reproduce someone else's result, find out that you cannot, work out why, and fix it. Then you will build a fair way to compare two versions of the bot, and use it to find out which of the class's claims were true.</p>
+<p>At the end of homework 1, everyone in the class wrote down how much their change helped the bot.</p>
+<p>In this homework you will try to reproduce someone else's result. Where you cannot, you will work out why and fix it. Then you will build a fair way to compare two versions of the bot, and use it to test your claim and your partner's.</p>
 </div>
-<p>This homework covers the second principle: <em>demand reproducibility</em>. A failure you can replay is a failure you can fix. A comparison you can repeat is a comparison you can believe. The <a href="hw2-notes.html">notes and reading</a> explain the ideas.</p>
-<p><strong>Nothing has been rigged.</strong> Every difference you will find comes from an ordinary computer doing an ordinary thing: a different laptop, a different compiler, a different time of day.</p>
+<p>This homework covers the second principle: <em>demand reproducibility</em>. A failure you can replay is one you can study. A comparison you cannot repeat is one nobody can check. The <a href="hw2-notes.html">notes and reading</a> explain the ideas.</p>
 
 <h2><span>The assignment in one paragraph</span></h2>
 <p>You are sent a classmate's homework 1: their bot, their recordings, their claim. You build their bot on your machine and play the same 200 seeds. Some games come out differently. You find where, then why. For each cause you write a test that makes it show, and a fix that makes it stop. You write down everything a game depends on. Then you write a tool that compares two bots fairly, and you turn it on the homework 1 claims: yours and your partner's.</p>
 
 <h2><span>What you are given</span></h2>
 <ul>
-<li>A file <code>partner.tar.gz</code>: your partner's <code>bot/ybc</code>, their <code>CLAIM.json</code>, their 200 games as keys and screen fingerprints, and the common twenty with every screen. Partners are assigned so that the two of you have different kinds of machine.</li>
+<li>A file <code>partner.tar.gz</code>: your partner's <code>bot/ybc</code>, their <code>CLAIM.json</code>, their 200 games as keys and screen fingerprints, and the common twenty with every screen. Where we can, partners are assigned so that the two of you have different kinds of machine.</li>
 <li>An account on the class Linux machine, so that everyone has a second machine to try things on.</li>
 <li>Two bots built by the staff, <code>staff-1</code> and <code>staff-2</code>, for Part 5.</li>
 <li>The class corpus: everyone's hand-played games from homework 1, and some the staff added.</li>
@@ -54,6 +53,7 @@ tools/corpus show</pre>
 
 <h3><span>Part 2. A first-difference tool (20 points)</span></h3>
 <p>Write <code>hw2/firstdiff</code>. It takes two recordings and says where they first differ.</p>
+<p>The output shown is made up.</p>
 <pre>$ hw2/firstdiff runs/partner/seed-01007.rec partner/screens/seed-01007.rec
 {"identical": false, "step": 8841, "turn": 6120, "kind": "key",
  "detail": "A pressed j, B pressed k"}</pre>
@@ -64,7 +64,7 @@ tools/corpus show</pre>
 <li><code>key</code>: the same screens so far, but a different key was pressed.</li>
 <li><code>length</code>: one recording is the beginning of the other.</li>
 </ul>
-<p>If a screen differs first, the game diverged. If a key differs first, the player did. Knowing which is most of a diagnosis.</p>
+<p>If a screen differs first, the game diverged. If a key differs first, the player did. Knowing which tells you where to look first.</p>
 <p>Use any language. Print one line of JSON and exit 0 whenever the tool ran, whatever it found.</p>
 
 <h3><span>Part 3. Find each cause, expose it, fix it (30 points)</span></h3>
@@ -72,6 +72,7 @@ tools/corpus show</pre>
 <p>For each cause you find, do three things.</p>
 <ol>
 <li><em>Expose it with a test.</em> A test is a small text file, <code>hw2/tests/NAME</code>. It plays nothing. It says which one condition must be varied, and on which seeds.
+<p>This example is made up.</p>
 <pre># hw2/tests/twice
 axis: again
 seeds: 1007, 1012-1014
@@ -90,7 +91,7 @@ plays those seeds on both sides of that condition and tells you whether the two 
 <tr><td><code>machine</code></td><td></td><td>your machine, and a second one you can reach by <code>ssh</code>. The class Linux machine is there for this</td></tr>
 <tr><td><code>account</code></td><td></td><td>you, and a second account on your machine. Optional: few laptops have one</td></tr>
 </table>
-The two sides are compared byte for byte: every recording, and the results file. The conditions are real ones. There is no fake clock and no doctored library. And because the tool does the playing, a test cannot fake a difference either: all a test can do is choose. A good test picks the right axis, and as few seeds as will show the cause.</li>
+The two sides are compared byte for byte: every recording, and the results file. The tool does the playing, so all a test can do is choose. A good test picks the right axis, and as few seeds as will show the cause.</li>
 <li><em>Fix it</em>, with the smallest change that works. You may add a patch to <code>nethack/patches</code>, and you may change <code>tools/</code> and <code>bot/ybc</code>.</li>
 <li><em>Write it up</em> in <code>hw2/causes.md</code>: what the cause was, how you found it, the fix, and one sentence on how it could have got in without anyone noticing.</li>
 </ol>
@@ -102,6 +103,7 @@ The two sides are compared byte for byte: every recording, and the results file.
 
 <h3><span>Part 5. A fair comparison, and the claims again (20 points)</span></h3>
 <p>Write <code>hw2/compare</code>. It decides whether one build of the bot is better than another.</p>
+<p>The numbers shown are made up.</p>
 <pre>$ hw2/compare --a ybc --b candidate --seeds 3001-3200 --out runs/cmp
 {"n": 200, "a_better": 31, "b_better": 52, "same": 117,
  "mean_difference": 0.41, "low": 0.05, "high": 0.77,
@@ -109,7 +111,7 @@ The two sides are compared byte for byte: every recording, and the results file.
 <p>The measure is the deepest dungeon level reached. Each seed is played once by each build, and the two games of a seed are compared with each other, so both bots face the same dungeon. <code>low</code> and <code>high</code> are a 95% interval for the mean difference. <code>verdict</code> is <code>a</code>, <code>b</code> or <code>cannot-tell</code>.</p>
 <p>Three tests of your tool:</p>
 <ol>
-<li><em>A bot against itself.</em> <code>--a ybc --b ybc</code> must report no games better either way, a mean difference of exactly 0, and <code>cannot-tell</code>. Not close to zero. Zero. This is the proof that Part 3 worked.</li>
+<li><em>A bot against itself.</em> <code>--a ybc --b ybc</code> must report no games better either way, a mean difference of exactly 0, and <code>cannot-tell</code>. Not close to zero. Zero. Anything else means Part 3 is not finished.</li>
 <li><em>Two candidates.</em> One of <code>staff-1</code> and <code>staff-2</code> is better than the bot. The other only plays differently. Say which is which, with intervals, in <code>hw2/verdicts.md</code>.</li>
 <li><em>The homework 1 claims.</em> Compare the bot as given against your own homework 1 bot, and against your partner's, on seeds 3001 to 3200, which neither of you tuned on. For each, give the interval, the verdict, and whether the homework 1 claim stands. Say how many seeds it took before the interval excluded zero, or how many more it would take.</li>
 </ol>
@@ -145,6 +147,7 @@ The two sides are compared byte for byte: every recording, and the results file.
 <h2><span>The boards</span></h2>
 <h3><span>The grid</span></h3>
 <p>One row for each game in the class corpus, one column for each person's machine. A letter stands for an outcome: everyone with the same letter got the same game.</p>
+<p>The numbers below are made up.</p>
 <table class="board">
 <tr><td>Game</td><td>owl</td><td>heron</td><td>newt</td><td>staff-mac</td><td>staff-linux</td><td></td></tr>
 <tr><td>owl-first-game</td><td>A</td><td>A</td><td>B</td><td>A</td><td>B</td><td>2 different games</td></tr>
@@ -153,10 +156,11 @@ The two sides are compared byte for byte: every recording, and the results file.
 <tr><td>newt-first-game</td><td>A</td><td>C</td><td>B</td><td>A</td><td>B</td><td>3 different games</td></tr>
 </table>
 <p>Below it, each column's machine: system, C library, compiler, time zone, hour. Nobody holds the right answer. There are only machines, and whether they agree. Work out which fact about the machines predicts each split.</p>
-<p><strong>Homework 2 is finished, for the class, when the grid is one letter.</strong> The grid is redrawn from everyone's fixed code as it comes in, so you can watch it settle.</p>
+<p><strong>Homework 2 is finished, for the class, when the grid is one letter.</strong> The grid is redrawn from everyone's fixed code as it comes in.</p>
 
 <h3><span>The claims, checked</span></h3>
 <p>The homework 1 claims board gains two columns: what a classmate measured on the same seeds, and the verdict of a fair comparison on new seeds.</p>
+<p>The numbers below are made up.</p>
 <table class="board">
 <tr><td>Name</td><td>Claimed gain</td><td>Partner measured</td><td>On new seeds, 95% interval</td><td>Verdict</td></tr>
 <tr><td>owl</td><td>+0.55</td><td>+0.21</td><td>−0.18 to +0.52</td><td>cannot tell</td></tr>

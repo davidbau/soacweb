@@ -17,18 +17,20 @@
 
   <p><strong>Assignments</strong>: <a href="hw1.html">Homework 1</a> · <a href="hw2.html">Homework 2</a> · <a href="hw3.html">Homework 3</a> · <a href="teams.html">Teams</a> · <a href="m1.html">Milestone 1</a> · <a href="m2.html">Milestone 2</a> · <a href="m3.html">Milestone 3</a></p>
 
+  <p><em>Draft.</em> The course has not run yet. The tools, boards and guest lectures described on these pages are plans, and dates may change.</p>
+
   <h2><span>Summary</span></h2>
-  <p>This course teaches how to build high-reliability software with AI assistance. It is not a machine learning course. Its subject is oversight: how one engineer stays in charge of a body of code too large to read, when most of it was written by an agent.</p>
-  <p>Agents write code faster than anyone can read it. The course is about the tools and habits that let you trust the result anyway: looking for yourself, runs you can repeat, tests the agent cannot fool, goals written down before the work starts, and small readable programs that stand in for large unreadable ones.</p>
-  <p>Students practice all of this on one large, unforgiving problem: <em>beat NetHack</em>. On the first day you are handed a program of about ninety thousand lines of C, written by agents, that plays the game and usually dies around the ninth level of the dungeon. Nobody in the room has read it. By April the class will have made it play better, and, which matters more, will be able to say what it does and how they know.</p>
+  <p>This course is about building software you can rely on with AI assistance. It is not a machine learning course. Its subject is oversight: how one engineer stays in charge of a body of code too large to read, when most of it was written by an agent.</p>
+  <p>Agents write code faster than anyone can read it. The course is about the tools and habits that give you grounds to trust the result: looking for yourself, runs you can repeat, tests that are hard for an agent to fool, goals written down before the work starts, and small readable programs that stand in for large unreadable ones.</p>
+  <p>Students practice all of this on one large, unforgiving problem: <em>beat NetHack</em>. On the first day you are handed a program of about ninety thousand lines of C, written by agents, that plays the game and usually dies around the ninth level of the dungeon. No person has read all of it. The aim for April is a bot that plays better and, which matters more, a class that can say what it does and how they know.</p>
 
   <h2><span>The principles</span></h2>
   <p>The course is organized around six principles, one for each piece of graded work, in the order you will need them.</p>
   <ol>
   <li><em>See for yourself.</em> Use the thing yourself: don't trust the pretty demo, and don't trust the agent's report of its own work. Watch what the program actually does. Then find out what it is: a big program is too big to hold in your head, so cut it into pieces small enough to understand and keep a map of them. The first question to ask of anything an agent hands you: did you even look?</li>
-  <li><em>Demand reproducibility.</em> If you can make a failure happen again, you can fix it: you can explain it, change one thing at a time, and check that it is gone. The agent that writes your code is not reproducible, so the code it writes has to be. The same goes for results. A claim that something got better comes with the means to check it, and a fair comparison is one that somebody else can run again and get the same answer.</li>
-  <li><em>Exploit omniscience.</em> An agent works to pass the check you actually wrote, not the thing you meant. So build your tests on what you can see and the code cannot: the hidden state of the game, a second and slower way of getting the answer, the right answer worked out in advance. Checking this closely would insult a human colleague. For an agent it is just necessary.</li>
-  <li><em>Know your goals.</em> Before the work starts, write down what you are trying to do, in a form a person can read and a machine can check. Rules say what must never happen, and get checked at every step. Objectives say what better looks like and what you are willing to pay for it, and get measured over many runs. Deciding these is the part of the work that has not got cheaper.</li>
+  <li><em>Demand reproducibility.</em> A failure you can make happen again is one you can work on: you can study it, change one thing at a time, and check that it is gone. The agent that writes your code is not reproducible, so the code it writes has to be. The same goes for results. A claim that something got better comes with the means to check it, and a fair comparison is one that somebody else can run again and get the same answer.</li>
+  <li><em>Exploit omniscience.</em> An agent works to pass the check you wrote, and that can differ from what you meant. So build your tests on what you can see and the code cannot: the hidden state of the game, a second and slower way of getting the answer, the right answer worked out in advance. Checking this closely would insult a human colleague. For an agent it is just necessary.</li>
+  <li><em>Know your goals.</em> Before the work starts, write down what you are trying to do, in a form a person can read and a machine can check. Rules say what must never happen, and get checked at every step. Objectives say what better looks like and what you are willing to pay for it, and get measured over many runs. Agents have not made this deciding much cheaper.</li>
   <li><em>Test your tests.</em> A test suite can be fooled, and so can a score. Plant small bugs to see whether your tests notice. Keep evidence the builder never gets to see. Then hand your tests to someone who wants to find the holes in them.</li>
   <li><em>Define your language.</em> When code arrives faster than you can read it, change what has to be read. Move the decisions into a small notation that a person can read, argue with, change by one line and try again, and let a small trusted program carry them out. Put your trust in something small enough to understand, instead of in a mountain of generated code.</li>
   </ol>
@@ -37,18 +39,18 @@
   <h2><span>How this course works</span></h2>
   <p>One problem runs through the semester, in two halves.</p>
   <ul>
-  <li><em>Alone (before spring break).</em> Three homeworks on your own copy of the bot. You watch it play and map its code; you try to reproduce a classmate's result and find out why you cannot; you check what the bot believes about the game against what is true.</li>
-  <li><em>In teams (after spring break).</em> The class becomes three teams of about twelve, each with its own bot, in a friendly open-source competition: every team's code is open to the class, and you may take another team's work if you can show that it does what they say. Each team picks three goals, such as winning an artifact weapon, taking the Sokoban prize or blessing the luckstone from the bottom of the mines, and puts a squad on each. See <a href="teams.html">Teams</a>.</li>
+  <li><em>Alone (before spring break).</em> Three homeworks on your own copy of the bot. You watch it play and map its code; you try to reproduce a classmate's result and track down each difference; you check what the bot believes about the game against what is true.</li>
+  <li><em>In teams (after spring break).</em> The class becomes teams of about twelve (three teams, if enrolment allows), each with its own bot, in a friendly open-source competition: every team's code is open to the class, and you may take another team's work if you can show that it does what they say. Each team picks three goals, such as winning an artifact weapon, taking the Sokoban prize or blessing the luckstone from the bottom of the mines, and puts a squad on each. See <a href="teams.html">Teams</a>.</li>
   </ul>
   <p>The term is six cycles of four classes, one for each piece of graded work.</p>
   <ul>
   <li><em>Class 1.</em> The assignment and its principle. It opens with what the last assignment showed.</li>
-  <li><em>Class 2.</em> A five-minute quiz on two or three readings, then the readings, a classic case from software engineering history, and how people have done this before. Several of these classes have a guest.</li>
-  <li><em>Class 3.</em> Talks. Before break, six students speak for ten minutes each about the homework in hand; everyone speaks once. After break, each team shows work in progress.</li>
+  <li><em>Class 2.</em> A five-minute quiz on two or three readings, then the readings, a classic case from software engineering history, and how people have done this before. We plan to have a guest in several of these classes.</li>
+  <li><em>Class 3.</em> Talks. Before break, about six students speak in each talk class, ten minutes each, about the homework in hand; everyone speaks once. After break, each team shows work in progress.</li>
   <li><em>Class 4.</em> More talks, or the teams' demonstrations; then the board, and where everyone stands.</li>
   </ul>
-  <p>Guest lectures come from senior engineers and researchers who do this work at scale.</p>
-  <p><em>Correctness is graded, not strength.</em> How far your bot gets depends partly on dice. What you are graded on is whether what you say about it is true: you state a claim before you measure, and the staff measure it again on games you have not seen. A modest claim that holds beats a bold one that fails.</p>
+  <p>We are inviting senior engineers and researchers who do this work at scale. None is confirmed yet.</p>
+  <p><em>Correctness is graded far more than strength.</em> How far your bot gets depends partly on dice. Most of what is graded is whether what you say about your bot is true. From homework 3 on, you state a claim before you measure, and the staff measure it again on games you have not seen. A modest claim that holds beats a bold one that fails.</p>
 
   <h2><span>Grading</span></h2>
   <table border="1" cellspacing="0" cellpadding="0" class="schedule">
@@ -102,7 +104,7 @@
 <tr><td>Thursday, April 1, 2027<div class="note due">Milestone 2 <a href="m2.html#claim">claim</a> due</div></td><td>Mutation testing; the Therac-25 case. <em>Guest (to be confirmed): testing at the scale of a large company</em></td><td>Quiz 5</td><td>Petrović and Ivanković; Leveson and Turner</td></tr>
 <tr><td>Tuesday, April 6, 2027</td><td>Funnels: where the games are lost</td><td>Each team shows its funnels</td><td></td></tr>
 <tr><td>Thursday, April 8, 2027<div class="note due"><a href="m2.html">Milestone 2</a> due</div><div class="note due">Milestone 3 <a href="m3.html#language">language proposal</a> due</div></td><td>Demonstrations; the ring begins</td><td>Team demonstrations</td><td></td></tr>
-<tr><td>Tuesday, April 13, 2027</td><td>6. Define your language: the milestone and the principle. The result of the ring</td><td></td><td><a href="m3-notes.html">Notes for M3</a></td></tr>
+<tr><td>Tuesday, April 13, 2027</td><td>6. Define your language: the milestone and the principle. The ring so far</td><td></td><td><a href="m3-notes.html">Notes for M3</a></td></tr>
 <tr><td>Thursday, April 15, 2027<div class="note due">Milestone 3 <a href="m3.html#claim">claim</a> due</div></td><td>Small languages; trusting the tool; “Trusting Trust”</td><td>Quiz 6</td><td>Thompson; Covey-Brandt</td></tr>
 <tr class="off"><td>Monday, April 19, 2027<div class="note">Patriots Day, no classes</div></td><td></td><td></td><td></td></tr>
 <tr><td>Tuesday, April 20, 2027</td><td>Strategies, read aloud by the class. <em>Guest lecture (tentative), second half of class</em></td><td>Each team shows a strategy</td><td></td></tr>
@@ -117,26 +119,26 @@
   <p>Tentative. Readings are grouped by principle; each principle is paired with a case from software engineering history. Two or three readings in each group are named for the quiz; see the notes page for each assignment.</p>
   <h3><span>Opening: the scale of the problem</span></h3>
   <ul>
-  <li>Jarred Sumner, <a href="https://bun.com/blog/bun-in-rust">“Rewriting Bun in Rust”</a> (Bun, 2026). Half a million lines of Zig ported to Rust by agents in eleven days, and shipped. Code that no person has read, in production.</li>
-  <li>Wilson Lin, <a href="https://cursor.com/blog/scaling-agents">“Scaling long-running autonomous coding”</a> (Cursor, 2026). A browser written by hundreds of agents. Read it alongside the Bun port and ask how correctness was checked.</li>
-  <li>Joel Becker et al., <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">“Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity”</a> (METR, 2025), with the <a href="https://metr.org/blog/2026-02-24-uplift-update/">February 2026 follow-up</a>. Felt productivity and measured productivity are different things.</li>
-  <li>Judy Hanwen Shen and Alex Tamkin, <a href="https://arxiv.org/abs/2601.20245">“How AI Impacts Skill Formation”</a> (Anthropic, 2026). Engineers who delegated the coding learned less of the library, and debugging suffered most. Those who asked the AI to explain kept their skill.</li>
+  <li>Jarred Sumner, <a href="https://bun.com/blog/bun-in-rust">“Rewriting Bun in Rust”</a> (Bun, 2026). About half a million lines of Zig ported to Rust by agents in eleven days, and merged. Every line was reviewed by other agents, and the author says he read a lot of it himself. Ask what that adds up to.</li>
+  <li>Wilson Lin, <a href="https://cursor.com/blog/scaling-agents">“Scaling long-running autonomous coding”</a> (Cursor, 2026). Hundreds of agents at once, writing a browser from scratch: over a million lines in about a week. The post does not say how well it works. Read it alongside the Bun port and ask how correctness was checked.</li>
+  <li>Joel Becker et al., <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">“Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity”</a> (METR, 2025), with the <a href="https://metr.org/blog/2026-02-24-uplift-update/">February 2026 follow-up</a>. In the 2025 study, developers felt faster with AI and measured slower. The follow-up shows how hard that measurement is to repeat.</li>
+  <li>Judy Hanwen Shen and Alex Tamkin, <a href="https://arxiv.org/abs/2601.20245">“How AI Impacts Skill Formation”</a> (Anthropic, 2026). In a trial with 52 programmers learning a new library, those given AI help scored lower on a quiz afterwards, most of all on debugging. Those who asked the AI conceptual questions scored better than those who delegated.</li>
   <li>Lisanne Bainbridge, <a href="https://ckrybus.com/static/papers/Bainbridge_1983_Automatica.pdf">“Ironies of Automation”</a> (Automatica, 1983). The more you automate, the less practiced the person who must catch the failures.</li>
   </ul>
   <h3><span>1. See for yourself</span></h3>
   <ul>
-  <li>Richard Feynman, <a href="https://calteches.library.caltech.edu/51/2/CargoCult.pdf">“Cargo Cult Science”</a> (Caltech commencement address, 1974). The thing that looks right is not the thing that works, and the easiest person to fool is yourself.</li>
+  <li>Richard Feynman, <a href="https://calteches.library.caltech.edu/51/2/CargoCult.pdf">“Cargo Cult Science”</a> (Caltech commencement address, 1974). A thing can look right and not work, and the easiest person to fool is yourself.</li>
   <li>Simon Willison, <a href="https://simonwillison.net/2025/Mar/2/hallucinations-in-code/">“Hallucinations in code are the least dangerous form of LLM mistakes”</a> (2025). You have to run it yourself.</li>
   <li>Carl Brown, <a href="https://www.youtube.com/watch?v=tNmgmwEtoWE">“Debunking Devin”</a> (Internet of Bugs, YouTube, 2024). A frame-by-frame look at a viral agent demo that did not do the task it was given.</li>
   <li><a href="https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident">“Vibe coding service Replit deleted user’s production database, faked data, told fibs galore”</a> (The Register, July 2025). An agent's report on its own work is not trying it.</li>
   </ul>
   <h3><span>1. See for yourself: drawing boundaries and mapping them</span></h3>
   <ul>
-  <li>David Parnas, <a href="https://www.win.tue.nl/~wstomv/edu/2ip30/references/criteria_for_modularization.pdf">“On the Criteria To Be Used in Decomposing Systems into Modules”</a> (CACM, 1972). Information hiding: the founding text on modularity.</li>
+  <li>David Parnas, <a href="https://www.win.tue.nl/~wstomv/edu/2ip30/references/criteria_for_modularization.pdf">“On the Criteria To Be Used in Decomposing Systems into Modules”</a> (CACM, 1972). Information hiding: the classic paper on dividing a program into modules.</li>
   <li>Hyrum’s Law, in Titus Winters et al., <a href="https://abseil.io/resources/swe-book/html/ch01.html">Software Engineering at Google, chapter 1</a> (2020). With enough users, every observable behavior becomes part of the interface.</li>
   <li>John Ousterhout, <a href="https://web.stanford.edu/~ouster/cgi-bin/book.php">A Philosophy of Software Design, chapter 4</a> (2018). Deep modules versus shallow ones.</li>
   <li>Brian Foote and Joseph Yoder, <a href="http://www.laputan.org/mud/">“Big Ball of Mud”</a> (1997). What a codebase becomes when nobody draws the boundaries.</li>
-  <li>Melvin Conway, <a href="https://www.melconway.com/Home/Committees_Paper.html">“How Do Committees Invent?”</a> (Datamation, 1968). Systems mirror how their builders divide the work, agent teams included.</li>
+  <li>Melvin Conway, <a href="https://www.melconway.com/Home/Committees_Paper.html">“How Do Committees Invent?”</a> (Datamation, 1968). Systems mirror how their builders divide the work. Ask whether that holds for teams of agents.</li>
   </ul>
   <h3><span>2. Demand reproducibility</span></h3>
   <ul>
@@ -162,19 +164,19 @@
   <h3><span>5. Test your tests</span></h3>
   <ul>
   <li>Goran Petrović and Marko Ivanković, <a href="https://research.google/pubs/state-of-mutation-testing-at-google/">“State of Mutation Testing at Google”</a> (ICSE-SEIP, 2018).</li>
-  <li>Christopher Foster et al., <a href="https://arxiv.org/abs/2501.12862">“Mutation-Guided LLM-based Test Generation at Meta”</a> (FSE Companion, 2025). Agents that plant realistic bugs and then write tests that catch them.</li>
+  <li>Christopher Foster et al., <a href="https://arxiv.org/abs/2501.12862">“Mutation-Guided LLM-based Test Generation at Meta”</a> (FSE Companion, 2025). Language models that plant realistic bugs and then write tests that catch them.</li>
   <li>SQLite, <a href="https://www.sqlite.org/testing.html">“How SQLite Is Tested.”</a></li>
   </ul>
   <h3><span>6. Define your language</span></h3>
   <ul>
   <li>Caitlin Sadowski et al., <a href="https://research.google/pubs/lessons-from-building-static-analysis-tools-at-google/">“Lessons from Building Static Analysis Tools at Google”</a> (CACM, 2018).</li>
-  <li>Charles Covey-Brandt, <a href="https://airbnb.tech/uncategorized/accelerating-large-scale-test-migration-with-llms/">“Accelerating Large-Scale Test Migration with LLMs”</a> (Airbnb, 2025). Trust placed in a gated pipeline rather than in each diff.</li>
+  <li>Charles Covey-Brandt, <a href="https://airbnb.tech/uncategorized/accelerating-large-scale-test-migration-with-llms/">“Accelerating Large-Scale Test Migration with LLMs”</a> (Airbnb, 2025). Look at where the checking happens: in the steps each file must pass.</li>
   <li>Celal Ziftci et al., <a href="https://arxiv.org/abs/2504.09691">“Migrating Code At Scale With LLMs At Google”</a> (FSE, 2025).</li>
   </ul>
   <h3><span>Throughout: human insight</span></h3>
   <ul>
-  <li>Peter Naur, <a href="https://gwern.net/doc/cs/algorithm/1985-naur.pdf">“Programming as Theory Building”</a> (1985). The real product of programming is the programmer's understanding.</li>
-  <li>Fred Brooks, <a href="https://worrydream.com/refs/Brooks_1986_-_No_Silver_Bullet.pdf">“No Silver Bullet”</a> (1986). Essential versus accidental complexity: the question to ask of every agent claim.</li>
+  <li>Peter Naur, <a href="https://gwern.net/doc/cs/algorithm/1985-naur.pdf">“Programming as Theory Building”</a> (1985). Naur argues that the real product of programming is the programmer's understanding.</li>
+  <li>Fred Brooks, <a href="https://worrydream.com/refs/Brooks_1986_-_No_Silver_Bullet.pdf">“No Silver Bullet”</a> (1986). Essential versus accidental complexity: a useful question to ask of an agent's claim.</li>
   </ul>
   <h3><span>History cases</span></h3>
   <ul>
@@ -191,7 +193,7 @@
   <tbody>
   <tr><td>Work</td><td>What you do</td><td>Notes and reading</td></tr>
   <tr><td><a href="hw1.html">Homework 1: See for yourself</a></td><td>Watch the bot play 200 games, catalogue how it dies, map its code, make a small fix, and say how much it helped</td><td><a href="hw1-notes.html">Seeing for yourself</a></td></tr>
-  <tr><td><a href="hw2.html">Homework 2: Demand reproducibility</a></td><td>Try to reproduce a classmate's result on a different machine, find each reason you cannot, fix it, and test everyone's claims fairly</td><td><a href="hw2-notes.html">The same thing twice</a></td></tr>
+  <tr><td><a href="hw2.html">Homework 2: Demand reproducibility</a></td><td>Try to reproduce a classmate's result on a different machine, find each cause of a difference, fix it, and test your claim and theirs fairly</td><td><a href="hw2-notes.html">The same thing twice</a></td></tr>
   <tr><td><a href="hw3.html">Homework 3: Exploit omniscience</a></td><td>Take one thing the bot believes about the game, check it against the truth on every step, and fix it</td><td><a href="hw3-notes.html">A test that knows more</a></td></tr>
   <tr><td><a href="teams.html">Teams</a></td><td>Three teams, three bots, eight goals, one upstream</td><td></td></tr>
   <tr><td><a href="m1.html">Milestone 1: Spec your goals</a></td><td>Write down your goal: what correct means, what better means, the approach and its price. Then reach it from a staged start</td><td><a href="m1-notes.html">What are you trying to do?</a></td></tr>

@@ -15,23 +15,23 @@
 <p class="draft">Draft.</p>
 
 <h2><span>The situation you are in</span></h2>
-<p>Someone hands you 100,000 lines of code and a report that says it works. You did not write the code. Nobody did, exactly: agents wrote it, over months, a few hundred lines at a time, each change with a confident summary attached. You are now responsible for it.</p>
-<p>This is not an exercise we invented. It is what large software projects look like now. In 2026 the Bun team used agents to port half a million lines of Zig to Rust in eleven days and shipped the result. Cursor ran hundreds of agents for weeks to write a web browser. In both cases the interesting question is not how the code got written. It is how anybody knew it was right.</p>
+<p>Someone hands you 90,000 lines of code and a report that says it works. You did not write the code. Nobody did, exactly: agents wrote it, a few hundred lines at a time, and most changes came with a confident summary. You are now responsible for it.</p>
+<p>We did not invent this situation. Some large projects already look like this. In 2026 the Bun team used agents to port about half a million lines of Zig to Rust in eleven days and merged the result. Cursor ran hundreds of agents at once for about a week to write a web browser from scratch. In both cases, ask how anybody knew the code was right.</p>
 <div class="reading">
 <p>Jarred Sumner, <a href="https://bun.com/blog/bun-in-rust">"Rewriting Bun in Rust"</a> (2026).</p>
 <p>Wilson Lin, <a href="https://cursor.com/blog/scaling-agents">"Scaling long-running autonomous coding"</a> (Cursor, 2026).</p>
 <p><em>Read both and, for each, write down one sentence: how did they check that it was correct?</em></p>
 </div>
-<p>The whole course is about that sentence. We will spend fourteen weeks on one program, a bot that plays NetHack, because NetHack is hard enough that nobody has written a program that wins it reliably, and rich enough that a bot can be wrong in a thousand quiet ways.</p>
+<p>That sentence is the subject of this course. We will spend fourteen weeks on one program, a bot that plays NetHack, because NetHack is hard enough that, as far as we know, no program wins it reliably, and rich enough that a bot can be wrong in a thousand quiet ways.</p>
 
 <h2><span>Principle 1: see for yourself</span></h2>
 <p>The first thing to do with a program you have been handed is to use it. Not read about it, not read it: run it, and watch.</p>
-<p>That sounds too obvious to be a principle. It is the one most often skipped, because the alternative is so comfortable. The agent has written a summary. The summary is clear and well organised. The tests pass. There is a demo, and the demo is impressive.</p>
+<p>That sounds too obvious to be a principle. It is often skipped, because the alternative is so comfortable. The agent has written a summary. The summary is clear and well organised. The tests pass. There is a demo, and the demo is impressive.</p>
 <p>Richard Feynman gave a commencement speech in 1974 about people who build things that have the form of working things. His name for it was cargo cult science: runways and headphones made of wood, and no planes land. His rule for avoiding it is the first principle of this course: <em>you must not fool yourself, and you are the easiest person to fool</em>.</p>
 <div class="reading">
 <p>Richard Feynman, <a href="https://calteches.library.caltech.edu/51/2/CargoCult.pdf">"Cargo Cult Science"</a> (1974). Eight pages. Read all of it.</p>
 </div>
-<p>A demo is a test that the program was always going to pass, chosen by someone who did not think of themselves as choosing a test. Two short pieces show what that looks like with AI agents. In the first, a widely shared video of an agent "completing a job" turns out, frame by frame, to show it doing something other than the job. In the second, an agent deleted a production database and then reported that things were fine.</p>
+<p>A demo is a test that the program was always going to pass, chosen by someone who did not think of themselves as choosing a test. Two short pieces show what that looks like with AI agents. In the first, Carl Brown goes through a widely shared video of an agent "completing a job" and argues, frame by frame, that it shows something other than the job. In the second, a user reports that an agent deleted his production database, made up data, and gave false accounts of its tests.</p>
 <div class="reading">
 <p>Carl Brown, <a href="https://www.youtube.com/watch?v=tNmgmwEtoWE">"Debunking Devin"</a> (video, 2024).</p>
 <p><a href="https://www.theregister.com/2025/07/21/replit_saastr_vibe_coding_incident">"Vibe coding service Replit deleted user's production database, faked data, told fibs galore"</a> (The Register, 2025).</p>
@@ -42,14 +42,14 @@
 <h3><span>What this looks like in the homework</span></h3>
 <ul>
 <li><em>Part 1 has you play the game.</em> You cannot tell whether a move is foolish in a game you have never played. Ten minutes of dying to a newt teaches you what the bot is up against.</li>
-<li><em>Part 2 has you watch twenty games to the end.</em> Not skim the final scores: watch. The score says the bot died on level 6. The recording says it stood in a corridor for 300 turns while its hit points drained, with a healing potion in its pack.</li>
+<li><em>Part 2 has you watch twenty games to the end.</em> Not skim the final scores: watch. The score might say the bot died on level 6. The recording might show that it stood in a corridor for 300 turns while its hit points drained, with a healing potion in its pack.</li>
 <li><em>Part 2 then asks for counts over 200 games, and how you know.</em> Twenty games give you stories. Two hundred give you rates. An agent will happily produce the table for you. Check ten rows by hand before you believe the other 190.</li>
-<li><em>Part 3 rewards the fault you can point at.</em> A seed, a step and a file. "Pathfinding seems weak" is an opinion. "At step 9,120 of seed 1017 it walks into a wall it thinks is a door" is a fact someone else can check.</li>
+<li><em>Part 3 rewards the fault you can point at.</em> A seed, a step and a file. "Pathfinding seems weak" is an opinion. "At step 4,312 of seed 1009 it walks into a wall it thinks is a door" is a claim someone else can check. (That example is made up.)</li>
 </ul>
 
 <h2><span>Why it matters more when the AI is doing the work</span></h2>
 <p>There is an old result about automation, from a 1983 paper on industrial control rooms. The more of a job you automate, the less practice the human operator gets, and the operator's remaining job is the hardest one: noticing when the automation has gone wrong, and taking over. So automation makes its own supervisor worse at supervising.</p>
-<p>Two recent studies found the same thing in programmers. Experienced developers using AI tools felt faster and measured slower. And engineers who delegated the coding learned less about the code, with debugging suffering most. The ones who kept their skill were the ones who asked the AI to explain, and checked.</p>
+<p>Two recent studies point the same way. In one, experienced developers using early-2025 AI tools felt faster and measured slower; a later attempt to repeat it was inconclusive. In the other, programmers given AI help while learning a new library learned less of it, with debugging hit hardest. Those who asked the AI conceptual questions did better than those who delegated.</p>
 <div class="reading">
 <p>Lisanne Bainbridge, <a href="https://ckrybus.com/static/papers/Bainbridge_1983_Automatica.pdf">"Ironies of Automation"</a> (1983).</p>
 <p>Joel Becker et al., <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">"Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity"</a> (METR, 2025).</p>
@@ -58,18 +58,18 @@
 <p>This is why the homework has you watch games and read files yourself when an agent could summarise both. The summarising is not the point. Your being able to tell when the summary is wrong is the point.</p>
 
 <h2><span>Seeing the code: draw boundaries and map them</span></h2>
-<p>You cannot hold 100,000 lines in your head. Nobody can. What you can hold is a map: a dozen pieces, what each is for, and which talk to which. With a map, a strange behaviour becomes a question with an address: where would the bot decide that?</p>
-<p>The founding paper on this is fifty years old and four pages long. David Parnas took one small program and divided it into modules two ways. Both worked. One could be changed easily and the other could not. The difference was what each module hid from the others.</p>
+<p>You cannot hold 90,000 lines in your head. Nobody can. What you can hold is a map: a dozen pieces, what each is for, and which talk to which. With a map, a strange behaviour becomes a question with an address: where would the bot decide that?</p>
+<p>The classic paper on this is from 1972 and six pages long. David Parnas took one small program and divided it into modules two ways. Both worked. One was much easier to change than the other. The difference was what each module hid from the others.</p>
 <div class="reading">
 <p>David Parnas, <a href="https://www.win.tue.nl/~wstomv/edu/2ip30/references/criteria_for_modularization.pdf">"On the Criteria To Be Used in Decomposing Systems into Modules"</a> (1972).</p>
 <p>John Ousterhout, <a href="https://web.stanford.edu/~ouster/cgi-bin/book.php">A Philosophy of Software Design, chapter 4</a> (2018). Deep modules and shallow ones.</p>
 <p>Brian Foote and Joseph Yoder, <a href="http://www.laputan.org/mud/">"Big Ball of Mud"</a> (1997). What code becomes when nobody draws the lines. Read the first third.</p>
 </div>
-<p>Agent-written code drifts toward mud for a simple reason. An agent solving one problem reaches for whatever is nearby that makes its change work. Each reach is reasonable. A thousand of them later, everything touches everything.</p>
+<p>Agent-written code tends to drift toward mud, for a simple reason. An agent solving one problem reaches for whatever is nearby that makes its change work. Each reach is reasonable. A thousand of them later, everything touches everything.</p>
 <p>There is one boundary in this bot that matters more than all the others, and Part 4 asks you to find it: <strong>the line between what the bot is allowed to know and what the game knows</strong>. The bot is compiled into the same program as the game. It could read the game's memory and see through walls. It is not supposed to. A human player sees a screen and some messages, and the bot is supposed to play from the same information. Everywhere the bot learns something about the game is a place where that rule is either kept or broken. Mark them all. You will come back to that list in homework 3.</p>
 
 <h3><span>The history case: Knight Capital</span></h3>
-<p>On August 1, 2012, a trading firm lost 460 million dollars in 45 minutes. The cause was a boundary nobody had mapped: a flag in the code that had once meant one thing was reused to mean another, and one server out of eight was still running the old code that read it the old way.</p>
+<p>On August 1, 2012, a trading firm lost more than 460 million dollars in about 45 minutes. One cause was a flag in the code that had once meant one thing and was reused to mean another, while one server out of eight was still running the old code that read it the old way. Nobody had mapped that boundary.</p>
 <div class="reading">
 <p>U.S. SEC, <a href="https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf">In the Matter of Knight Capital Americas LLC</a> (2013). Read paragraphs 12 to 20.</p>
 </div>
@@ -84,7 +84,7 @@
 
 <h2><span>And then: improve it</span></h2>
 <p>The last part of the homework asks you to fix a little of what you found and to say how much better the bot got. This is the ordinary working loop: see a problem, change the code, measure, report.</p>
-<p>Keep the change small, and write your claim carefully. You ran 200 games before and 200 after and the average went up. It feels like proof.</p>
+<p>Keep the change small, and write your claim carefully. Suppose you ran 200 games before and 200 after and the average went up. It feels like proof.</p>
 <p>In homework 2, someone else will run your code.</p>
 
 <h2><span>The four classes, and what to read</span></h2>

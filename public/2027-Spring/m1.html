@@ -12,15 +12,15 @@
 <p class="nav"><a href="index.html">Syllabus</a> · <a href="teams.html">Teams</a> · Milestone 1 · <a href="m1-notes.html">Notes and reading</a> · <a href="m2.html">Milestone 2</a> · <a href="m3.html">Milestone 3</a></p>
 <h1><span>Milestone 1: Spec your goals</span></h1>
 <p class="kicker">Weeks 9 and 10. Specification and claim due Thursday March 18. Demo and hand-in Thursday March 25. With your squad and team. 10% of the grade.</p>
-<p class="draft">Draft. Read <a href="teams.html">Teams</a> first.</p>
+<p class="draft">Draft. Read <a href="teams.html">Teams</a> first. The text form of the strategy language, the staged starts, <code>tools/stage</code>, <code>tools/cut</code> and the board are not built yet.</p>
 
 <h2><span>What you will learn</span></h2>
 <div class="goal">
 <p>Your squad has a goal: the Sokoban prize, a blessed luckstone, a better armour class. Before you build anything you will write down what it means to reach it correctly, what better and worse mean, how you plan to build it, and what it will cost. Another team will review that.</p>
 <p>Then you will make the bot reach the goal from a prepared start, and write a check that decides from the game's truth, not from the bot's opinion, whether it really did.</p>
-<p>And your team will make its first decisions about other people's code: which of thirty-odd fixes, each with a confident claim, to build on.</p>
+<p>And your team will make its first decisions about other people's code: which of the class's homework 3 fixes, each with its author's claim, to build on.</p>
 </div>
-<p>This milestone covers the fourth principle: <em>know your goals</em>. Say what correct means and what better means before you build. Then check it the way you learned in homework 3: your test is allowed to know everything, and your skill is not. The <a href="m1-notes.html">notes and reading</a> explain why that gap matters so much when agents write the code.</p>
+<p>This milestone covers the fourth principle: <em>know your goals</em>. Say what correct means and what better means before you build. Then check it the way you did in homework 3: your test is allowed to know everything, and your skill is not. The <a href="m1-notes.html">notes and reading</a> explain why that gap matters so much when agents write the code.</p>
 
 <h2><span>The squad part</span></h2>
 
@@ -50,7 +50,7 @@ never push_boulder when corner_not_hole(target)
 never break_boulder
 never enter(soko) when luck_may_be_negative</pre>
 <p>Stages are listed in the order the goal passes them, each with the fact that shows it has been reached. The current stage is the last one whose <code>when</code> is true. Every word after a keyword is a named fact or a named action from the bot's registry. Where you need one that does not exist, add it, with a one-line contract. A fact can be unknown, and only a fact that is <em>true</em> ever permits anything.</p>
-<p>Nothing is decided by this page yet. But the truth check for every <code>never</code> line is generated from it, the board's number for your goal is computed from its <code>measure</code> line, the same stages will draw your funnel in milestone 2, and in milestone 3 the page will drive the bot. You are starting the page that replaces the code.</p>
+<p>Nothing is decided by this page yet. But the truth check for every <code>never</code> line is generated from it, the board's number for your goal is computed from its <code>measure</code> line, the same stages will draw your funnel in milestone 2, and in milestone 3 the page will drive the bot. You are starting the page that is meant to replace the code.</p>
 <p><strong>Design review, Tuesday March 23.</strong> Each squad presents its specification in eight minutes. A squad from another team is its reviewer and hands in one page of objections: a rule that is missing, a cost not counted, a case the approach cannot handle. You answer them in an appendix. Good objections earn the reviewers credit.</p>
 
 <h3><span>2. The check</span></h3>
@@ -79,7 +79,7 @@ make -C skills/sokoban/standalone test</pre>
 <p>With the specification on Thursday March 18, file <code>claims/TEAM-GOAL-m1.json</code>: a rate, or an average, on staged starts you have not seen, in the terms your section 3 set. "Takes the Sokoban prize in at least 30 of 100 starts at the door, breaking no rule." "From the temple start, buys protection in at least 80 of 100." The staff publish, for each goal, the lowest number that counts as a claim.</p>
 
 <h2><span>The team part: what will you build on?</span></h2>
-<p>Every homework 3 fix in the class is on offer to every team: about thirty-five changes to nine belief families, several for each family, each with its author's claim. Some are sound. Some are sharp and wrong. Some help play; most make no measurable difference.</p>
+<p>Every homework 3 fix in the class is on offer to every team: one change from each student, across nine belief families, each with its author's claim. Expect some to be sound, some sharp and wrong, and many to make no measurable difference to play.</p>
 <p>In the first week your team decides which to take. For each one taken, a member who <em>did not write it</em> reproduces its claim on your team's bot, with their own compare tool and the belief checker, and writes three lines in <code>ADOPTED.md</code>: the claim, what you measured, your verdict. For each one refused, one line saying why.</p>
 <p>Scored on whether your verdicts match the staff's. Taking a fix whose claim does not hold costs more than refusing one that does.</p>
 
@@ -110,6 +110,7 @@ make -C skills/sokoban/standalone test</pre>
 <p>Everything is merged into your team's fork through the gate by the deadline. Nothing is uploaded anywhere else.</p>
 
 <h2><span>The board</span></h2>
+<p>The numbers below are made up.</p>
 <table class="board">
 <tr><td>Goal, from staged starts</td><td>Squad</td><td>Claimed</td><td>On the staff's starts</td><td>Rules broken on the way</td><td>Staff breakages noticed</td></tr>
 <tr><td>Sokoban prize</td><td>team one</td><td>30%</td><td>41%</td><td>0</td><td>3 of 3</td></tr>

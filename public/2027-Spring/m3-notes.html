@@ -15,37 +15,37 @@
 <p class="draft">Draft.</p>
 
 <h2><span>Where we are</span></h2>
-<p>Your team's bot is some sixty thousand lines of C, and growing. An agent will write another thousand before lunch if you ask. You have tests that know the truth, and you have tested the tests. And still, when something goes wrong, a person has to open a file and understand it.</p>
+<p>Your team's bot is some ninety thousand lines of C, and growing. An agent will write another thousand before lunch if you ask. You have tests that know the truth, and you have tested the tests. And still, when something goes wrong, a person has to open a file and understand it.</p>
 <p>That person's attention is the scarce thing. It was scarce in week 1 and it is scarcer now. Every principle so far has been a way of spending it better. This last one asks a plainer question: how much is there to read?</p>
 
 <h2><span>Principle 6: define your language</span></h2>
-<p>Nobody reviews the machine code a C compiler produces. We trust it, and the reason is not that it is always right. It is that the compiler is one program, used by everyone, tested for decades. Trust in a billion lines of output rests on scrutiny of one tool.</p>
-<p>You can make the same trade at small scale. Suppose your skill needs the base price of every object in the game. An agent will happily type out a table of 400 rows. To trust it you must check 400 rows, and check them again whenever anything changes. Or it can write forty lines that read the game's own source file and produce the table. Now you check forty lines, once, and the table cannot be wrong in a way the game is not.</p>
+<p>Almost nobody reviews the machine code a C compiler produces. We trust it, and the reason is not that it is always right. It is that the compiler is one program, used by a great many people and tested for decades. Trust in a billion lines of output rests on scrutiny of one tool.</p>
+<p>You can make the same trade at small scale. Suppose your skill needs the base price of every object in the game. An agent will happily type out a table of 400 rows. To trust it you must check 400 rows, and check them again whenever anything changes. Or it can write forty lines that read the game's own source file and produce the table. Now you check forty lines, once, and any mistake in the table is a mistake in those forty lines.</p>
 <h3><span>A language for strategy</span></h3>
 <p>Now take the largest case you have. How the bot goes after your goal is a few dozen decisions: when to go down, when to turn back, what never to do. A player could tell you them in five minutes. In the bot they are spread through thousands of lines of C, tangled with how to walk and how to read the screen. To check one decision you must find it first.</p>
-<p>So write the decisions down in a notation made for them, and write a small program that carries them out. This is an old and very successful idea. A spreadsheet formula, a database query, a regular expression, a build file: each is a small language in which a person says <em>what</em>, and a trusted engine works out <em>how</em>. Nobody reviews the code a database runs to answer a query. They read the query.</p>
+<p>So write the decisions down in a notation made for them, and write a small program that carries them out. This is an old and very successful idea. A spreadsheet formula, a database query, a regular expression, a build file: each is a small language in which a person says <em>what</em>, and a trusted engine works out <em>how</em>. Few people read the code a database runs to answer a query. They read the query.</p>
 <p>Three things make such a language good, and they pull against each other.</p>
 <ul>
 <li><em>Small.</em> If the whole language fits on two pages, a person can know all of it. Every feature you add is something every reader must learn and every strategy might misuse.</li>
 <li><em>Close to how experts talk.</em> "Never descend while luck may be below zero" is how a player would say it. The nearer the notation is to that, the more people can check it.</li>
-<li><em>Unable to say the wrong kind of thing.</em> A strategy language with no way to read the game's hidden state cannot cheat. One with no clock cannot be unrepeatable. What a language leaves out is a guarantee you get for free.</li>
+<li><em>Unable to say the wrong kind of thing.</em> A strategy language with no way to read the game's hidden state cannot cheat in the strategy itself. One with no clock cannot add a dependence on time. What a language leaves out is one less thing to check, as long as the engine and its facts are checked.</li>
 </ul>
 <p>Designing one is a matter of judgement, which is why it is yours and not an agent's. An agent will cheerfully write the engine, and write strategies in any notation you define. Choosing what the notation can say is choosing what your team will be able to see and argue about for as long as the bot lives.</p>
-<p>Notice what happened across the three milestones. In the first you wrote a specification: stages, rules, what better means. In the second you watched those stages in real games. In this one the specification becomes the thing that runs. The gap between what you said the bot should do and what it does, which is where every bug in this course has lived, gets narrower when they are the same text.</p>
-<p>The test is whether a stranger can read it. Your strategy goes to someone on another team, who is shown twenty situations and asked what the bot will do. That is a direct measurement of the thing this course has been about: whether a person can understand the system well enough to oversee it.</p>
+<p>Notice what happened across the three milestones. In the first you wrote a specification: stages, rules, what better means. In the second you watched those stages in real games. In this one the specification becomes the thing that runs. The gap between what you said the bot should do and what it does, which is where many of the bugs in this course have lived, gets narrower when they are the same text.</p>
+<p>The test is whether a stranger can read it. Your strategy goes to someone on another team, who is shown twenty situations and asked what the bot will do. That measures something this course cares about: whether a person can understand the system well enough to oversee it.</p>
 
 <h3><span>The same move, smaller</span></h3>
 <p>The same move applies wherever there is much code and little idea: forty near-identical cases that differ in one constant; a state machine written out as nested ifs; a hand-kept list that mirrors another list. Each is a place where a rule exists and has been expanded by hand. Write down the rule and let a small program do the expanding.</p>
 
 <h3><span>Trust the pipeline, not each change</span></h3>
-<p>Large companies have been learning this with agents at full scale. When thousands of files must change in the same way, nobody can review thousands of diffs. What they review instead is the machine that makes and checks them.</p>
+<p>Large companies have been trying this with language models. When thousands of files must change in the same way, reading each diff closely is not practical. Much of the checking moves into the machine that makes and tests them.</p>
 <div class="reading">
-<p>Charles Covey-Brandt, <a href="https://airbnb.tech/uncategorized/accelerating-large-scale-test-migration-with-llms/">"Accelerating Large-Scale Test Migration with LLMs"</a> (Airbnb, 2025). 3,500 files in six weeks. Look at where the checking happens: a series of gates each file must pass, with the model retried until it does.</p>
+<p>Charles Covey-Brandt, <a href="https://airbnb.tech/uncategorized/accelerating-large-scale-test-migration-with-llms/">"Accelerating Large-Scale Test Migration with LLMs"</a> (Airbnb, 2025). About 3,500 test files in six weeks. Look at where the checking happens: a series of steps each file must pass, with the model retried when one fails. The last hundred or so files were finished by hand.</p>
 <p>Celal Ziftci et al., <a href="https://arxiv.org/abs/2504.09691">"Migrating Code At Scale With LLMs At Google"</a> (2025). The same shape, larger. Note what stayed with people.</p>
 </div>
-<p>In both, the agent's output is not trusted and does not need to be. What is trusted is small: the definition of done, and the gate that enforces it. You have been living inside such a pipeline for six weeks. Your team's gate is the compiler in this principle's name.</p>
+<p>In both, the model's output is not taken on trust. It has to pass a definition of done, enforced by a gate. You have been working inside such a pipeline since break. Your team's gate plays the part the compiler played above.</p>
 <div class="reading">
-<p>Caitlin Sadowski et al., <a href="https://research.google/pubs/lessons-from-building-static-analysis-tools-at-google/">"Lessons from Building Static Analysis Tools at Google"</a> (2018). Why a check built into the tool everyone already runs succeeds where a separate report fails. Their rule that a check must almost never be wrong is worth applying to your own gate.</p>
+<p>Caitlin Sadowski et al., <a href="https://research.google/pubs/lessons-from-building-static-analysis-tools-at-google/">"Lessons from Building Static Analysis Tools at Google"</a> (2018). Why a check built into the tool everyone already runs succeeds where a separate report fails. Their rule that a check must rarely raise a false alarm is worth applying to your own gate.</p>
 </div>
 
 <h3><span>The count that matters</span></h3>
@@ -53,32 +53,32 @@
 <p>Generated code does not count, if the generator is checked and its input is the truth. Code behind a test that knows more than it does counts for less. Code that nothing checks counts in full, however clean it looks.</p>
 
 <h2><span>The history case: Reflections on Trusting Trust</span></h2>
-<p>There is a catch, and it is the subject of one of the shortest and most famous lectures in computing. In 1984 Ken Thompson showed how to alter a C compiler so that it would insert a back door into a program it compiled, and also insert the same alteration into any new compiler it compiled. After that, the back door appears nowhere in any source code. You can read every line of the compiler and every line of the program and find nothing.</p>
+<p>There is a catch, and it is the subject of a short and well-known lecture. In 1984 Ken Thompson showed how to alter a C compiler so that it would insert a back door into a program it compiled, and also insert the same alteration into any new compiler it compiled. After that, the back door appears nowhere in any source code. You can read every line of the compiler and every line of the program and find nothing.</p>
 <div class="reading">
 <p>Ken Thompson, <a href="https://doi.org/10.1145/358198.358210">"Reflections on Trusting Trust"</a> (1984). Three pages. Read it twice.</p>
 </div>
 <p>His moral was that you cannot trust code you did not totally create yourself, and that at some point you are trusting people.</p>
-<p>So this principle does not remove trust. It moves it to a smaller place, and you had better know where that place is. When your strategy says "never descend while luck may be below zero", you are trusting the engine that runs it, the belief module that answers the question, and the claim that the bot you are running was built from that page. Those are good things to trust. Say that you are.</p>
+<p>So this principle does not remove trust. It moves it to a smaller place, and you had better know where that place is. When your strategy says "never descend while luck may be below zero", you are trusting the engine that runs it, the belief module that answers the question, and the claim that the bot you are running was built from that page. Those are reasonable things to trust once you have tested them. Say that you are.</p>
 <p>Come to the last Tuesday with an answer to this: for your team's bot, what is the smallest set of things which, if they were wrong, nothing else would catch?</p>
 
 <h2><span>Did it get better?</span></h2>
-<p>The other half of this milestone is the question you first answered, badly, in week 3. Then, you ran 200 seeds you had been staring at and wrote down a number. Now:</p>
+<p>The other half of this milestone is the question you first answered in week 3, with much less to go on. Then, you ran 200 seeds you had been staring at and wrote down a number. Now:</p>
 <ul>
 <li>the bot repeats, so a seed means one game;</li>
 <li>both versions play the same seeds, so luck mostly cancels;</li>
-<li>the flag, switched off, is provably the old bot;</li>
-<li>the seeds are ones nobody has seen;</li>
+<li>the flag, switched off, plays the old bot's games on every seed checked;</li>
+<li>the seeds are held out;</li>
 <li>the claim is written down first;</li>
 <li>and someone else runs it.</li>
 </ul>
-<p>Each of those is something you built or learned in a particular week. Together they are the difference between "I think it's better" and knowing.</p>
-<p>Many squads will find that their change makes no measurable difference to how deep the bot goes. That is an ordinary result in real engineering and it is not a failure. A strategy that is correct, contained, a page long, readable by a stranger and no weaker is a good six weeks' work.</p>
+<p>Each of those is something you built or learned in a particular week. Together they are the difference between "I think it's better" and a claim someone else has checked.</p>
+<p>Some squads may find that their change makes no measurable difference to how deep the bot goes. That is an ordinary result in real engineering and it is not a failure. A strategy that is correct, contained, a page long, readable by a stranger and no weaker is a good six weeks' work.</p>
 
 <h2><span>Taking someone else's work</span></h2>
 <p>The team part asks you to adopt a change from another team and reproduce its claim yourself.</p>
-<p>This is the situation the whole course has been about, in its most ordinary form. Almost all the code any engineer runs was written by someone else: a library, a colleague, a vendor, and now an agent. The question is never whether to use code you did not write. It is what you check before you do.</p>
+<p>This is the ordinary form of the situation this course is about. Almost all the code any engineer runs was written by someone else: a library, a colleague, a vendor, and now an agent. The question is rarely whether to use code you did not write. It is what you check before you do.</p>
 <p>By now you have an answer with parts. Have I seen it run myself? Can I reproduce it, and the claim that came with it? Does a test that knows more than the code agree? Does it say what it is for, and what it must never do? Have its tests been shown to fail when they should? And is it written in something I can read?</p>
-<p>Those are the six principles, asked as questions. They work the same whether the author was a classmate, a rival team, or a model.</p>
+<p>Those are the six principles, asked as questions. They apply whether the author was a classmate, a rival team, or a model.</p>
 
 <h2><span>Throughout: invest in human insight</span></h2>
 <p>Two old essays, to end where we began.</p>
@@ -86,9 +86,9 @@
 <p>Peter Naur, <a href="https://gwern.net/doc/cs/algorithm/1985-naur.pdf">"Programming as Theory Building"</a> (1985). The real product of programming is not the text of the program. It is the understanding in the heads of the people who built it. A program whose builders have gone is, in his word, dead, even if it still runs.</p>
 <p>Fred Brooks, <a href="https://worrydream.com/refs/Brooks_1986_-_No_Silver_Bullet.pdf">"No Silver Bullet"</a> (1986). Some difficulty in software is accidental: typing, syntax, slow builds. Some is essential: deciding precisely what the thing should do. Tools remove the first kind.</p>
 </div>
-<p>Agents have removed more accidental difficulty than anything Brooks imagined. The typing is free. What is left is what he called essential: knowing what you want, precisely enough to tell whether you got it.</p>
-<p>In January you were handed a program nobody in the room understood. Naur would have called it dead. Look at what you did about that. You watched it. You mapped it. You made it repeat. You wrote down what it should believe, and checked. You tested your checks. You shrank what had to be read. At no point did you read all sixty thousand lines, and yet as a class you now hold a theory of this program: where its parts are, what each must do, how you would know if it did not.</p>
-<p>That theory is what you built this term. The bot is how we could tell.</p>
+<p>Agents have removed a great deal of accidental difficulty. The typing is nearly free. What is left is what he called essential: knowing what you want, precisely enough to tell whether you got it.</p>
+<p>In January you were handed a program no person understood. In Naur's terms it was close to dead. Look at what you did about that. You watched it. You mapped it. You made it repeat. You wrote down what it should believe, and checked. You tested your checks. You shrank what had to be read. At no point did you read all ninety thousand lines. The aim was that the class should still come to hold a theory of this program: where its parts are, what each must do, how you would know if it did not.</p>
+<p>That theory is what the term was for. The bot is how we can tell how much of it you built.</p>
 
 <h2><span>The four classes, and what to read</span></h2>
 <p>The quiz is five minutes at the start of class 2, on the readings marked for it. It checks that you read them, not that you mastered them.</p>

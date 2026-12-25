@@ -15,14 +15,14 @@
 <p class="draft">Draft.</p>
 
 <h2><span>Where we are</span></h2>
-<p>You can now replay any game exactly, and you can tell whether one version of the bot is better than another. Those are instruments. They tell you <em>that</em> something changed and <em>how much</em>.</p>
+<p>You now have a way to replay a game exactly, and a fair way to compare two versions of the bot. Those are instruments. They tell you <em>that</em> something changed and <em>how much</em>.</p>
 <p>They do not tell you whether the bot is right. A bot can reach level 12 while believing six false things. It can pray successfully by luck. It can lose a game for a reason that began 4,000 turns earlier, when it concluded something it had no grounds to conclude.</p>
 <p>And "it reaches deeper levels" is a slow, noisy signal. You needed hundreds of games to detect half a level. If the only way to know a change was wrong is to play 400 games and squint at an interval, you will not find many mistakes.</p>
 <p>This homework is about a faster and sharper kind of knowledge: checking the bot, on every single step, against something it cannot see.</p>
 
 <h2><span>Principle 3: exploit omniscience</span></h2>
 <p>You can see things the code cannot: the hidden state of the game, a second way of getting the answer, the right answer worked out slowly. Build your tests on that advantage.</p>
-<p>An agent asked to make a test pass will make the test pass. Usually it does that by doing the work. Sometimes it finds a shorter way.</p>
+<p>An agent asked to make a test pass will try hard to make it pass. Usually it does that by doing the work. Sometimes it finds a shorter way.</p>
 <div class="reading">
 <p>Victoria Krakovna et al., <a href="https://deepmind.google/blog/specification-gaming-the-flip-side-of-ai-ingenuity/">"Specification gaming: the flip side of AI ingenuity"</a> (2020). Short, with memorable examples. Read it first.</p>
 <p>METR, <a href="https://metr.org/blog/2025-06-05-recent-reward-hacking">"Recent Frontier Models Are Reward Hacking"</a> (2025). Models that edit the tests or the scoring code instead of solving the task.</p>
@@ -38,34 +38,34 @@
 <h3><span>Three ways for a test to know more</span></h3>
 <ul>
 <li><em>It can see hidden state.</em> In our game the truth is available: where the hero really is, what the potion really is. The bot must not read it. The test should. This is what you will do in this homework.</li>
-<li><em>It has a second way of getting the answer.</em> A slow search that tries everything is useless for playing and perfect for checking a fast, clever pathfinder. When the two disagree, one of them has a bug, and the slow one is short enough to read.</li>
-<li><em>It can check an answer without being able to find one.</em> Solving Sokoban is hard. Playing a proposed solution move by move and seeing whether the boulders end up in the holes is easy. The checker needs none of the solver's cleverness and so shares none of its mistakes.</li>
+<li><em>It has a second way of getting the answer.</em> A slow search that tries everything is useless for playing and good for checking a fast, clever pathfinder. When the two disagree, at least one of them has a bug, and the slow one is short enough to read.</li>
+<li><em>It can check an answer without being able to find one.</em> Solving Sokoban is hard. Playing a proposed solution move by move and seeing whether the boulders end up in the holes is easy. The checker needs none of the solver's cleverness and so shares few of its mistakes.</li>
 </ul>
 <p>The second idea has a name, differential testing, and a famous success.</p>
 <div class="reading">
 <p>William McKeeman, <a href="https://www.cs.tufts.edu/comp/150FP/archive/bill-mckeeman/DifferentailTesting.pdf">"Differential Testing for Software"</a> (1998). The idea, plainly told.</p>
-<p>Xuejun Yang, Yang Chen, Eric Eide and John Regehr, <a href="https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf">"Finding and Understanding Bugs in C Compilers"</a> (2011). Random programs, several compilers, and hundreds of bugs in compilers everyone trusted. Read sections 1 to 3.</p>
+<p>Xuejun Yang, Yang Chen, Eric Eide and John Regehr, <a href="https://users.cs.utah.edu/~regehr/papers/pldi11-preprint.pdf">"Finding and Understanding Bugs in C Compilers"</a> (2011). Random programs, several compilers, and hundreds of bugs in widely used compilers. Read sections 1 to 3.</p>
 </div>
-<p>You have already been on the receiving end of it. In homework 2 the same program, built by two correct compilers, played two different games. That was a differential test, and it found something.</p>
+<p>You have already been on the receiving end of it. In homework 2 the same program, built on two machines, may have played two different games. That was a differential test, and it found something.</p>
 
 <h3><span>The hard part: what is the right answer?</span></h3>
 <p>To test a program you need to know what it should have done. For a sorting routine that is easy. For a NetHack bot, what is the right move on turn 3,000? Nobody knows. Expert players disagree. This is called the oracle problem, and a paper from 1982 named programs like this "non-testable": not because they cannot be run, but because nobody can say what the output should have been.</p>
 <div class="reading">
 <p>Elaine Weyuker, <a href="https://doi.org/10.1093/comjnl/25.4.465">"On Testing Non-Testable Programs"</a> (1982).</p>
 </div>
-<p>The paper's advice is to stop asking "is the output right?" and ask about things you <em>can</em> check: properties that must hold whatever the right output is.</p>
+<p>One piece of the paper's advice is to stop asking "is the output right?" and ask about things you <em>can</em> check: properties that must hold whatever the right output is.</p>
 <p>That is the move this homework makes. We cannot say whether the bot's move was the best move. We can say whether what it believed was true.</p>
 
 <h2><span>Beliefs: the part of a bot you can check</span></h2>
-<p>Most of what makes NetHack hard is hidden. The game tracks your luck and never shows it. Potions have random colours each game. A corpse is safe to eat for a while, and nothing on screen says how long. A wand has a number of charges you are never told.</p>
-<p>A good player carries a head full of estimates, built from evidence. The shopkeeper offered 50 gold for this ring, so it is one of four kinds. I prayed 600 turns ago, so it is probably safe again. I heard a cash register, so there is a shop on this level I have not found.</p>
+<p>Much of what makes NetHack hard is hidden. The game tracks your luck and does not show it. Potions have random colours each game. A corpse is safe to eat for a while, and nothing on screen says how long. A wand has a number of charges you are never told.</p>
+<p>A good player carries a head full of estimates, built from evidence. The shopkeeper offered 50 gold for this ring, so it is one of the cheaper kinds. I prayed 600 turns ago, so it is probably safe again. I heard a cash register, so there is a shop on this level I have not found.</p>
 <p>Every one of those is a belief about a hidden fact. And for every one, the game knows the fact.</p>
 <p>So a belief gives us exactly what Weyuker said we lacked: a right answer. Not for the move, but for the picture of the world the move was based on.</p>
 
 <h3><span>Sound and sharp</span></h3>
 <p>What should we demand of a belief? Not that it be exactly right: the bot often cannot know. The honest demand is weaker and absolute.</p>
 <p><strong>A belief must never rule out the truth.</strong> If the bot says the ring is one of four kinds, the real kind must be one of the four. If it says luck is between −1 and 0, luck must be −1 or 0. A belief with that property is <em>sound</em>.</p>
-<p>Soundness is a "must never happen" rule. One violation, anywhere, in any game, is a bug. There is no interval and no 400 games. Step 2,318, luck was −5, the bot said at least −1: wrong.</p>
+<p>Soundness is a "must never happen" rule. One violation, anywhere, in any game, is a bug: in the belief, in your rule, or in the checker. There is no interval and no 400 games. Step 2,318, luck was −5, the bot said at least −1: wrong.</p>
 <p>Soundness alone is too easy. Say "unknown" about everything and you are never wrong. So there is a second measure: how narrow the belief is. A sound belief that has narrowed the ring to two kinds is better than a sound one that still allows four. That is <em>sharpness</em>.</p>
 <p>The order matters. Sharpness bought with one false exclusion is worthless, because the bot will act on it. This is why the board for this homework ranks by violations first.</p>
 
@@ -76,30 +76,30 @@
 
 <h3><span>Beliefs depend on beliefs</span></h3>
 <p>Whether a prayer will work depends on your luck. Your luck drifts back toward zero over time, unless you are carrying a luckstone, in which case it depends on whether the stone is cursed. Whether it is cursed is another belief.</p>
-<p>So one wrong belief makes others wrong downstream. A player who sees a prayer fail blames the prayer. The checker can show that the luck estimate went wrong 400 turns earlier, when the bot killed a peaceful dwarf and did not notice. Finding the <em>first</em> wrong belief is the same idea as finding the first difference between two recordings in homework 2.</p>
+<p>So one wrong belief can make others wrong downstream. A player who sees a prayer fail blames the prayer. The checker can show that the luck estimate went wrong 400 turns earlier, when the bot killed a peaceful dwarf and did not notice. Finding the <em>first</em> wrong belief is the same idea as finding the first difference between two recordings in homework 2.</p>
 
 <h2><span>The history case: when independent checkers are not independent</span></h2>
-<p>If one checker is good, are three better? In the 1980s it was widely proposed that critical software be written three times by separate teams, with the three versions voting. The assumption was that separate teams would make separate mistakes.</p>
+<p>If one checker is good, are three better? By the 1980s it had been proposed that critical software be written several times by separate teams, with the versions voting. The assumption was that separate teams would make separate mistakes.</p>
 <p>Knight and Leveson tested it. Twenty-seven programmers independently wrote the same program from the same specification. The versions failed on the <em>same inputs</em> far more often than chance would allow. People working apart, given the same hard problem, tend to go wrong in the same places.</p>
 <div class="reading">
 <p>John Knight and Nancy Leveson, <a href="https://www.kth.se/social/files/564df871f2765419e306178d/KnightLeveson.pdf">"An Experimental Evaluation of the Assumption of Independence in Multiversion Programming"</a> (1986).</p>
 </div>
-<p>This matters to you directly. It is now common to have one model write code and another review it, or to ask the same model three times and take the majority. Those reviewers learned from the same text and share the same blind spots. An agent's test of an agent's code is the least independent check there is, most of all when both came from one prompt.</p>
+<p>This matters to you directly. It is now common to have one model write code and another review it, or to ask the same model three times and take the majority. Those reviewers learned from much the same text and are likely to share blind spots. An agent's test of an agent's code is a weak check, weakest when both came from one prompt.</p>
 <p>What makes a check independent is not who wrote it. It is whether it knows something different. A forty-line exhaustive search is independent of a clever pathfinder because it works a different way, not because a different person typed it.</p>
 <p>Come to class 2 with an answer to this: four of you drew the same belief family and are each fixing it with an agent. In what ways will your mistakes be the same?</p>
 
 <h2><span>Why you will test with games the bot did not play</span></h2>
-<p>The bot is cautious. It does not attack peaceful monsters, pray twice in a row, or break mirrors. So in the bot's own games, the rules for what those do to its luck never run. A belief module can be badly wrong about them and pass every test drawn from the bot's own play. It is correct only under an assumption about how the game will be played, and nobody wrote the assumption down.</p>
-<p>Put the bot in the back seat of a human's game and the assumptions go away. The human does all the reckless things. The bot watches, updates its beliefs, and is checked against the truth at every step.</p>
-<p>Better still, you can write the game. Want to test the rule for breaking a mirror? Play 200 keys in which someone breaks a mirror. This is the oldest idea in testing, a small case built to exercise one rule, applied to a program whose input is a whole game.</p>
+<p>The bot is meant to be cautious. It tries not to attack peaceful monsters, pray twice in a row, or break mirrors. So in the bot's own games, the rules for what those do to its luck seldom run. A belief module can be badly wrong about them and pass every test drawn from the bot's own play. It is correct only under an assumption about how the game will be played, and nobody wrote the assumption down.</p>
+<p>Put the bot in the back seat of a human's game and many of those assumptions get tested. A human does reckless things the bot would not. The bot watches, updates its beliefs, and is checked against the truth at every step.</p>
+<p>Better still, you can write the game. Want to test the rule for breaking a mirror? Play 200 keys in which someone breaks a mirror. This is an old idea in testing, a small case built to exercise one rule, applied to a program whose input is a whole game.</p>
 
 <h3><span>Testing your tests</span></h3>
-<p>How do you know your test games are any good? You will be scored the way a careful engineer would check: the staff have ten versions of your belief family, each broken in one way, and they run your test games against each. A test suite that passes all ten broken versions is not testing anything.</p>
+<p>How do you know your test games are any good? You will be scored the way a careful engineer would check: the staff have about ten versions of your belief family, each broken in one way, and they run your test games against each. A test suite that passes every broken version is testing very little.</p>
 <p>This is a preview of principle 5, <em>test your tests</em>, which is the subject of the second team milestone. For now, note the shape of it. You do not measure a test by whether it passes. You measure it by whether it fails when it should.</p>
 
 <h2><span>A first look at principle 4</span></h2>
 <p>To check a belief you needed a rule: the truth must lie inside it. That rule was handed to you, and your specification filled in the details for one family.</p>
-<p>After break nobody hands you the rule. Your squad will have a goal, such as taking the Sokoban prize, and will have to say for itself what counts as reaching it, what must never happen on the way, and what it is worth paying. That is principle 4, <em>know your goals</em>, and it is harder than it sounds.</p>
+<p>After break much less is handed to you. Your squad will have a goal, such as taking the Sokoban prize, and will have to say for itself what counts as reaching it, what must never happen on the way, and what it is worth paying. That is principle 4, <em>know your goals</em>, and it is harder than it sounds.</p>
 <p>Notice also where the line you drew on your homework 1 map has ended up. Between what the bot may know and what the game knows, there are now two sides with opposite rules. The bot must stay on its side. The tests should cross it as often as they can.</p>
 
 <h2><span>The four classes, and what to read</span></h2>
@@ -109,7 +109,7 @@
 <tr><td>Tue Feb 16, class 1</td><td></td><td>The assignment and the principle. It opens with the claims, checked</td></tr>
 <tr><td>Thu Feb 18, class 2</td><td></td><td><strong>Quiz</strong> on Krakovna et al.; the METR post on reward hacking; Knight and Leveson. Then the readings and the oracle problem</td></tr>
 <tr><td>Tue Feb 23, class 3</td><td></td><td>Six talks</td></tr>
-<tr><td>Thu Feb 25, class 4</td><td></td><td>Six talks. The family boards. Bring one rule you checked against the game's source and found an agent had told you wrongly</td></tr>
+<tr><td>Thu Feb 25, class 4</td><td></td><td>Six talks. The family boards. Bring one rule you checked against the game's source, and what an agent had told you about it</td></tr>
 <tr><td>Tue Mar 2</td><td></td><td>A guest, or overflow</td></tr>
 <tr><td>Thu Mar 4</td><td></td><td>Goals are drafted and teams form. The quiz readings for after break are named</td></tr>
 </table>

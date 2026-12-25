@@ -12,23 +12,23 @@
 <p class="nav"><a href="index.html">Syllabus</a> · <a href="hw3.html">Homework 3</a> · Teams · <a href="m1.html">Milestone 1</a> · <a href="m2.html">Milestone 2</a> · <a href="m3.html">Milestone 3</a></p>
 <h1><span>Teams: three bots, one upstream</span></h1>
 <p class="kicker">Weeks 9 to 14, after spring break. 35% of the grade across three milestones.</p>
-<p class="draft">Draft. Three teams assumes about 30 to 36 students. With fewer than about 27 there will be two teams.</p>
+<p class="draft">Draft. Three teams assumes about 30 to 36 students. With fewer than about 27 there will be two teams. The gate, the nightly run and the boards described here are not built yet.</p>
 
 <h2><span>The idea</span></h2>
 <div class="goal">
 <p>For eight weeks you have worked alone on your own copy of the bot. After break the class becomes three teams of ten to twelve. Each team has its own bot and six weeks to make it play NetHack better.</p>
 <p>Every team's code is open to the whole class. This is a friendly open-source competition: you may take anything another team has written, if you can show that it does what they say it does.</p>
 </div>
-<p>That last condition is the course. Until now the code you did not write came from an agent. Now it also comes from eleven teammates, each with agents of their own, and from two other teams who would like to beat you. All of it arrives with a claim attached. Your job is to know which claims to believe.</p>
+<p>That last condition is the point of the team phase. Until now the code you did not write came from an agent. Now it also comes from your teammates, each with agents of their own, and from other teams who would like to beat you. Most of it arrives with a claim attached. Your job is to know which claims to believe.</p>
 
 <h2><span>Three bots, one upstream</span></h2>
 <ul>
 <li><strong>Upstream</strong> is the staff's repository. On the first day after break it holds the bot as given. Every team starts from it.</li>
 <li><strong>Each team has a fork.</strong> Everyone in the class can read it. Its members can write to it, through a gate.</li>
 <li><strong>Your team's first decision</strong> is which of the class's homework 3 fixes to take. All of them are on offer, each with its author's claim. That is the team part of <a href="m1.html">milestone 1</a>.</li>
-<li>When the staff have verified a change's claim, in any team, it is merged upstream with its authors' names on it. At the end of term, upstream is the class's bot: the best verified work of all three teams.</li>
+<li>When the staff have verified a change's claim, in any team, it is merged upstream with its authors' names on it. At the end of term, upstream is the class's bot: the verified work of all the teams.</li>
 </ul>
-<p>Teams are made by the staff, balanced on the first three homeworks and mixed by kind of machine. They are announced on Thursday March 4. Each team chooses its own name.</p>
+<p>Teams are made by the staff, balanced on the first two homeworks and mixed by kind of machine. They are announced on Thursday March 4. Each team chooses its own name.</p>
 
 <h2><span>Squads: something to go and get</span></h2>
 <p>Your team picks <strong>three goals from a list of eight</strong> and puts a squad of about four on each. A goal is something a good NetHack player sets out to do, which the bot as given does badly or not at all.</p>
@@ -61,20 +61,20 @@
 <ol>
 <li><strong>Put it behind a flag</strong> that starts off. With the flag off, the bot plays exactly as before.</li>
 <li><strong>Say what it changes</strong>, in one line: "only when a floating eye is adjacent".</li>
-<li><strong>Pass the gate.</strong> A program checks every pull request in a few minutes.</li>
+<li><strong>Pass the gate.</strong> A program checks every pull request. We are aiming for a few minutes.</li>
 <li><strong>Get one approval</strong> from an owner of the code you touched.</li>
-<li><strong>Survive the night.</strong> Each night your bot plays seeds nobody has seen. A change that makes it worse is reverted.</li>
+<li><strong>Survive the night.</strong> Each night your bot plays held-out seeds. A change the run shows to make it worse is reverted.</li>
 </ol>
 <h3><span>What the gate checks</span></h3>
 <ul>
 <li>It builds, and runs clean under the memory checkers.</li>
 <li>The bot reads only what a player could see.</li>
-<li>The same seed gives the same game every time, on a Mac and on Linux.</li>
+<li>On the gate's seeds, the same seed gives the same game on a Mac and on Linux.</li>
 <li>Every squad's saved situations and test games still pass.</li>
 <li>With your flag off, games are identical to before.</li>
 <li>With your flag on, games are identical until a turn where your one-line condition holds.</li>
 </ul>
-<p>You have built a small version of every one of these checks already, in homeworks 1 to 3. The staff run one gate for each team. It is the same program for all three.</p>
+<p>You have met most of these checks already, in homeworks 1 to 3. The staff run one gate for each team. It is the same program for all three.</p>
 <p>A flag lives two weeks at most. Then it becomes the default or is deleted. A team keeps at most twelve alive.</p>
 
 <h2><span>Taking another team's work</span></h2>
@@ -83,7 +83,7 @@
 <li>The commit says where it came from.</li>
 <li>The pull request includes <em>your own</em> reproduction of the claim that came with it, on your bot, with your own compare tool. Their number is not evidence. Yours is.</li>
 </ul>
-<p>The team that wrote an adopted change gets credit. So does the team that adopted it. Sharing is worth more than hoarding.</p>
+<p>The team that wrote an adopted change gets credit. So does the team that adopted it. Both teams gain when work is shared.</p>
 <p>A change that leans on something the other team did differently will not drop in cleanly. Working out why is the job.</p>
 
 <h2><span>The board</span></h2>
@@ -97,7 +97,7 @@
 <tr><td>the bot in week 9</td><td>9.1</td><td>41%</td><td>6.2</td><td>60,300</td><td>0</td></tr>
 </table>
 <h3><span>Every goal, every team, every role</span></h3>
-<p>All twelve measures, the eight goals and the four set aside, are taken every night for all three bots in all four roles, whether or not a team chose that goal. One table for each role:</p>
+<p>All twelve measures, the eight goals and the four set aside, are taken every night for all three bots in all four roles, whether or not a team chose that goal. One table for each role. Ten of the twelve measures are shown here, and these numbers are made up too:</p>
 <table class="board">
 <tr><td>Wizard, 300 seeds</td><td>team one</td><td>team two</td><td>team three</td><td>upstream</td><td>week 9</td></tr>
 <tr><td>An artifact weapon</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td></tr>
@@ -113,12 +113,12 @@
 </table>
 <p>Bold marks a goal that team chose. Read across a row to see who is ahead on a goal and who has not tried. That second group is looking at something to adopt. Read down a column to see what a team's choices did to everything else: team two bought protection and its hit points and depth went up with it.</p>
 <p>Read the four role tables side by side, too. A change that helps Valkyries and hurts Wizards shows up nowhere else.</p>
-<p>Below it are the comparisons between each pair of teams, with intervals. Most nights the honest verdict between two teams is "cannot tell".</p>
+<p>Below it are the comparisons between each pair of teams, with intervals. Expect many nights when the honest verdict between two teams is "cannot tell".</p>
 <p>The board has more than one column on purpose. Team two goes deepest and believes false things. Team three is a level behind with a quarter less code to trust. Which is the better bot is a real question, and you will argue about it.</p>
 <p>Each team has an advocate for each role, who looks at how that role died this week and tells the squads what would help most.</p>
 
 <h2><span>Your grade does not depend on your team's rank</span></h2>
-<p>The board is for fun and for evidence. Grades come from the things this course teaches: claims that hold, tests that catch faults, changes that are contained. Two squads in different teams with the same goal are graded against their own claims, never against each other.</p>
+<p>The board is for fun and for evidence. Grades come from the things this course teaches: claims that hold, tests that catch faults, changes that are contained. Two squads in different teams with the same goal are each graded against their own claim.</p>
 <table class="points">
 <tr><td>In every milestone</td><td>Share</td><td></td></tr>
 <tr><td>The claim was filed on time, a program can check it, and it is not trivially true</td><td>15%</td><td>squad</td></tr>
@@ -145,10 +145,10 @@
 
 <h2><span>Who decides what</span></h2>
 <ul>
-<li>The gate decides whether a change is correct.</li>
+<li>The gate decides whether a change may merge.</li>
 <li>The code's owners decide whether it is readable and belongs.</li>
-<li>The nightly run decides whether it helped.</li>
-<li>The staff own the gates, the held-out seeds, the answer keys and upstream. No team, and nobody's agent, can change those.</li>
+<li>The nightly run is the evidence for whether it helped.</li>
+<li>The staff own the gates, the held-out seeds, the answer keys and upstream. Teams and their agents have no write access to those.</li>
 </ul>
 </div>
 </body>

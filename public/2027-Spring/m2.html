@@ -12,13 +12,13 @@
 <p class="nav"><a href="index.html">Syllabus</a> · <a href="teams.html">Teams</a> · <a href="m1.html">Milestone 1</a> · Milestone 2 · <a href="m2-notes.html">Notes and reading</a> · <a href="m3.html">Milestone 3</a></p>
 <h1><span>Milestone 2: Test your tests</span></h1>
 <p class="kicker">Weeks 11 and 12. Claim due Thursday April 1. Demo and hand-in Thursday April 8. With your squad and team. 10% of the grade.</p>
-<p class="draft">Draft.</p>
+<p class="draft">Draft. The gate, the back-seat engine, <code>tools/whatif</code> and the nightly board are not built yet.</p>
 
 <h2><span>What you will learn</span></h2>
 <div class="goal">
-<p>By now you are collecting a great many numbers: a rate for your goal, a count at every stage, a count on every line of your strategy, twelve measures on the nightly board. This milestone is about those numbers. You will learn to <em>see</em> them, in pictures that show where the games are lost, and to <em>validate</em> them: to show that each one measures what you say it measures.</p>
-<p>A measurement is a test, and it can be wrong like any other. A number is worth trusting when you have opened the games behind it, and when breaking the bot on purpose makes it move. You will do both. Then another team will try to find what your measures and tests miss.</p>
-<p>You will also put your skill into your team's bot in a way that provably changes nothing until it is switched on.</p>
+<p>By now you are collecting a great many numbers: a rate for your goal, a count at every stage, a count on every line of your strategy, twelve measures on the nightly board. This milestone is about those numbers. You will practise <em>seeing</em> them, in pictures that show where the games are lost, and <em>validating</em> them: showing that each one measures what you say it measures.</p>
+<p>A measurement is a test, and it can be wrong like any other. A number earns some trust when you have opened the games behind it, and when breaking the bot on purpose makes it move. You will do both. Then another team will try to find what your measures and tests miss.</p>
+<p>You will also put your skill into your team's bot so that, on every seed checked, it changes nothing until it is switched on.</p>
 </div>
 <p>This milestone covers the fifth principle: <em>test your tests</em>, where the tests include every measure you rely on. It also returns to the first, <em>see for yourself</em>, now with instruments you build. The <a href="m2-notes.html">notes and reading</a> explain the idea and where it came from.</p>
 
@@ -35,6 +35,7 @@
 <h3><span>2. A picture of the process</span></h3>
 <p>Your strategy file from milestone 1 declares the stages of your goal, five to eight of them. The bot notes each stage as it believes it passes it. Your truth check says when each really happened.</p>
 <p>Then write <code>goals/GOAL/funnel</code>: from a directory of recordings, how many games reached each stage, where the rest stopped, and why. It makes one web page that a person can read in a minute.</p>
+<p>The numbers below are made up.</p>
 <table class="board">
 <tr><td>Blessed luckstone, Valkyrie, 500 games</td><td>Reached</td><td>Stopped here</td><td>Why they stopped</td></tr>
 <tr><td>Entered the mines</td><td>412</td><td>88</td><td>71 never tried, 17 died first</td></tr>
@@ -50,6 +51,7 @@
 <p><em>Validate the numbers.</em> For each number in your funnel, and for your goal's column on the board, show that it is right. Open ten games from each stage in the viewer, chosen by lot, and record whether the stage really happened where the funnel says: put the tally in <code>ANALYSIS.md</code>. Then show that the number can move: name a broken version of the bot from part 5 that should change it, and show that it does. A measure that no broken bot can move is measuring nothing. If you find the board's measure for your goal is wrong or can be gamed, say so; a confirmed report earns the same credit as a hole found in the ring.</p>
 <h3><span>3. The strategy in the back seat</span></h3>
 <p>Now add the decisions to your strategy file: the <code>offer</code> that admits your goal, and its <code>method</code>s, each with when it may <code>start</code>, when to <code>keep</code> going, what it <code>need</code>s first, and the one skill it will <code>use</code>. They still do not drive. The engine runs your page in the back seat of the bot: at every step it says what your page would have decided, beside what the C actually did, and logs where they differ.</p>
+<p>The counts in this example are made up.</p>
 <pre>policy after_sokoban
     offer carry_stone(mines) when review_mines and mines_known     admitted 412   declined, unknown: 71
 
@@ -73,15 +75,17 @@ never descend when luck_may_be_negative  would have refused the C 208 times</pre
 <li>See the two games side by side, with the first step where they part. Before it they are identical, so the cause is not in doubt.</li>
 <li><strong>Then run it on three hundred seeds.</strong> A line that rescues one game may cost fifty others. A strategy fitted to one seed is not a strategy. The tool shows both results together.</li>
 </ol>
+<p>The output shown is made up.</p>
 <pre>tools/whatif runs/night/seed-04417.rec --step 8120 --strategy goals/luckstone/strategy
   this game:   was: died on mines-7, turn 9,304      now: reached mines-end, stone blessed
   first differs at step 8,131 (line "never descend while luck may be below 0")
-  300 seeds:   blessed luckstone 5.8% -> 7.1%       deepest level: cannot tell (-0.2 to +0.3)</pre>
+  300 seeds:   blessed luckstone, of games at the bottom: 22% -> 27%       deepest level: cannot tell (-0.2 to +0.3)</pre>
 <p>Each of the three recordings in your analysis is one of these: the game, the line you changed, what it did to that game, and what it did to all of them.</p>
 <p>Other pictures are welcome where they show more: a map of where on a level the bot spends its turns, a belief plotted against the truth over a game, what the bot was carrying when it died.</p>
 
 <h3><span>5. Break it on purpose</span></h3>
 <p>Write at least ten deliberately broken versions of the code your goal depends on. A strategy is easy to break on purpose: delete a line, or flip a condition. Each is a small patch of the kind an agent makes without noticing: off by one, two arguments swapped, a case left out, a remembered value not refreshed.</p>
+<p>The output shown is made up.</p>
 <pre>make -C skills/sokoban mutants
   m01-off-by-one-width      caught by situations/s0412
   m02-swapped-xy            caught by situations/s0007 (and 61 others)
@@ -106,7 +110,7 @@ never descend when luck_may_be_negative  would have refused the C 208 times</pre
 <tr><td>A hole left open</td><td></td><td>nobody</td></tr>
 <tr><td>A "hole" that is not a fault</td><td></td><td>nobody; the owners may contest it and the staff decide</td></tr>
 </table>
-<p>Every hole and every closing test is published. By the end, all three teams' tests are better than any one team would have made them, and anyone may adopt anyone's.</p>
+<p>Every hole and every closing test is published. The aim is that every team's tests end up better than that team would have made alone. Anyone may adopt anyone's.</p>
 <p>The ring runs a week past the hand-in. Its points are added when it closes.</p>
 
 <h2><span>How you will be scored</span></h2>
@@ -132,6 +136,7 @@ never descend when luck_may_be_negative  would have refused the C 208 times</pre
 </table>
 
 <h2><span>The board</span></h2>
+<p>The numbers below are made up.</p>
 <table class="board">
 <tr><td>The ring</td><td>Holes found in the next team's tests</td><td>Holes found in its own</td><td>Closed in three days</td></tr>
 <tr><td>team one</td><td>7</td><td>4</td><td>4</td></tr>
@@ -143,7 +148,7 @@ never descend when luck_may_be_negative  would have refused the C 208 times</pre
 
 <h2><span>Advice</span></h2>
 <ul>
-<li>Build the funnel in the first three days, before you improve anything. It will tell you what to improve.</li>
+<li>Build the funnel in the first three days, before you improve anything. It shows you where to look.</li>
 <li>Look at the stage with the biggest drop, not the stage you find most interesting.</li>
 <li>Never stop at step 4 of edit and replay. One rescued game proves nothing.</li>
 <li>Write your broken versions before you look at your tests. Otherwise you will break only what you know you test.</li>
