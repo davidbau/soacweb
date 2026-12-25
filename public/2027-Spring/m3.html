@@ -32,25 +32,32 @@
 goal blessed_stone(mines: Branch)
     done    carrying_confirmed_blessed_luckstone
     measure done among reached(mines_end)
-    stage   reach_bottom, find_stone, pick_up, bless
+    stage   bottom   when at_mines_end(mines)
+    stage   found    when stone_seen(mines)
+    stage   carried  when carrying_probable_prize(mines)
+    stage   blessed  when carrying_confirmed_blessed_luckstone
     method use_water
         need carry_stone(mines)
         need holy_water()
         use  bless_verified_stone
 
 choose pack: Set&lt;Item&gt;
+  open    when burdened or valuable_left_behind
+  release when under_capacity and nothing_left_behind
+  undecided carry_everything
+  hold    at least 50 turns
   from    carried_or_underfoot
   within  total_weight &lt;= unburdened_capacity
   require contains(luckstone), food_nutrition &gt;= 800
   value   item_value(i)
-  bonus   holy_water + luckstone : 60
+  bonus   holy_water + luckstone : 60 worth
   exclude two_handed_weapon + shield
 
 never descend when luck_may_be_negative
 never dip(luckstone) when water_not_known_holy</pre>
 <p>That is an illustration, not a design. Yours will look different. What matters is that a NetHack player who cannot read C can read it, say "that is wrong, you never go down with luck unknown", and be right.</p>
 <p>A small engine in the bot runs the strategy. The C that used to hold those decisions goes away. What a person must trust is now a page of strategy and the engine.</p>
-<p>Three things are new in this milestone. A <code>plan</code> is a commitment: it sets preferences that the rest of the strategy reads, and says when it is dropped. A <code>choose</code> states a packing problem, what fits, what is required, what each thing is worth, what goes well together and what must not, and a built-in solver does the packing. You never write the search. And the page now drives.</p>
+<p>Three things are new in this milestone. A <code>plan</code> is a commitment: it sets preferences that the rest of the strategy reads, and says when it is dropped. A <code>choose</code> states a packing problem, what fits, what is required, what each thing is worth, what goes well together and what must not, and a built-in solver does the packing. You never write the search. A choice is undecided until something opens it, says what the bot does meanwhile, and is held for a stated number of turns so the bot does not flip-flop. And the page now drives.</p>
 <p>You have most of the vocabulary already. The stages are the ones in your funnel. The conditions are questions to the beliefs from homework 3: <code>luck_may_be_negative</code> asks a range. The <code>never</code> lines are the rules from your specification. The numbers after <code>value</code> and <code>bonus</code> are claims about the game, and you validated numbers in milestone 2.</p>
 
 <h2><span>The team part: the language</span></h2>

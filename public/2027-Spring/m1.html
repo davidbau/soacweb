@@ -40,12 +40,16 @@
 <pre>goal take_prize(soko: Branch)
     done    carrying_prize_from(soko)
     measure done among entered(soko)
-    stage   enter, level_1, level_2, level_3, level_4, take_prize
+    stage   entered  when in_branch(soko)
+    stage   level_2  when soko_level_reached(2)
+    stage   level_3  when soko_level_reached(3)
+    stage   level_4  when soko_level_reached(4)
+    stage   prize    when carrying_prize_from(soko)
 
 never push_boulder when corner_not_hole(target)
 never break_boulder
 never enter(soko) when luck_may_be_negative</pre>
-<p>Every word after a keyword is a named fact or a named action from the bot's registry. Where you need one that does not exist, add it, with a one-line contract. A fact can be unknown, and only a fact that is <em>true</em> ever permits anything.</p>
+<p>Stages are listed in the order the goal passes them, each with the fact that shows it has been reached. The current stage is the last one whose <code>when</code> is true. Every word after a keyword is a named fact or a named action from the bot's registry. Where you need one that does not exist, add it, with a one-line contract. A fact can be unknown, and only a fact that is <em>true</em> ever permits anything.</p>
 <p>Nothing is decided by this page yet. But the truth check for every <code>never</code> line is generated from it, the board's number for your goal is computed from its <code>measure</code> line, the same stages will draw your funnel in milestone 2, and in milestone 3 the page will drive the bot. You are starting the page that replaces the code.</p>
 <p><strong>Design review, Tuesday March 23.</strong> Each squad presents its specification in eight minutes. A squad from another team is its reviewer and hands in one page of objections: a rule that is missing, a cost not counted, a case the approach cannot handle. You answer them in an appendix. Good objections earn the reviewers credit.</p>
 
