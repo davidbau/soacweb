@@ -235,3 +235,13 @@ td { vertical-align: top; }
   .schedule tr:first-child td { position: static; }
   .schedule tr.milestone td { box-shadow: none; font-weight: 650; }
 }
+
+/* ---------- the calendar: four columns, notes under the date ---------- */
+.calendar td:nth-child(1) { width: 13rem; color: var(--ink-soft); }
+.calendar td:nth-child(2) { width: auto; font-size: inherit; color: inherit; font-style: normal; }
+.calendar td:nth-child(3) { width: 9rem; color: var(--ink-faint); font-size: 0.8rem; }
+.calendar td:nth-child(4) { width: 13rem; }
+.calendar .note { font-size: 0.8rem; color: var(--ink-faint); font-style: italic; margin-top: 0.15rem; }
+.calendar .note.out { color: var(--ink-soft); font-style: normal; }
+.calendar .note.due { color: var(--accent); font-style: normal; font-weight: 600; }
+.calendar tr.off td:nth-child(1) .note { font-style: italic; }
