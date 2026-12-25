@@ -30,9 +30,29 @@
 <tr><td>A set of possibilities</td><td></td><td>"The pink potion is healing, extra healing or sleeping."</td></tr>
 <tr><td>A range</td><td></td><td>"My luck is between −1 and 0."</td></tr>
 </table>
-<p>We are in an unusual position: we can ask the game for the truth. When we record a game, we can write down beside each belief what was really so. The bot never sees this. You do.</p>
-<p>That gives a test a program can run. A belief is <strong>sound</strong> if it never rules out the truth. "Unknown" is always sound. "Between −1 and 0" is sound until the day the true value is −2.</p>
-<p>A belief that is always "unknown" is sound and useless, so there is a second measure. A belief is <strong>sharp</strong> if it is as narrow as the evidence allows.</p>
+<p>We can ask the game for the truth. When we record a game, we write down beside each belief what was really so. The bot never sees this. You do.</p>
+<figure class="shot">
+<svg viewBox="0 0 720 250" role="img" aria-label="A belief about luck drawn as a band, with the true value as a line">
+<g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+<rect x="60" y="26" width="110" height="168" fill="#7a9cc6" opacity="0.35"/>
+<rect x="170" y="82" width="90" height="28" fill="#7a9cc6" opacity="0.6"/>
+<rect x="260" y="110" width="210" height="28" fill="#7a9cc6" opacity="0.6"/>
+<rect x="470" y="110" width="200" height="28" fill="#c0504d" opacity="0.45"/>
+<path d="M60 110H670" stroke="currentColor" stroke-width="0.5" stroke-dasharray="2 4" fill="none"/>
+<path d="M60 110H260V138H470V194H670" stroke="currentColor" stroke-width="2.5" fill="none"/>
+<text x="50" y="30" text-anchor="end">+3</text><text x="50" y="114" text-anchor="end">0</text><text x="50" y="198" text-anchor="end">−3</text>
+<text x="18" y="114" transform="rotate(-90 18 114)" text-anchor="middle">luck</text>
+<text x="115" y="222" text-anchor="middle">sound, but vague</text>
+<text x="320" y="222" text-anchor="middle">sound and sharp</text>
+<text x="570" y="222" text-anchor="middle" fill="#c0504d">unsound: the truth has left the band</text>
+<text x="365" y="244" text-anchor="middle" opacity="0.7">steps of one game</text>
+<text x="480" y="186">the truth</text>
+<text x="275" y="103">what the bot believes</text>
+</g>
+</svg>
+<figcaption>A made-up game. The band is the bot's range for its luck and the line is the true value, which the bot never sees.</figcaption>
+</figure>
+<p>A belief is <strong>sound</strong> if it never rules out the truth, and <strong>sharp</strong> if it is as narrow as the evidence allows. "Unknown" is always sound and never sharp. A program can check both, on every step of every game.</p>
 <p><strong>Sound first, then sharp.</strong> That is the whole homework.</p>
 
 <h2><span>Your family</span></h2>
@@ -49,16 +69,16 @@
 <tr><td>Charges</td><td></td><td>How many uses a wand has left</td></tr>
 <tr><td>Disposition</td><td></td><td>Which monsters are peaceful, and when that changes</td></tr>
 </table>
-<p>Some are harder than others. Harder draws are marked in class and carry a few extra points.</p>
+<p>Harder families are marked in class and carry a few extra points.</p>
 
 <h2><span>Two tools you will use all the time</span></h2>
 <h3><span>Backseat mode</span></h3>
 <p>Any recorded game can be played again with the bot <em>in the back seat</em>: the keys come from the recording, the bot sees every step and updates what it believes, and whatever it wants to press is ignored.</p>
 <pre>tools/replay corpus/owl-first-game.rec --build ybc --check-bot --truth --out runs/ride.rec</pre>
-<p>This matters because the bot, left to itself, rarely does most of the things that test a belief. It tries not to kill a peaceful monster or pray too early. A person will, and so will a short scripted game. In backseat mode you can run the belief module over any game at all: yours from homework 1, a classmate's, or one you write on purpose.</p>
+<p>The bot, left to itself, rarely does the things that test a belief: it tries not to kill a peaceful monster or pray too early. In backseat mode you can run the belief module over any game at all: yours from homework 1, a classmate's, or one you write on purpose.</p>
 <h3><span>The belief checker</span></h3>
 <pre>tools/beliefs runs/ride.rec --family luck</pre>
-<p>It lines up each belief with the truth and reports every step where the belief ruled the truth out, and how sharp the belief was the rest of the time. The viewer shows the same thing as a band under the game: the belief's range, with the truth as a line through it.</p>
+<p>It reports every step where the belief ruled the truth out, and how sharp the belief was the rest of the time. The viewer draws the band and the line under the game.</p>
 
 <h2><span>What you do</span></h2>
 
@@ -83,11 +103,11 @@ tools/beliefs runs/mirror.rec --family luck</pre>
 <p>Write <code>hw3/FAULTS.md</code>: for each fault, the test game and step that shows it, the rule in your spec it broke, and the fix.</p>
 
 <h3><span>Part 4. Make it sharp (15 points)</span></h3>
-<p>A belief that says "unknown" forever passes Part 3. So now tighten it, without breaking soundness. Use evidence the bot was ignoring. Each narrowing needs a rule in your spec and a test game.</p>
+<p>Now tighten the belief without breaking soundness, using evidence the bot was ignoring. Each narrowing needs a rule in your spec and a test game.</p>
 
 <h3><span>Part 5. Does knowing help? (15 points)</span></h3>
 <p>The bot uses your family's belief to make at least one decision. Before you run anything, write a claim in <code>hw3/CLAIM.json</code>: with your corrected belief switched on, how the bot's play will differ on 400 new seeds, with a number. Then measure it with your compare tool from homework 2.</p>
-<p>This time the claim is graded. The staff run the same comparison on seeds you have not seen. A modest claim that holds scores full marks. So does "no measurable difference", if that is what we find too. A bold claim that fails scores nothing.</p>
+<p>This time the claim is graded, against the same comparison run by the staff on seeds you have not seen. A modest claim that holds scores full marks. So does "no measurable difference", if that is what we find too. A bold claim that fails scores nothing.</p>
 
 <h2><span>How you will be scored</span></h2>
 <table class="points">
@@ -126,7 +146,7 @@ tools/beliefs runs/mirror.rec --family luck</pre>
 <p>A second board shows the class corpus: for each family, how many of its rules have a test game from somebody. The class is done when every rule of every family has one.</p>
 
 <h2><span>In class</span></h2>
-<p>Each homework has four classes. The first introduces the assignment and its principle. The second covers the readings. In the third and fourth, six of you speak for ten minutes each about this homework: one thing you saw, shown in the viewer; one thing you think is wrong; one thing you do not yet know. Everyone speaks once before spring break, in a slot drawn by lot. The second class begins with a five-minute quiz on two or three readings, named the Thursday before. The fourth ends with a look at the board. On Thursday March 4 the class drafts goals and teams form for the rest of the term.</p>
+<p>Thursday February 18 begins with a five-minute quiz on the <a href="hw3-notes.html">readings</a>. On February 23 and 25, six of you each speak for ten minutes about this homework: one thing you saw, shown in the viewer; one thing you think is wrong; one thing you do not yet know. On Thursday March 4 teams form and choose their goals for the rest of the term.</p>
 
 <h2><span>Advice</span></h2>
 <ul>

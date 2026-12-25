@@ -54,12 +54,29 @@ tools/play --build ybc --seeds 1001-1003 --out runs/try</pre>
 tools/pack runs/hw1-before hw1/before.tar.gz
 tools/view runs/hw1-before</pre>
 <p>Two hundred games take one to three hours, depending on your laptop. Start them and read Part 4 while they run. Play them once only: the games you watch must be the games you hand in, so that a step you point to is a step the staff can find.</p>
-<p>The viewer opens in your browser. A recording holds the screen before every key the bot pressed. You can drag through a game, see where the hit points went and what took them, and put two games side by side.</p>
-<p>Watch the first twenty, seeds 1001 to 1020, to the end.</p>
+<p>The viewer opens in your browser. Watch the first twenty, seeds 1001 to 1020, to the end. Give it two recordings and it puts them side by side.</p>
+<figure class="shot">
+<svg viewBox="0 0 1100 800" role="img" aria-label="The replay viewer, with its parts labelled">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd866"/></marker></defs>
+<image href="hw1-viewer.png" width="1100" height="800"/>
+<g font-family="system-ui, sans-serif" font-size="18" fill="#ffd866" stroke="none">
+<text x="800" y="48">Where you are: key, turn,</text><text x="800" y="70">level, hit points</text>
+<text x="800" y="250">The screen the bot saw</text><text x="800" y="272">before it pressed this key</text>
+<text x="800" y="400">A fight that cost a fifth of its</text><text x="800" y="422">hit points. Point at a dot to</text><text x="800" y="444">see what did it</text>
+<text x="770" y="498">Hit points</text>
+<text x="700" y="592" fill="#8fb0ff">Dungeon depth</text>
+<text x="652" y="655">You are here. Drag to move</text>
+</g>
+<g stroke="#ffd866" stroke-width="2" fill="none" marker-end="url(#ah)">
+<path d="M790 53H475"/><path d="M790 256H725"/><path d="M880 452L867 535"/><path d="M800 503L810 522"/>
+</g>
+</svg>
+<figcaption>The viewer on seed 1007, just after a leocrotta took 25 of the bot's 106 hit points. The row at the bottom adds up what hurt most over the whole game.</figcaption>
+</figure>
 <p>Write <code>hw1/deaths.md</code>, at most 400 words: what kills this bot, how often each, and how sure you are. Include a table of counts over all 200 games, and say how you counted. An agent can read 200 final screens faster than you can. Say how you checked what it told you.</p>
 
 <h3><span>Part 3. Find what is wrong (25 points)</span></h3>
-<p>The bot has faults in it. We planted at least six. Some act in most games and some in few, and some are much harder to see than others. Some change what the bot does in an obvious way. Some only make it believe something false. There are almost certainly faults nobody planted, and those are worth more.</p>
+<p>The bot has faults in it. We planted at least six, and there are almost certainly others that nobody planted, which are worth more. Some show plainly on the screen. Some only make the bot believe something false.</p>
 <p>For each fault you find, add an entry to <code>hw1/findings.json</code>:</p>
 <pre>{"seed": 1017, "step": 9120,
  "what": "Picks up the same rock and drops it again, four times running. It seems to forget it just decided the rock was useless.",
@@ -83,7 +100,7 @@ tools/view runs/hw1-before</pre>
 <li><em>Where the bot learns.</em> Mark every place the bot learns something about the game, and whether it learns it from what a player could see or from inside the game. You will need this distinction all term.</li>
 <li><em>Where an agent was wrong.</em> Mark up to three places where an agent told you something about this code that turned out to be false, with a short note on what it said and how you found out. If you found fewer, note what you checked.</li>
 </ul>
-<p>Make the diagram any way you like: by hand and photographed, in a drawing tool, or from a diagram language. An agent can draft it for you quickly. Check every box and arrow against the code before you keep it: a diagram that looks right is the easiest thing in this homework to be fooled by.</p>
+<p>Draw it by hand, in a drawing tool, or from a diagram language. An agent can draft it quickly. Check every box and arrow against the code before you keep it: a diagram that looks right is the easiest thing in this homework to be fooled by.</p>
 <p>Answer the fifteen where-is-it questions in the repository in <code>hw1/map.json</code>. Each answer is a file and a function.</p>
 
 <h3><span>Part 5. Make it better, and say by how much (20 points)</span></h3>
@@ -96,19 +113,19 @@ tools/pack runs/hw1-after hw1/after.tar.gz --full 1001-1020 hw1/after-screens.ta
  "before": 9.05, "after": 9.21,
  "claim": "My change makes the bot reach deeper levels.",
  "because": "It no longer starves on level 3 after a shopkeeper blocks the door (findings 2 and 5)."}</pre>
-<p><strong>You are not graded here on whether the claim is true.</strong> In homework 2 a classmate will be given your code and your recordings and asked to reproduce your numbers. Write the claim you would want to defend.</p>
+<p>The claim is not graded for truth here. In homework 2 a classmate gets your code and your recordings and tries to reproduce your numbers, so write the claim you would want to defend.</p>
 
 <h2><span>How you will be scored</span></h2>
 <table class="points">
 <tr><td>Part</td><td>Points</td><td>How it is scored</td></tr>
 <tr><td>1. Play the game</td><td>10</td><td>By program. Your recording replays, is on seed 2027, was played by hand, and got far enough. Your game is in the class corpus.</td></tr>
 <tr><td>2. Watch the bot die</td><td>20</td><td>5 by program: all 200 games are handed in and replay. 15 by a person: your counts are right, and you say how you know.</td></tr>
-<tr><td>3. Find what is wrong</td><td>25</td><td>By program. We replay your own games through a copy of the bot that logs each moment a planted fault acts. A finding counts if its step is within 200 steps after such a moment and it names the right file (full) or directory (half). Four found is full marks.</td></tr>
+<tr><td>3. Find what is wrong</td><td>25</td><td>By program. A finding counts if its step is within 200 steps after a moment where a planted fault acts in that game, and it names the right file (full) or directory (half). Four found is full marks.</td></tr>
 <tr><td>4. Map it</td><td>15</td><td>8 by program: the fifteen questions, against a key. 7 by a person: the architecture diagram.</td></tr>
-<tr><td>5. Make it better</td><td>20</td><td>By program. The change is small, is where you say, builds, and touches a fault you reported. The claim says what was measured. Its truth is not scored.</td></tr>
+<tr><td>5. Make it better</td><td>20</td><td>By program. The change is within the limits, builds, and touches a fault you reported. The claim says what was measured.</td></tr>
 <tr><td>Extra credit</td><td>up to 10</td><td>Each planted fault beyond four. A real fault we did not plant, confirmed by the staff. A what-if recording that outlives the bot.</td></tr>
 </table>
-<p>Nothing here is scored on how strong your bot is. Run <code>homework/hw1-watch-and-map/check</code> at any time: it tells you whether each file is present and well made. It cannot tell you whether your findings are right.</p>
+<p>Run <code>homework/hw1-watch-and-map/check</code> at any time. It tells you whether each file is present and well formed, not whether your findings are right.</p>
 
 <h2><span>What you hand in, and how</span></h2>
 <table class="points">
@@ -130,8 +147,8 @@ tools/pack runs/hw1-after hw1/after.tar.gz --full 1001-1020 hw1/after-screens.ta
 <h2><span>The boards</span></h2>
 <p>Three pages on the course site will update as people hand things in. All use made-up names.</p>
 <ul>
-<li><em>The common twenty.</em> After the deadline, every student's bot on the same twenty games, side by side. Pick seed 1007 and watch how every bot in the class handled the same dungeon.</li>
-<li><em>The corpus.</em> Every hand-played game the class has contributed, and how much of NetHack the corpus has reached. A game that goes somewhere no other game has gone moves the count.</li>
+<li><em>The common twenty.</em> After the deadline, every student's bot on the same twenty games, side by side: pick seed 1007 and watch how each bot handled the same dungeon.</li>
+<li><em>The corpus.</em> Every hand-played game from the class, and how much of NetHack they have reached between them.</li>
 <li><em>The claims.</em> Every student's claimed improvement, in one table, marked <strong>not yet checked</strong>.</li>
 </ul>
 <p>The numbers below are made up.</p>
@@ -144,7 +161,7 @@ tools/pack runs/hw1-after hw1/after.tar.gz --full 1001-1020 hw1/after-screens.ta
 <p>Look at that last column. Homework 2 is about filling it in.</p>
 
 <h2><span>In class</span></h2>
-<p>Each homework has four classes. The first introduces the assignment and its principle. The second covers the readings. In the third and fourth, six of you speak for ten minutes each about this homework: one thing you saw, shown in the viewer; one thing you think is wrong; one thing you do not yet know. Everyone speaks once before spring break, in a slot drawn by lot. The second class begins with a five-minute quiz on two or three readings, named the Thursday before. The fourth ends with a look at the board.</p>
+<p>Thursday January 21 begins with a five-minute quiz on the <a href="hw1-notes.html">readings</a>. On January 26 and 28, six of you each speak for ten minutes about this homework: one thing you saw, shown in the viewer; one thing you think is wrong; one thing you do not yet know. Everyone speaks once before spring break, in a slot drawn by lot.</p>
 
 <h2><span>Advice</span></h2>
 <ul>

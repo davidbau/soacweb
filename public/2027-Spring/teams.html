@@ -49,10 +49,10 @@
 <ul>
 <li>Teams choose in turn on Thursday March 4. A goal may be taken by at most two teams. So some squads have a rival in another team, and every team lacks something another team is building.</li>
 <li>Goals do not suit every role equally. There may be more than one way to a goal: only a lawful hero can dip for Excalibur, anyone can sacrifice for a gift, and a Monk, who fights bare-handed, has little use for either. A claim names its roles.</li>
-<li>Four more are measured on the board and are not open to squads this term, because the code under them in the bot is being rebuilt: depth, magic put to use, the quest, and the castle's wand of wishing. We may open them later.</li>
 <li>Achievements are measured as a rate among games that got the chance: of the games that entered Sokoban, in how many did the bot take the prize?</li>
-<li>A number can be farmed: a thousand newts on level 1 is not what "vanquished" means. So that goal sums difficulty and not heads, and every number is measured over games capped at the same number of turns.</li>
-<li>A goal reached by making the bot die sooner everywhere else is not reached. Every claim is read beside the deepest level reached on the same seeds.</li>
+<li>Numbers are measured over games capped at the same number of turns, and "vanquished" sums difficulty, so a thousand newts on level 1 earn little.</li>
+<li>Every claim is read beside the deepest level reached on the same seeds. A goal reached by making the bot die sooner everywhere else is not reached.</li>
+<li>The board also tracks depth, magic put to use, the quest, and the castle's wand of wishing. Those four are not open to squads this term.</li>
 </ul>
 <p>A goal cuts across the code. Getting the luckstone takes moving, fighting, and knowing what is blessed. So squads on one team will want to change the same files. That is what flags and the gate are for.</p>
 <p>Code still needs owners for review. Your team lists who must approve changes to each part of the bot, usually the squad whose goal leans on that part most.</p>
@@ -74,7 +74,6 @@
 <li>With your flag off, games are identical to before.</li>
 <li>With your flag on, games are identical until a turn where your one-line condition holds.</li>
 </ul>
-<p>You have met most of these checks already, in homeworks 1 to 3. The staff run one gate for each team. It is the same program for all three.</p>
 <p>A flag lives two weeks at most. Then it becomes the default or is deleted. A team keeps at most twelve alive.</p>
 
 <h2><span>Taking another team's work</span></h2>
@@ -83,8 +82,7 @@
 <li>The commit says where it came from.</li>
 <li>The pull request includes <em>your own</em> reproduction of the claim that came with it, on your bot, with your own compare tool. Their number is not evidence. Yours is.</li>
 </ul>
-<p>The team that wrote an adopted change gets credit. So does the team that adopted it. Both teams gain when work is shared.</p>
-<p>A change that leans on something the other team did differently will not drop in cleanly. Working out why is the job.</p>
+<p>The team that wrote an adopted change gets credit, and so does the team that adopted it.</p>
 
 <h2><span>The board</span></h2>
 <p>Every night the three bots and upstream play the same held-out seeds as a Valkyrie, a Wizard, an Archeologist and a Monk. The numbers below are made up, to show what the board looks like.</p>
@@ -97,7 +95,7 @@
 <tr><td>the bot in week 9</td><td>9.1</td><td>41%</td><td>6.2</td><td>60,300</td><td>0</td></tr>
 </table>
 <h3><span>Every goal, every team, every role</span></h3>
-<p>All twelve measures, the eight goals and the four set aside, are taken every night for all three bots in all four roles, whether or not a team chose that goal. One table for each role. Ten of the twelve measures are shown here, and these numbers are made up too:</p>
+<p>All twelve measures are taken every night for all three bots in all four roles, whether or not a team chose that goal. One table for each role. Ten of the twelve are shown here, and these numbers are made up too:</p>
 <table class="board">
 <tr><td>Wizard, 300 seeds</td><td>team one</td><td>team two</td><td>team three</td><td>upstream</td><td>week 9</td></tr>
 <tr><td>An artifact weapon</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td><td>0%</td></tr>
@@ -111,14 +109,13 @@
 <tr><td>Magic put to use</td><td>9</td><td>8</td><td>11</td><td>8</td><td>8</td></tr>
 <tr><td>Gold put to use or kept</td><td>610</td><td>1,480</td><td><strong>2,310</strong></td><td>590</td><td>590</td></tr>
 </table>
-<p>Bold marks a goal that team chose. Read across a row to see who is ahead on a goal and who has not tried. That second group is looking at something to adopt. Read down a column to see what a team's choices did to everything else: team two bought protection and its hit points and depth went up with it.</p>
-<p>Read the four role tables side by side, too. A change that helps Valkyries and hurts Wizards shows up nowhere else.</p>
-<p>Below it are the comparisons between each pair of teams, with intervals. Expect many nights when the honest verdict between two teams is "cannot tell".</p>
-<p>The board has more than one column on purpose. Team two goes deepest and believes false things. Team three is a level behind with a quarter less code to trust. Which is the better bot is a real question, and you will argue about it.</p>
+<p>Bold marks a goal that team chose. Read across a row to see who is ahead on a goal, and what there is to adopt. Read down a column to see what a team's choices did to everything else: team two bought protection and its hit points and depth went up with it. Read the four role tables side by side to catch a change that helps Valkyries and hurts Wizards.</p>
+<p>Below it are the comparisons between each pair of teams, with intervals. On many nights the verdict between two teams will be "cannot tell".</p>
+<p>In the first table, team two goes deepest and believes false things. Team three is a level behind with a quarter less code to trust. Which is the better bot is a question you will argue about.</p>
 <p>Each team has an advocate for each role, who looks at how that role died this week and tells the squads what would help most.</p>
 
 <h2><span>Your grade does not depend on your team's rank</span></h2>
-<p>The board is for fun and for evidence. Grades come from the things this course teaches: claims that hold, tests that catch faults, changes that are contained. Two squads in different teams with the same goal are each graded against their own claim.</p>
+<p>Grades come from claims that hold, tests that catch faults, and changes that are contained. Two squads in different teams with the same goal are each graded against their own claim.</p>
 <table class="points">
 <tr><td>In every milestone</td><td>Share</td><td></td></tr>
 <tr><td>The claim was filed on time, a program can check it, and it is not trivially true</td><td>15%</td><td>squad</td></tr>

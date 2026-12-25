@@ -39,7 +39,7 @@
 nethack/build.sh partner/bot/ybc partner
 tools/play --build partner --seeds 1001-1200 --out runs/partner
 tools/corpus check --by YOUR-NAME --build partner partner/games/*.rec</pre>
-<p>The third line plays their bot on your machine. The fourth replays each of their 200 recorded games, key for key, on your machine, and tells you for each whether you got the game they got. If not, it gives the first step where your screen was not theirs.</p>
+<p>The third line plays their bot on your machine. The fourth replays their 200 recorded games key for key, and for each one tells you whether you got the game they got or the first step where your screen was not theirs.</p>
 <p>Write <code>hw2/reproduction.md</code>:</p>
 <ul>
 <li>How many of the 200 games came out the same.</li>
@@ -68,19 +68,18 @@ tools/corpus show</pre>
 <p>Use any language. Print one line of JSON and exit 0 whenever the tool ran, whatever it found.</p>
 
 <h3><span>Part 3. Find each cause, expose it, fix it (30 points)</span></h3>
-<p>There are several separate causes. Some are in the game as you were given it. Some are in the bot. Some are in the way <code>tools/play</code> runs it. Your partner's agent may have added one of its own.</p>
-<p>For each cause you find, do three things.</p>
+<p>There are several separate causes: in the game as you were given it, in the bot, and in the way <code>tools/play</code> runs it. Your partner's agent may have added one of its own. For each cause you find, do three things.</p>
 <ol>
-<li><em>Expose it with a test.</em> A test is a small text file, <code>hw2/tests/NAME</code>. It plays nothing. It says which one condition must be varied, and on which seeds.
+<li><em>Expose it with a test.</em> A test is a small text file, <code>hw2/tests/NAME</code>, that says which one condition to vary, and on which seeds (at most 16).
 <p>This example is made up.</p>
 <pre># hw2/tests/twice
 axis: again
 seeds: 1007, 1012-1014
 max-steps: 20000
 why: seed 1012 parts from itself at step 58 when played twice</pre>
-<code>axis</code> is one of <code>again</code>, <code>machine</code>, <code>compiler</code>, <code>timezone</code>, <code>day</code>, <code>hour</code>, <code>workers</code> or <code>account</code>. A test may name at most 16 seeds. Then
+Then
 <pre>tools/expose hw2/tests/NAME</pre>
-plays those seeds on both sides of that condition and tells you whether the two sides differ, and at which step.
+plays those seeds on both sides of the condition, compares the recordings byte for byte, and tells you whether they differ and at which step. The axes:
 <table class="points">
 <tr><td>Axis</td><td></td><td>The two sides</td></tr>
 <tr><td><code>again</code></td><td></td><td>the same command twice in a row, nothing varied</td></tr>
@@ -91,7 +90,7 @@ plays those seeds on both sides of that condition and tells you whether the two 
 <tr><td><code>machine</code></td><td></td><td>your machine, and a second one you can reach by <code>ssh</code>. The class Linux machine is there for this</td></tr>
 <tr><td><code>account</code></td><td></td><td>you, and a second account on your machine. Optional: few laptops have one</td></tr>
 </table>
-The two sides are compared byte for byte: every recording, and the results file. The tool does the playing, so all a test can do is choose. A good test picks the right axis, and as few seeds as will show the cause.</li>
+A good test picks the right axis, and as few seeds as will show the cause.</li>
 <li><em>Fix it</em>, with the smallest change that works. You may add a patch to <code>nethack/patches</code>, and you may change <code>tools/</code> and <code>bot/ybc</code>.</li>
 <li><em>Write it up</em> in <code>hw2/causes.md</code>: what the cause was, how you found it, the fix, and one sentence on how it could have got in without anyone noticing.</li>
 </ol>
@@ -111,7 +110,7 @@ The two sides are compared byte for byte: every recording, and the results file.
 <p>The measure is the deepest dungeon level reached. Each seed is played once by each build, and the two games of a seed are compared with each other, so both bots face the same dungeon. <code>low</code> and <code>high</code> are a 95% interval for the mean difference. <code>verdict</code> is <code>a</code>, <code>b</code> or <code>cannot-tell</code>.</p>
 <p>Three tests of your tool:</p>
 <ol>
-<li><em>A bot against itself.</em> <code>--a ybc --b ybc</code> must report no games better either way, a mean difference of exactly 0, and <code>cannot-tell</code>. Not close to zero. Zero. Anything else means Part 3 is not finished.</li>
+<li><em>A bot against itself.</em> <code>--a ybc --b ybc</code> must report no games better either way, a mean difference of exactly 0, and <code>cannot-tell</code>. Anything else means Part 3 is not finished.</li>
 <li><em>Two candidates.</em> One of <code>staff-1</code> and <code>staff-2</code> is better than the bot. The other only plays differently. Say which is which, with intervals, in <code>hw2/verdicts.md</code>.</li>
 <li><em>The homework 1 claims.</em> Compare the bot as given against your own homework 1 bot, and against your partner's, on seeds 3001 to 3200, which neither of you tuned on. For each, give the interval, the verdict, and whether the homework 1 claim stands. Say how many seeds it took before the interval excluded zero, or how many more it would take.</li>
 </ol>
@@ -122,12 +121,12 @@ The two sides are compared byte for byte: every recording, and the results file.
 <tr><td>Part</td><td>Points</td><td>How it is scored</td></tr>
 <tr><td>1. Reproduce a classmate</td><td>20</td><td>10 by program: your counts match what we get when we replay the same games on a machine like yours, and your corpus results are posted. 10 by a person: the five differences are located and described.</td></tr>
 <tr><td>2. First-difference tool</td><td>20</td><td>By program, on forty pairs of recordings you have not seen. Half a point each for the right step and the right kind.</td></tr>
-<tr><td>3a. Expose</td><td>15</td><td>By program. We keep one copy of the code for each cause, with only that cause in it, and one copy with none. We play your test's seeds on both sides of its condition, on our machines. It earns a cause's points if the games differ on that cause's copy and agree on the clean one. A test that differs everywhere earns nothing, and one test earns at most one cause.</td></tr>
-<tr><td>3b. Fix</td><td>15</td><td>By program. We build your code and play 64 seeds twice; with 1 worker and with 8; on a Mac and on Linux; under another account, time zone and terminal size; on two different days. Each condition that leaves every recording identical earns its share.</td></tr>
+<tr><td>3a. Expose</td><td>15</td><td>By program. A test earns a cause's points if its games differ on a copy of the code with only that cause in it, and agree on a clean copy. One test earns at most one cause.</td></tr>
+<tr><td>3b. Fix</td><td>15</td><td>By program. We play 64 seeds on your code twice; with 1 worker and with 8; on a Mac and on Linux; under another account, time zone and terminal size; on two different days. Each condition that leaves every recording identical earns its share.</td></tr>
 <tr><td>4. Say what a run is</td><td>10</td><td>Matched by program against the staff's list, then read by a person. An input we missed is extra credit.</td></tr>
 <tr><td>5. Fair comparison</td><td>20</td><td>By program: exactly zero against itself (8); the two candidates called correctly on seeds you have not seen (8). By a person: your verdicts on the claims follow from your numbers (4).</td></tr>
 </table>
-<p>Run <code>homework/hw2-reproduce/check</code> at any time. It runs your first-difference tool on six sample pairs, compares a bot with itself on 16 seeds, runs each of your tests once, and plays 8 seeds twice. It is the public half of the grader.</p>
+<p>Run <code>homework/hw2-reproduce/check</code> at any time. It is the public half of the grader, on a few seeds.</p>
 
 <h2><span>What you hand in, and how</span></h2>
 <table class="points">
@@ -155,7 +154,7 @@ The two sides are compared byte for byte: every recording, and the results file.
 <tr><td>staff-shop-and-pray</td><td>A</td><td>A</td><td>B</td><td>A</td><td>B</td><td>2 different games</td></tr>
 <tr><td>newt-first-game</td><td>A</td><td>C</td><td>B</td><td>A</td><td>B</td><td>3 different games</td></tr>
 </table>
-<p>Below it, each column's machine: system, C library, compiler, time zone, hour. Nobody holds the right answer. There are only machines, and whether they agree. Work out which fact about the machines predicts each split.</p>
+<p>Below it, each column's machine: system, C library, compiler, time zone, hour. Work out which fact about the machines predicts each split.</p>
 <p><strong>Homework 2 is finished, for the class, when the grid is one letter.</strong> The grid is redrawn from everyone's fixed code as it comes in.</p>
 
 <h3><span>The claims, checked</span></h3>
@@ -169,7 +168,7 @@ The two sides are compared byte for byte: every recording, and the results file.
 </table>
 
 <h2><span>In class</span></h2>
-<p>Each homework has four classes. The first introduces the assignment and its principle. The second covers the readings. In the third and fourth, six of you speak for ten minutes each about this homework: one thing you saw, shown in the viewer; one thing you think is wrong; one thing you do not yet know. Everyone speaks once before spring break, in a slot drawn by lot. The second class begins with a five-minute quiz on two or three readings, named the Thursday before. The fourth ends with a look at the board.</p>
+<p>Thursday February 4 begins with a five-minute quiz on the <a href="hw2-notes.html">readings</a>. On February 9 and 11, six of you each speak for ten minutes about this homework: one thing you saw, shown in the viewer; one thing you think is wrong; one thing you do not yet know.</p>
 
 <h2><span>Advice</span></h2>
 <ul>

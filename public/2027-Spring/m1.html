@@ -25,7 +25,7 @@
 <h2><span>The squad part</span></h2>
 
 <h3 id="spec"><span>1. The specification (first week)</span></h3>
-<p>Write <code>goals/GOAL/SPEC.md</code>, at most four pages. In homework 3 you specified one belief. This is the same act for something larger, which four people and their agents will build against for six weeks.</p>
+<p>Write <code>goals/GOAL/SPEC.md</code>, at most four pages. It is what you did for one belief in homework 3, for something four people and their agents will build against for six weeks.</p>
 <table class="points">
 <tr><td>Section</td><td></td><td>What it says</td></tr>
 <tr><td>1. The goal</td><td></td><td>What it is in the game's terms, and why a player wants it: what it is worth later in the game.</td></tr>
@@ -49,12 +49,12 @@
 never push_boulder when corner_not_hole(target)
 never break_boulder
 never enter(soko) when luck_may_be_negative</pre>
-<p>Stages are listed in the order the goal passes them, each with the fact that shows it has been reached. The current stage is the last one whose <code>when</code> is true. Every word after a keyword is a named fact or a named action from the bot's registry. Where you need one that does not exist, add it, with a one-line contract. A fact can be unknown, and only a fact that is <em>true</em> ever permits anything.</p>
-<p>Nothing is decided by this page yet. But the truth check for every <code>never</code> line is generated from it, the board's number for your goal is computed from its <code>measure</code> line, the same stages will draw your funnel in milestone 2, and in milestone 3 the page will drive the bot. You are starting the page that is meant to replace the code.</p>
+<p>Stages are listed in the order the goal passes them, and the current stage is the last one whose <code>when</code> is true. Every word after a keyword is a named fact or action from the bot's registry. Where you need one that does not exist, add it, with a one-line contract. A fact can be unknown, and only a fact that is <em>true</em> ever permits anything.</p>
+<p>The truth check for every <code>never</code> line is generated from this page, and the board's number for your goal is computed from its <code>measure</code> line. The same stages draw your funnel in milestone 2, and in milestone 3 the page drives the bot.</p>
 <p><strong>Design review, Tuesday March 23.</strong> Each squad presents its specification in eight minutes. A squad from another team is its reviewer and hands in one page of objections: a rule that is missing, a cost not counted, a case the approach cannot handle. You answer them in an appendix. Good objections earn the reviewers credit.</p>
 
 <h3><span>2. The check</span></h3>
-<p>Write <code>goals/GOAL/check</code>: a program that reads a recording with its truth lines and reports whether the goal was reached, and every rule of section 2 that was broken. It is section 2 made runnable: the part for the <code>never</code> rules is generated from your strategy file, and you write the part that decides whether the goal itself was reached.</p>
+<p>Write <code>goals/GOAL/check</code>: a program that reads a recording with its truth lines and reports whether the goal was reached, and every rule of section 2 that was broken. The part for the <code>never</code> rules is generated from your strategy file. You write the part that decides whether the goal was reached.</p>
 <table class="points">
 <tr><td>The bot thinks</td><td></td><td>The truth may say</td></tr>
 <tr><td>I hold a blessed luckstone</td><td></td><td>It is a grey stone of another kind. Or it is the luckstone, and cursed</td></tr>
@@ -62,10 +62,10 @@ never enter(soko) when luck_may_be_negative</pre>
 <tr><td>I bought protection</td><td></td><td>The gold was 10 short of the price. The priest took it and gave nothing</td></tr>
 <tr><td>My armour class is 3</td><td></td><td>It is 3, and two of the pieces are cursed and cannot come off</td></tr>
 </table>
-<p>The right column is the point. Your check is allowed to know everything. The bot is not.</p>
+<p>Your check is allowed to know everything. The bot is not.</p>
 
 <h3><span>3. From a staged start</span></h3>
-<p>Few real games get the chance at most goals, and you cannot wait for them. So for each goal the staff supply <em>staged starts</em>: the bot is set down at the door of Sokoban, or on the last level of the mines, or in a temple with gold in its purse, with a stated kit, on many seeds. For a goal that maximizes a number, a staged start is a fixed stretch of game: 2,000 turns from a given position.</p>
+<p>Few real games get the chance at most goals. So for each goal the staff supply <em>staged starts</em>: the bot is set down at the door of Sokoban, or on the last level of the mines, or in a temple with gold in its purse, with a stated kit, on many seeds. For a goal that maximizes a number, a staged start is a fixed stretch of game: 2,000 turns from a given position.</p>
 <pre>tools/stage sokoban --seeds 1-100 --build ybc --flags SOKO_PRIZE --truth --out runs/soko
 goals/sokoban/check runs/soko</pre>
 <p>From the staged starts, make the bot go after your goal, behind the flag your specification names.</p>
@@ -107,7 +107,7 @@ make -C skills/sokoban/standalone test</pre>
 <tr><td><code>claims/TEAM-GOAL-m1.json</code></td><td></td><td>your claim</td></tr>
 <tr><td><code>ADOPTED.md</code>, one per team</td><td></td><td>what you took, what you refused, and why</td></tr>
 </table>
-<p>Everything is merged into your team's fork through the gate by the deadline. Nothing is uploaded anywhere else.</p>
+<p>Everything is merged into your team's fork through the gate by the deadline.</p>
 
 <h2><span>The board</span></h2>
 <p>The numbers below are made up.</p>

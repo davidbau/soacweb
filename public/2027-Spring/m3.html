@@ -55,13 +55,16 @@ choose pack: Set&lt;Item&gt;
 
 never descend when luck_may_be_negative
 never dip(luckstone) when water_not_known_holy</pre>
-<p>That is an illustration, not a design. Yours will look different. What matters is that a NetHack player who cannot read C can read it, say "that is wrong, you never go down with luck unknown", and be right.</p>
-<p>A small engine in the bot runs the strategy. The C that used to hold those decisions goes away. What a person must read to follow the decisions is now a page of strategy and the engine. The facts and skills it names still have to be tested.</p>
-<p>Four things are new in this milestone. A <code>plan</code> is a commitment: it sets preferences that the rest of the strategy reads, and says when it is dropped. A <code>choose</code> states a packing problem, what fits, what is required, what each thing is worth, what goes well together and what must not, and a built-in solver does the packing. You never write the search. A choice is undecided until something opens it, says what the bot does meanwhile, and is held for a stated number of turns so the bot does not flip-flop. And the page now drives.</p>
-<p>You have most of the vocabulary already. The stages are the ones in your funnel. The conditions are questions to the beliefs from homework 3: <code>luck_may_be_negative</code> asks a range. The <code>never</code> lines are the rules from your specification. The numbers after <code>value</code> and <code>bonus</code> are claims about the game, and you validated numbers in milestone 2.</p>
+<p>Yours will look different. What matters is that a NetHack player who cannot read C can read it, say "that is wrong, you never go down with luck unknown", and be right.</p>
+<p>A small engine in the bot runs the page, and the C that used to hold those decisions is deleted. The facts and skills the page names still have to be tested.</p>
+<p>You know the <code>goal</code>, <code>stage</code> and <code>never</code> lines from your specification and your funnel, and the conditions are questions to the beliefs from homework 3. Two kinds of line are new:</p>
+<ul>
+<li>A <code>plan</code> is a commitment. It sets preferences that the rest of the strategy reads, and says when it is dropped.</li>
+<li>A <code>choose</code> states a packing problem: what fits, what is required, what each thing is worth, what goes well together and what must not. A built-in solver does the packing. The choice is held for a stated number of turns so the bot does not flip-flop, and the numbers after <code>value</code> and <code>bonus</code> are claims about the game, to be validated as in milestone 2.</li>
+</ul>
 
 <h2 id="language"><span>The team part: the language</span></h2>
-<p>The words of the language and their meaning are fixed for the term, so one team has a fair chance of reading another's strategy: goals and methods, plans, <code>choose</code> for a value, a set or a sequence, <code>never</code>, <code>stage</code>, <code>measure</code>. Each team grows its own dialect in the registries: the facts it can ask, the errands it knows, the preferences its plans set, the skills it can name, and every number. That is where the design is.</p>
+<p>The keywords and their meaning are fixed for the term, so one team can read another's strategy. Each team grows its own dialect in the registries: the facts it can ask, the errands it knows, the preferences its plans set, the skills it can name, and every number.</p>
 <ul>
 <li><strong>A proposal</strong>, one page, due with milestone 2 on Thursday April 8: what your dialect adds, what it refuses to add, and one <code>choose</code> or <code>plan</code> that the registry as given could not say.</li>
 <li><strong>Your additions to the engine</strong>, small enough that someone on your team has read all of them. Every new condition is a question to a belief or to the screen. Every new action is a named skill with a one-line contract. Nothing reads the clock or the game's hidden state.</li>
@@ -72,8 +75,7 @@ never dip(luckstone) when water_not_known_holy</pre>
 
 <h2><span>The squad part</span></h2>
 <h3><span>1. The strategy</span></h3>
-<p>Write <code>goals/GOAL/strategy</code> in your team's language. It must carry the decisions, not call out to C for them.</p>
-<p>It must also carry the design. Everything high-level you have written this term hangs on this page:</p>
+<p>Write <code>goals/GOAL/strategy</code> in your team's language. It must carry the decisions itself, and the design: everything high-level you have written this term hangs on this page.</p>
 <ul>
 <li>What counts as reaching the goal, and the measure of better, from your specification: stated in the language, and the board's number for your goal is computed from that statement.</li>
 <li>What must never happen: the <code>never</code> lines, from which your checker is generated.</li>
@@ -91,7 +93,7 @@ never dip(luckstone) when water_not_known_holy</pre>
 <h3><span>4. Read by a stranger</span></h3>
 <p>A member of another team gets your strategy and your team's <code>LANGUAGE.md</code>, and nothing else. The staff show them twenty situations from real games and ask, for each, what the bot will do next. Your readability score is how many they get right.</p>
 <h3><span>5. Better</span></h3>
-<p>Turn it on for good. On seeds held by the staff, the bot must go at least as deep as before your squad started, for the roles your goal touches. This is the one place in the course where depth is graded, and it is graded against your own claim, not against anyone else's bot.</p>
+<p>Turn it on for good. On seeds held by the staff, the bot must go at least as deep as before your squad started, for the roles your goal touches. Depth is graded here, against your own claim.</p>
 <h3 id="claim"><span>6. Claim, then measure</span></h3>
 <p>By Thursday April 15, file three numbers: a paired difference in depth with its interval, against the week-9 bot; your goal's rate in real games; and your readability score ("a stranger will predict at least 15 of 20").</p>
 

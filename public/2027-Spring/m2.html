@@ -16,7 +16,7 @@
 
 <h2><span>What you will learn</span></h2>
 <div class="goal">
-<p>By now you are collecting a great many numbers: a rate for your goal, a count at every stage, a count on every line of your strategy, twelve measures on the nightly board. This milestone is about those numbers. You will practise <em>seeing</em> them, in pictures that show where the games are lost, and <em>validating</em> them: showing that each one measures what you say it measures.</p>
+<p>By now you are collecting a great many numbers: a rate for your goal, a count at every stage, twelve measures on the nightly board. You will practise <em>seeing</em> them, in pictures that show where the games are lost, and <em>validating</em> them: showing that each one measures what you say it measures.</p>
 <p>A measurement is a test, and it can be wrong like any other. A number earns some trust when you have opened the games behind it, and when breaking the bot on purpose makes it move. You will do both. Then another team will try to find what your measures and tests miss.</p>
 <p>You will also put your skill into your team's bot so that, on every seed checked, it changes nothing until it is switched on.</p>
 </div>
@@ -33,8 +33,8 @@
 <pre>tools/gate --base main --flag SOKO_PRIZE --when "on a Sokoban level" --seeds 64</pre>
 
 <h3><span>2. A picture of the process</span></h3>
-<p>Your strategy file from milestone 1 declares the stages of your goal, five to eight of them. The bot notes each stage as it believes it passes it. Your truth check says when each really happened.</p>
-<p>Then write <code>goals/GOAL/funnel</code>: from a directory of recordings, how many games reached each stage, where the rest stopped, and why. It makes one web page that a person can read in a minute.</p>
+<p>Your strategy file declares the stages of your goal, five to eight of them. The bot notes each stage as it believes it passes it, and your truth check says when each really happened.</p>
+<p>Write <code>goals/GOAL/funnel</code>: from a directory of recordings, it makes one web page showing how many games reached each stage, where the rest stopped, and why.</p>
 <p>The numbers below are made up.</p>
 <table class="board">
 <tr><td>Blessed luckstone, Valkyrie, 500 games</td><td>Reached</td><td>Stopped here</td><td>Why they stopped</td></tr>
@@ -46,11 +46,11 @@
 <tr><td>Blessed it (the bot's view)</td><td>40</td><td>21</td><td>21 had no holy water and no altar</td></tr>
 <tr><td>Blessed it (the truth)</td><td>29</td><td>11</td><td>11 thought it was blessed and it was not</td></tr>
 </table>
-<p>Three things about this table. The largest loss is not where the squad was working: 140 games die between Minetown and the bottom. The last two rows differ, and the difference is a belief fault. And every number is a link: one click opens a game in the replay viewer at the step where it stopped, with your stages marked on its timeline, the bot's above and the truth's below.</p>
+<p>The largest loss is not where the squad was working: 140 games die between Minetown and the bottom. The last two rows differ, and the difference is a belief fault. Every number is a link that opens a game in the viewer at the step where it stopped, with your stages marked on its timeline: the bot's above, the truth's below.</p>
 <p>Write <code>goals/GOAL/ANALYSIS.md</code>, two pages: where the games are lost, the three recordings that show it best, what you changed because of what you saw, and the funnel before and after. Say which stage surprised you.</p>
-<p><em>Validate the numbers.</em> For each number in your funnel, and for your goal's column on the board, show that it is right. Open ten games from each stage in the viewer, chosen by lot, and record whether the stage really happened where the funnel says: put the tally in <code>ANALYSIS.md</code>. Then show that the number can move: name a broken version of the bot from part 5 that should change it, and show that it does. A measure that no broken bot can move is measuring nothing. If you find the board's measure for your goal is wrong or can be gamed, say so; a confirmed report earns the same credit as a hole found in the ring.</p>
+<p><em>Validate the numbers.</em> For each number in your funnel, and for your goal's column on the board, show that it is right. Open ten games from each stage in the viewer, chosen by lot, and record whether the stage really happened where the funnel says: put the tally in <code>ANALYSIS.md</code>. Then show that the number can move: name a broken version of the bot from part 5 that should change it, and show that it does. If you find the board's measure for your goal is wrong or can be gamed, say so; a confirmed report earns the same credit as a hole found in the ring.</p>
 <h3><span>3. The strategy in the back seat</span></h3>
-<p>Now add the decisions to your strategy file: the <code>offer</code> that admits your goal, and its <code>method</code>s, each with when it may <code>start</code>, when to <code>keep</code> going, what it <code>need</code>s first, and the one skill it will <code>use</code>. They still do not drive. The engine runs your page in the back seat of the bot: at every step it says what your page would have decided, beside what the C actually did, and logs where they differ.</p>
+<p>Now add the decisions to your strategy file: the <code>offer</code> that admits your goal, and its <code>method</code>s, each with when it may <code>start</code>, when to <code>keep</code> going, what it <code>need</code>s first, and the one skill it will <code>use</code>. The engine runs your page in the back seat of the bot: at every step it logs what your page would have decided beside what the C actually did.</p>
 <p>The counts in this example are made up.</p>
 <pre>policy after_sokoban
     offer carry_stone(mines) when review_mines and mines_known     admitted 412   declined, unknown: 71
@@ -64,7 +64,7 @@ goal carry_stone(mines: Branch)
         use   search_prize_sites         fired 131   agreed with the C: 97
 
 never descend when luck_may_be_negative  would have refused the C 208 times</pre>
-<p>The numbers on the right are added by the tool, from the trace: how often each named line fired, how often it agreed with the code, how often the bot died soon after, and how often a fact was unknown when it was asked. Your page is ready to drive when the two agree, or when you can explain every disagreement.</p>
+<p>The tool adds the numbers on the right. Your page is ready to drive when it agrees with the C, or when you can explain every disagreement.</p>
 
 <h3><span>4. Edit and replay</span></h3>
 <p>This is the working loop for the rest of the term.</p>
@@ -73,7 +73,7 @@ never descend when luck_may_be_negative  would have refused the C 208 times</pre
 <li>Change one line of the strategy.</li>
 <li>Replay <em>that game</em> under the new strategy, from the start or from that step.</li>
 <li>See the two games side by side, with the first step where they part. Before it they are identical, so the cause is not in doubt.</li>
-<li><strong>Then run it on three hundred seeds.</strong> A line that rescues one game may cost fifty others. A strategy fitted to one seed is not a strategy. The tool shows both results together.</li>
+<li><strong>Then run it on three hundred seeds.</strong> A line that rescues one game may cost fifty others. The tool shows both results together.</li>
 </ol>
 <p>The output shown is made up.</p>
 <pre>tools/whatif runs/night/seed-04417.rec --step 8120 --strategy goals/luckstone/strategy
@@ -84,7 +84,7 @@ never descend when luck_may_be_negative  would have refused the C 208 times</pre
 <p>Other pictures are welcome where they show more: a map of where on a level the bot spends its turns, a belief plotted against the truth over a game, what the bot was carrying when it died.</p>
 
 <h3><span>5. Break it on purpose</span></h3>
-<p>Write at least ten deliberately broken versions of the code your goal depends on. A strategy is easy to break on purpose: delete a line, or flip a condition. Each is a small patch of the kind an agent makes without noticing: off by one, two arguments swapped, a case left out, a remembered value not refreshed.</p>
+<p>Write at least ten deliberately broken versions of the code your goal depends on. Each is a small patch of the kind an agent makes without noticing: off by one, two arguments swapped, a case left out, a remembered value not refreshed, a strategy line deleted.</p>
 <p>The output shown is made up.</p>
 <pre>make -C skills/sokoban mutants
   m01-off-by-one-width      caught by situations/s0412
@@ -110,8 +110,7 @@ never descend when luck_may_be_negative  would have refused the C 208 times</pre
 <tr><td>A hole left open</td><td></td><td>nobody</td></tr>
 <tr><td>A "hole" that is not a fault</td><td></td><td>nobody; the owners may contest it and the staff decide</td></tr>
 </table>
-<p>Every hole and every closing test is published. The aim is that every team's tests end up better than that team would have made alone. Anyone may adopt anyone's.</p>
-<p>The ring runs a week past the hand-in. Its points are added when it closes.</p>
+<p>Every hole and every closing test is published, and anyone may adopt anyone's. The ring runs a week past the hand-in, and its points are added when it closes.</p>
 
 <h2><span>How you will be scored</span></h2>
 <table class="points">
