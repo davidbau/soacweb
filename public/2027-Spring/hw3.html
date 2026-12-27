@@ -152,8 +152,8 @@ tools/beliefs runs/mirror.rec --family luck</pre>
 <p>The board ranks by violations first. newt has the narrowest range on the board (1.1) but 3 violations, so it ranks below owl, whose range is wide (4.2) and has no violations.</p>
 <p>A second board shows the class corpus: for each family, how many of its rules have a test game from at least one student. The class is done when every rule of every family has one.</p>
 
-<h2><span>Board talks</span></h2>
-<p>On Tuesday February 23 and Thursday February 25, six of you each draw on the board for the class, before this homework is due on March 5. The twelve topics are twelve things NetHack does that a bot may need to know. Each talk is about the game, not the bot: how it works in the source, with lines, then the rule you would write from it and a short recording where it fires. The room tries to break your rule. The talk is your own first draft; the staff's rule list is not shown before the due date.</p>
+<h2><span>Chalk talks</span></h2>
+<p>On Tuesday February 23 and Thursday February 25, six of you each give a chalk talk to the class, before this homework is due on March 5. The twelve topics are twelve things NetHack does that a bot may need to know. Each talk is about the game, not the bot: how it works in the source, with lines, then the rule you would write from it and a short recording where it fires. The room tries to break your rule. The talk is your own first draft; the staff's rule list is not shown before the due date.</p>
 <h3><span>Day 1: the hero</span></h3>
 <table class="points">
 <tr><td>Topic</td><td></td><td>Where to look; what to explain</td></tr>
@@ -174,7 +174,7 @@ tools/beliefs runs/mirror.rec --family luck</pre>
 <tr><td>Peaceful, hostile or tame</td><td></td><td><code>makemon.c</code> (<code>peace_minded</code>), <code>dog.c</code>. What decides a monster's side, and how a player can tell.</td></tr>
 <tr><td>Dungeon branches</td><td></td><td><code>dungeon.c</code>, <code>do.c</code> (<code>goto_level</code>). Which staircase leads where, and what the player can see of it.</td></tr>
 </table>
-<p>Each talk is at the whiteboard, with no slides: you draw the thing and explain it to the class. Six of you speak on each of the two days. Your day was drawn by lot on January 19; the six topics for your day are on this page. At the start of class one topic is drawn for each of you, so prepare all six. Eight minutes: five to draw and explain, three for questions.</p>
+<p>A chalk talk is given at the board (a whiteboard will do), with no slides: you draw the thing and explain it to the class. Six of you speak on each of the two days. Your day was drawn by lot on January 19; the six topics for your day are on this page. At the start of class one topic is drawn for each of you, so prepare all six. Eight minutes: five to draw and explain, three for questions.</p>
 <p><strong>Before you speak.</strong> The night before, put a one-page sheet for each of your day's six topics in <code>hw3/talk/</code>: a diagram, a few lines, and the file and function (or line of the game's source) that each claim rests on. The sheet is checked for form only; it is a draft, and your final hand-in is better for what the room tells you.</p>
 <p><strong>Challengers.</strong> Two classmates who are not speaking that day are assigned to each talk. They have the code open. Each tries to find one claim in the talk that is wrong, and shows it from the code or a run. A challenge that finds nothing wrong says what was checked.</p>
 <p><strong>Grading.</strong> Your talk is the 6% on the course page. Of it, 2 parts are your sheet for the topic you drew, 3 are the talk, and 1 is the challenge you made on another day. A mistake the room finds is not marked down; a mistake you were shown and repeat in the hand-in is.</p>
