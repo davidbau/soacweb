@@ -171,8 +171,35 @@ A good test picks the right axis, and as few seeds as will show the cause.</li>
 <tr><td>newt</td><td>−0.04</td><td>+0.10</td><td>−0.31 to +0.36</td><td>cannot tell</td></tr>
 </table>
 
+<h2><span>Board talks</span></h2>
+<p>On Tuesday February 9 and Thursday February 11, six of you each draw on the board for the class, before this homework is due on February 16. The twelve topics are twelve ideas the homework turns on. Day 1 is six ways a run can differ from the one before it; for each, the staff have a copy of the bot with exactly that cause planted, and your talk shows how it makes two recordings part and how your first-difference tool would find it. Day 2 is how to tell runs apart and compare them fairly. Look in your own homework for the examples.</p>
+<h3><span>Day 1: six ways a run can differ</span></h3>
+<table class="points">
+<tr><td>Topic</td><td></td><td>Where to look; what to explain</td></tr>
+<tr><td>The clock</td><td></td><td><code>getnow</code>, the date and time in a recording. What changes with the date: moon phase, Friday the 13th, anything that reads time.</td></tr>
+<tr><td>Random numbers</td><td></td><td>the seed, <code>rn2</code>, reseeding. Extra, missing or reordered draws, and why one extra draw changes everything after it.</td></tr>
+<tr><td>Order that nobody chose</td><td></td><td>hash and directory order, sorting ties. Results that depend on the order a library hands things back.</td></tr>
+<tr><td>Memory nobody set</td><td></td><td>uninitialized reads. A value that is whatever was last in that memory.</td></tr>
+<tr><td>Switches in the environment</td><td></td><td><code>ybc_getenv</code>, <code>soac_flag</code>, <code>FLAGS.md</code>. Settings that change how the bot plays, and where they come from.</td></tr>
+<tr><td>The machine and the run</td><td></td><td>workers, temp files, compiler, platform. What changes between 1 worker and 8, a Mac and Linux, another account.</td></tr>
+</table>
+<h3><span>Day 2: telling runs apart</span></h3>
+<table class="points">
+<tr><td>Topic</td><td></td><td>Where to look; what to explain</td></tr>
+<tr><td>What a recording is</td><td></td><td><code>docs/RECORDING.md</code>. Keys, fingerprints, and what they do and do not show.</td></tr>
+<tr><td>The first difference</td><td></td><td>your first-difference tool. Finding the step where two runs part, in one pass.</td></tr>
+<tr><td>Cause and cascade</td><td></td><td>the steps after the first difference. Why most differences are not causes, and how to tell.</td></tr>
+<tr><td>Everything a game depends on</td><td></td><td>Part 4 of the homework. The list: what must be pinned for a result to be repeatable.</td></tr>
+<tr><td>Paired comparison</td><td></td><td><code>tools/play</code>, same seeds in both arms. Why two builds are compared on the same games, and what a pair tells you.</td></tr>
+<tr><td>How many games</td><td></td><td>your Part 5 numbers. When a difference is bigger than the dice, and what you may claim.</td></tr>
+</table>
+<p>Each talk is at the whiteboard, with no slides: you draw the thing and explain it to the class. Six of you speak on each of the two days. Your day was drawn by lot on January 19; the six topics for your day are on this page. At the start of class one topic is drawn for each of you, so prepare all six. Eight minutes: five to draw and explain, three for questions.</p>
+<p><strong>Before you speak.</strong> The night before, put a one-page sheet for each of your day's six topics in <code>hw2/talk/</code>: a diagram, a few lines, and the file and function (or line of the game's source) that each claim rests on. The sheet is checked for form only; it is a draft, and your final hand-in is better for what the room tells you.</p>
+<p><strong>Challengers.</strong> Two classmates who are not speaking that day are assigned to each talk. They have the code open. Each tries to find one claim in the talk that is wrong, and shows it from the code or a run. A challenge that finds nothing wrong says what was checked.</p>
+<p><strong>Grading.</strong> Your talk is the 6% on the course page. Of it, 2 parts are your sheet for the topic you drew, 3 are the talk, and 1 is the challenge you made on another day. A mistake the room finds is not marked down; a mistake you were shown and repeat in the hand-in is.</p>
+
 <h2><span>In class</span></h2>
-<p>Thursday February 4 begins with a five-minute quiz on the <a href="hw2-notes.html">readings</a>. On February 9 and 11, six of you each speak for ten minutes about this homework: one thing you saw, shown in the viewer; one thing you think is wrong; one thing you do not yet know.</p>
+<p>Thursday February 4 begins with a five-minute quiz on the <a href="hw2-notes.html">readings</a>. The two talk days are described above.</p>
 
 <h2><span>Advice</span></h2>
 <ul>
