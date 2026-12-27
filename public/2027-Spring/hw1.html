@@ -102,7 +102,7 @@ tools/view runs/hw1-before</pre>
 <li><em>Components.</em> Draw a box for each, about eight to fifteen of them. A component is a part with one job, such as reading the screen, remembering the level, finding a path, or choosing what to do next. It is usually a directory or a group of files, not a single function. In each box write its name, one line on what it is for, and where it lives in the tree.</li>
 <li><em>Connections.</em> Draw an arrow wherever one component calls another or reads its data, and label the arrow with what passes along it.</li>
 <li><em>The game.</em> Show the game itself as a box too, with the two ways the bot touches it: the keys it sends, and what it reads back.</li>
-<li><em>Where the bot learns.</em> Mark every place the bot learns something about the game, and whether it learns it from what a player could see or from inside the game. You will need this distinction all term.</li>
+<li><em>Where the bot learns.</em> Mark every place the bot learns something about the game, and whether it learns it from what a player could see or from inside the game. You will need this distinction all term. <code>tools/peeks</code> lists the files that read the game&rsquo;s memory instead of the screen: pick the heaviest and say what it knows that a player could not have seen.</li>
 <li><em>Where an agent was wrong.</em> Mark up to three places where an agent told you something about this code that turned out to be false, with a short note on what it said and how you found out. If you found fewer, note what you checked.</li>
 </ul>
 <p>Draw it by hand, in a drawing tool, or from a diagram language. An agent can draft it quickly. Check every box and arrow against the code before you keep it: a diagram can look right and still be wrong.</p>
