@@ -84,11 +84,11 @@
 
 <h2><span>A reading about the game</span></h2>
 <p>One reading about NetHack itself, not on the quiz: BALROG (Paglieri and others), a benchmark that scores language-model agents on several games, NetHack among them. Read section 3.1, the NetHack passages of section 4.1, and appendix F.</p>
-<p>The authors report that the best model reached &ldquo;a meager 1.5% average game progression,&rdquo; and that models &ldquo;often exit the dungeon shortly after starting the game.&rdquo; They replaced the game&rsquo;s own score with a progress measure they built from human play, because the score &ldquo;does not adequately reflect actual progression.&rdquo; They say they use multiple seeds.</p>
+<p>The authors report that the best model reached &ldquo;a meager 1.5% average game progression,&rdquo; and that models &ldquo;often exit the dungeon shortly after starting the game.&rdquo; They replaced the game&rsquo;s own score with a progress measure built from human play: how likely a human player is to win after reaching a given dungeon level or experience level. The NetHack results are averages over five seeds, with standard errors.</p>
 <p>Questions to bring to the first talk class:</p>
 <ul>
-<li>Open the NetHack tables in appendix F. How many seeds are behind each number, and what are the error bars? What could you claim from a result like that, and what could you not?</li>
-<li>How many games would you need to tell a model at 1.5 from one at 1.2?</li>
+<li>Table 14 gives o1-preview 1.57 &plusmn; 0.40 and claude-3.5-haiku 1.16 &plusmn; 0.42, each on five seeds. Can you say which is better? What would you need to?</li>
+<li>Most models are at 0.00 &plusmn; 0.00. What does an error bar of zero mean here, and what does it not mean?</li>
 <li>The paper replaced the game&rsquo;s score with a new measure. Who should check the new measure, and how?</li>
 <li>A model that is asked says eating rotten food is dangerous, and then eats it. What does a test that only asks it miss?</li>
 </ul>
